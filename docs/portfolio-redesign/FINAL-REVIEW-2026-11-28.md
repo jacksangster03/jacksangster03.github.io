@@ -84,3 +84,18 @@ One wording difference to note: the CV says "basic" for Russian and French, the 
 | `~/Github/jacksangster03.github.io-redesign` (worktree) | `redesign/prototypes` | committed locally |
 | `~/Github/jacksangster03` | `redesign/concepts` | committed locally; root `README.md` untouched |
 | `~/Github/cv-builder` | `main` | uncommitted; your own earlier edits (README, `build.py`, `master.yaml`, two variants, template) are in the same tree, so I have not staged anything |
+
+
+## 8. Refinement pass (29 Nov 2026, published)
+
+Branches `refine/visual-audit` (site) and `refine/light` (profile), both fast-forwarded into `main` and published after Jack's approval of the still frames and the lighter README.
+
+**Scientific objects, hybrid rendering.** Particles gather (1.2 s), the structure reveals over them (0.6 s), holds and rotates (6 s) with the particles kept as fine dots, dissolves (0.6 s) while the particles drift to the next object. Geometry: fsaverage4 cortex mesh with sulcal depth (FreeSurfer via nilearn) plus procedural cerebellum and brainstem; B-form DNA; dopamine from RDKit with element colours; choline kinase β cartoon from the 3FEG Cα trace and HELIX/SHEET records; a 3-5-6-5-2 network with travelling signals; a loss surface with the gradient-descent path. Website: Canvas 2D, 50 fps on the brain hold at 1440 px (one subdivision level looked smoother but dropped to 15 fps, so the base mesh ships). GitHub: SMIL, 54 s loop, structures at fixed best views, ~880 KB per palette; the `<picture>` must stay on one line inside its link or GitHub's renderer ejects it.
+
+**Captions.** None visible. Website: tooltip on hover, focus (keyboard) or tap, with Escape to close; the research cartoon has the same. GitHub: descriptive alt text only.
+
+**Copy.** Direct headings (Selected work, About, Recent activity, Current work, Scientific research, Technical toolkit, Contact); the research interests sentence; no repeated kickers; contact wording without geography.
+
+**README.** Adaptive pale-sage/forest entrance, text navigation, bare brand icons (GitHub mark theme-adaptive), neutral theme-adaptive badges with measured widths, editorial activity table with gold and silver result pills (Queen's Tower Capital finalist added, internal notes removed), Current work, toolkit as a compact table. Refresh workflow unchanged apart from the Now fragment format; it writes only the `now:` block.
+
+**Checks before publishing.** axe: 0 violations on home and research after the change. Hero tooltip verified by hover, focus and simulated touch tap. Record screenshots in `screenshots-refine/` (home light and dark at 1440 and 375, hero cycle frames, tooltips) and in the profile repo under `docs/previews/refine/` and `docs/previews/hybrid/`.
