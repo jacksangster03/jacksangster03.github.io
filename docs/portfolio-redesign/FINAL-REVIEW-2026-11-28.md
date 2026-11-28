@@ -99,3 +99,15 @@ Branches `refine/visual-audit` (site) and `refine/light` (profile), both fast-fo
 **README.** Adaptive pale-sage/forest entrance, text navigation, bare brand icons (GitHub mark theme-adaptive), neutral theme-adaptive badges with measured widths, editorial activity table with gold and silver result pills (Queen's Tower Capital finalist added, internal notes removed), Current work, toolkit as a compact table. Refresh workflow unchanged apart from the Now fragment format; it writes only the `now:` block.
 
 **Checks before publishing.** axe: 0 violations on home and research after the change. Hero tooltip verified by hover, focus and simulated touch tap. Record screenshots in `screenshots-refine/` (home light and dark at 1440 and 375, hero cycle frames, tooltips) and in the profile repo under `docs/previews/refine/` and `docs/previews/hybrid/`.
+
+
+## 9. Final brain and polish pass (29 Nov 2026, published)
+
+- Website brain: WebGL layer (`site/src/scripts/brain-gl.js`, data `site/src/assets/brain.bin`, 713 KB, loaded after first paint) renders the fsaverage5 cortex with smooth per-pixel shading, sulcal-depth occlusion and a rim light in deep forest green; cerebellum and brainstem included. 50 fps. The 2-D fsaverage4 mesh remains as the fallback while the data loads or where WebGL is unavailable.
+- GitHub brain: 36 views pre-rendered by the same shader into one WebP strip per palette (`data/frames/`), stepping through during the hold, so it rotates. Entrance files 805 KB (light) and 845 KB (dark), smaller than before. DNA, dopamine and protein sway gently during their holds.
+- Particles: hidden during every hold on both platforms.
+- Focus ring: not shown for mouse clicks on the hero; keyboard focus still shows it.
+- Footer: one global gap before the footer (88 / 64 / 48 px), measured live at 88 px on About, Projects, Research and a case study, 48 px on the phone.
+- Contact navigation: active while the footer is in view, restored on scrolling up; direct `#contact` links work on every page (the Projects explorer now keeps the URL hash); mobile menu too.
+- AI Memory Lab: "[YOU] on AI + X" attribution with the 20-of-200+ selection, confirmed by Jack on 29 Nov.
+- Live checks (`screenshots-live3/`): light and dark WebGL brain, hold without particles, transition with particles, phone hero and footer; profile light hold, rotation confirmed by pixel difference, transition, phone.
