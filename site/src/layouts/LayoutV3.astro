@@ -132,7 +132,8 @@ const jsonLd = {
       const check = () => { const r = footer.getBoundingClientRect(); const vh = innerHeight; const on = r.top < vh * 0.55 || (r.bottom <= vh + 2 && r.top < vh); setContact(on); };
       addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); addEventListener('hashchange', () => setTimeout(check, 50)); addEventListener('popstate', () => setTimeout(check, 50));
       navLinks.filter((a) => a.getAttribute('href') === '#contact').forEach((a) => a.addEventListener('click', () => setContact(true)));
-      if (location.hash === '#contact') setContact(true); check(); setTimeout(check, 150); setTimeout(check, 600); addEventListener('load', () => setTimeout(check, 50));
+      if (location.hash === '#contact') { setContact(true); setTimeout(() => { const r = footer.getBoundingClientRect(); if (r.top > innerHeight) footer.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }); }, 250); }
+      check(); setTimeout(check, 150); setTimeout(check, 600); addEventListener('load', () => setTimeout(check, 50));
     }
 
     const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');

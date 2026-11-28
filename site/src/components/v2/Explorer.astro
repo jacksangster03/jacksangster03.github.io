@@ -135,8 +135,9 @@ const views = [
     if (next !== 'all') url.searchParams.delete('q');
     else if (search?.value) url.searchParams.set('q', search.value);
     const href = url.pathname + (url.search || '');
-    if (push && href !== location.pathname + location.search) history.pushState({ view: next }, '', href);
-    else history.replaceState({ view: next }, '', href);
+    // keep any in-page hash (for example #contact) so direct links and back navigation still land on it
+    if (push && href !== location.pathname + location.search) history.pushState({ view: next }, '', href + location.hash);
+    else history.replaceState({ view: next }, '', href + location.hash);
     if (next === 'all' && focus === false && document.activeElement !== search && matchMedia('(min-width: 768px)').matches) search?.focus({ preventScroll: true });
   }
 
@@ -160,7 +161,7 @@ const views = [
     if (status) status.textContent = q ? `${n} projects match “${q}”` : '';
     const url = new URL(location.href);
     if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
-    history.replaceState({ view }, '', url.pathname + (url.search || ''));
+    history.replaceState({ view }, '', url.pathname + (url.search || '') + location.hash);
   }
   search?.addEventListener('input', filter);
   search?.addEventListener('keydown', (e) => { if (e.key === 'Escape' && search.value) { search.value = ''; filter(); } });
