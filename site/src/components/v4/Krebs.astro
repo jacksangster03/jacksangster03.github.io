@@ -8,7 +8,7 @@ const steps = [
 ];
 const R = 104, C = 180, n = steps.length;
 const pos = (i: number) => { const a = -Math.PI / 2 + (i / n) * Math.PI * 2; return { x: C + R * Math.cos(a), y: C + R * Math.sin(a), a }; };
-const arc = (i: number) => { const a0 = pos(i).a + 0.42, a1 = pos((i + 1) % n).a - 0.42; const r = R; return `M${(C + r * Math.cos(a0)).toFixed(1)} ${(C + r * Math.sin(a0)).toFixed(1)} A${r} ${r} 0 0 1 ${(C + r * Math.cos(a1)).toFixed(1)} ${(C + r * Math.sin(a1)).toFixed(1)}`; };
+const arc = (i: number) => { const a0 = pos(i).a + 0.2, a1 = pos(i).a + (2 * Math.PI) / n - 0.2; const r = R; return `M${(C + r * Math.cos(a0)).toFixed(1)} ${(C + r * Math.sin(a0)).toFixed(1)} A${r} ${r} 0 0 1 ${(C + r * Math.cos(a1)).toFixed(1)} ${(C + r * Math.sin(a1)).toFixed(1)}`; };
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 ---
@@ -28,7 +28,7 @@ const { class: cls = '' } = Astro.props;
 
 <style>
   .krebs { margin: 0; display: grid; gap: 8px; color: var(--accent-ink); }
-  .krebs svg { width: 100%; height: auto; max-width: 360px; }
+  .krebs svg { width: 100%; height: auto; max-width: 360px; overflow: visible; }
   .arcs path { fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .55; animation: pulse 16s linear infinite; animation-delay: calc(var(--k) * 2s); }
   .nodes circle { fill: var(--bg); stroke: currentColor; stroke-width: 1.6; animation: node 16s linear infinite; animation-delay: calc(var(--k) * 2s); }
   .nodes text { fill: var(--ink); font-family: var(--f-sans); font-size: 11.5px; font-weight: 500; }
