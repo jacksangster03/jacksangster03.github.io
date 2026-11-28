@@ -96,7 +96,7 @@ export const projects: Project[] = [
     oneLiner: 'AI deal desk that turns RFQs, CRM notes and emails into priced, decision-ready opportunities.',
     summary:
       'Built for Amazon Shipping’s enterprise team in Iberia. Argo reads any mix of deal documents, extracts a source-cited opportunity profile, checks it against the service envelope, prices three scenarios inside finance guardrails and estimates win probability from 360 historical deals. Language models read and write; deterministic TypeScript does the maths.',
-    tier: 'featured', rank: 4, categories: ['ai', 'finance'], competition: true,
+    tier: 'featured', rank: 5, categories: ['ai', 'finance'], competition: true,
     team: 'Team of 5',
     recognition: '1st place · IE × Amazon Shipping Industry Challenge (240+ students)',
     period: 'Jun – Jul 2026', status: 'Built',
@@ -140,7 +140,7 @@ export const projects: Project[] = [
     oneLiner: 'Clinical decision support that rereads every new result against the patient’s history.',
     summary:
       'Built for Boehringer Ingelheim’s hackathon on reducing repetitive work in primary care. Signal evaluates each new lab result or retinal screening image against the full record, finds what a single value hides, such as a steadily falling eGFR or an albuminuria test never ordered, and turns it into an action the clinician approves in one click.',
-    tier: 'featured', rank: 7, categories: ['ai', 'science'], competition: true,
+    tier: 'featured', rank: 8, categories: ['ai', 'science'], competition: true,
     team: 'Team',
     recognition: 'Boehringer Ingelheim Hackathon · Challenge 1',
     period: 'Nov 2026', status: 'Prototype',
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     oneLiner: 'Crisis navigation platform fusing live conflict, flight and seismic data.',
     summary:
       'Built in 24 hours at the IE Cursor AI Hackathon. Sentinel combines ACLED conflict events, OpenSky flights and USGS earthquakes on a 3D globe and maps, adds crowdsourced hazard reports through PostGIS and answers questions through a Groq-powered crisis assistant.',
-    tier: 'featured', rank: 6, categories: ['ai'], competition: true,
+    tier: 'featured', rank: 7, categories: ['ai'], competition: true,
     team: 'Team',
     recognition: '2nd place · IE Cursor AI Hackathon (300+ competitors)',
     period: 'Mar 2026', status: 'Live',
@@ -212,7 +212,7 @@ export const projects: Project[] = [
     oneLiner: 'Native macOS planner with an iPhone web app and its own sync service.',
     summary:
       'A calendar and task app I use every day. The Mac app is SwiftUI with EventKit; the iPhone app is a React PWA; both sync through a backend I built on Cloudflare Workers and D1, with a merge engine that resolves offline edits field by field.',
-    tier: 'range', rank: 8, categories: ['ai'],
+    tier: 'range', rank: 9, categories: ['ai'],
     team: 'Solo',
     period: 'Oct – Nov 2026', status: 'Built',
     stack: ['Swift', 'SwiftUI', 'TypeScript', 'React', 'Cloudflare Workers', 'D1'],
@@ -302,7 +302,7 @@ export const projects: Project[] = [
     oneLiner: 'Authorisation layer that lets AI agents propose payments but never execute them.',
     summary:
       'An untrusted agent can only propose a payment. A deterministic policy engine returns ALLOW, ESCALATE or REJECT, approvals are bound to the exact proposal, and every step lands in a hash-chained audit log that exposes tampering. FinCore, a companion project, is the double-entry ledger underneath.',
-    tier: 'range', rank: 9, categories: ['finance', 'ai'],
+    tier: 'range', rank: 10, categories: ['finance', 'ai'],
     team: 'Solo',
     period: 'Oct 2026', status: 'Built',
     stack: ['Python', 'FastAPI', 'Pydantic', 'SQLite', 'pytest'],
@@ -339,7 +339,7 @@ export const projects: Project[] = [
     oneLiner: 'Zero-emission fleet planning for Madrid’s EMT bus network.',
     summary:
       'Built with Team Tierra for the Kearney × IE Sustainability Datathon. A cohort fleet model plans the transition year by year, a capacitated MILP assigns lines to depots, and the Atlas maps depots, routes and power needs.',
-    tier: 'featured', rank: 5, categories: ['science', 'finance'], competition: true,
+    tier: 'featured', rank: 6, categories: ['science', 'finance'], competition: true,
     team: 'Team',
     recognition: 'Kearney × IE Sustainability Datathon',
     period: 'Nov 2026', status: 'In progress',
@@ -369,7 +369,7 @@ export const projects: Project[] = [
     oneLiner: 'Local LLM workstation: one launcher for Ollama models, a coding agent and a tutor.',
     summary:
       'INSULAR is my local AI setup. One command chooses a mode, starts the right Ollama model with the right context window and opens either the tutor agent or the OpenCode coding agent. Local inference runs entirely on the Mac.',
-    tier: 'range', rank: 10, categories: ['ai'],
+    tier: 'range', rank: 11, categories: ['ai'],
     team: 'Solo',
     period: '2026', status: 'Built',
     stack: ['Shell', 'Ollama', 'Qwen', 'OpenCode'],
@@ -398,22 +398,64 @@ export const projects: Project[] = [
   },
 
   // ── Archive: explorer only ────────────────────────────────────────────
-  { slug: 'fincore', title: 'FinCore', oneLiner: 'Double-entry ledger with atomic, idempotent transfers and reconciliation.', summary: '', tier: 'archive', rank: 11, categories: ['finance'], team: 'Solo', period: 'Oct 2026', status: 'Built', stack: ['FastAPI', 'React', 'TypeScript', 'SQLite'], metrics: [{ value: '15', label: 'backend tests' }], links: {}, evidence: 'Terminal output', tech: [] },
-  { slug: 'rag-agent', title: 'Regulatory RAG agent', oneLiner: 'Page-cited RAG over drug-discovery and regulatory PDFs, with a guarded LLM router.', summary: '', tier: 'archive', rank: 12, categories: ['ai', 'science'], team: 'Solo', period: 'Oct 2026', status: 'Coursework', stack: ['Python', 'Hugging Face', 'FAISS', 'Qwen3-4B'], metrics: [{ value: '90%', label: 'answers correct, dev set' }], links: {}, evidence: 'Local build', tech: [] },
-  { slug: 'pathout', title: 'Pathout', oneLiner: 'Command dashboard for building evacuation: incident replay, stair loads and plan changes.', summary: '', tier: 'archive', rank: 13, categories: ['ai'], competition: true, team: 'Team', recognition: 'Finalist · IE Tech Venture Bootcamp', period: 'Oct 2026', status: 'Prototype', stack: ['React', 'TypeScript', 'Vite'], metrics: [], links: {}, evidence: 'Local build', tech: [] },
-  { slug: 'evident', title: 'Evident Signal Intelligence', oneLiner: 'Growth-signal classification with a frozen protocol and LLM, rules and embedding baselines.', summary: '', tier: 'archive', rank: 14, categories: ['ai', 'finance'], team: 'Team', period: 'Nov 2026', status: 'Coursework', stack: ['Python', 'Qwen', 'MPNet', 'scikit-learn'], metrics: [{ value: '352', label: 'tests' }], links: {}, evidence: 'Local build', tech: [] },
-  { slug: 'xrpl-medisettle', title: 'XRPL MediSettle', oneLiner: 'Conditional escrow payments on the XRP Ledger testnet with a read-only dashboard.', summary: '', tier: 'archive', rank: 15, categories: ['finance'], team: 'Solo', period: 'Oct 2026', status: 'Built', stack: ['Python', 'XRPL'], metrics: [], links: {}, evidence: 'Local build', tech: [] },
-  { slug: 'briefly', title: 'Briefly', oneLiner: 'Portfolio-aware market briefs and event alerts via Telegram and email.', summary: '', tier: 'archive', rank: 16, categories: ['finance', 'ai'], team: 'Solo', period: 'Apr 2026 –', status: 'In progress', stack: ['Python', 'Telegram', 'Finnhub'], metrics: [], links: { code: 'https://github.com/jacksangster03/Briefly' }, evidence: 'Local build', tech: [] },
-  { slug: 'eeg', title: 'EEG motor-imagery decoding', oneLiner: 'CSP + LDA brain-computer-interface pipeline across all 109 PhysioNet subjects.', summary: '', tier: 'archive', rank: 17, categories: ['science'], team: 'Solo', period: 'Jul 2026', status: 'Built', stack: ['Python', 'MNE', 'scikit-learn'], metrics: [{ value: '0.62', label: 'mean AUC' }], links: { code: 'https://github.com/jacksangster03/eeg-motor-imagery-decoding' }, evidence: 'Local build', tech: [] },
-  { slug: 'atmospheric', title: 'Atmospheric Intelligence', oneLiner: 'Multi-model forecast ingestion and station verification for Madrid.', summary: '', tier: 'archive', rank: 18, categories: ['science'], team: 'Solo', period: 'Aug 2026 –', status: 'In progress', stack: ['Python', 'FastAPI', 'DuckDB'], metrics: [{ value: '259', label: 'tests' }], links: {}, evidence: 'Local build', tech: [] },
-  { slug: 'casmi', title: 'CASMI 2026 structure identification', oneLiner: 'Molecular structure identification from tandem mass spectra: data audit, leakage-safe folds and a reproduced FPNet baseline.', summary: '', tier: 'archive', rank: 19, categories: ['science'], team: 'Solo', period: 'Nov 2026 –', status: 'In progress', stack: ['Python', 'RDKit', 'PyTorch'], metrics: [{ value: '0.51', label: 'reproduced NP-panel MRR' }], links: {}, evidence: 'Local build', tech: [] },
-  { slug: 'tox21', title: 'Tox21 toxicity prediction', oneLiner: 'Multitask neural networks against a random forest across 12 toxicity assays.', summary: '', tier: 'archive', rank: 20, categories: ['science'], team: 'Solo', period: 'Apr 2026', status: 'Built', stack: ['Python', 'DeepChem', 'PyTorch'], metrics: [], links: { code: 'https://github.com/jacksangster03/tox21-deepchem' }, evidence: 'Local build', tech: [] },
-  { slug: 'smiles-iupac', title: 'SMILES ↔ IUPAC', oneLiner: 'Transformer prototype with custom chemical tokenisers; GSoC 2026 proposal to DeepChem.', summary: '', tier: 'archive', rank: 21, categories: ['science'], team: 'Solo', period: 'Mar – Apr 2026', status: 'Prototype', stack: ['Python', 'PyTorch', 'DeepChem'], metrics: [], links: { code: 'https://github.com/jacksangster03/smiles-iupac' }, evidence: 'Local build', tech: [] },
-  { slug: 'ethereum-escrow', title: 'Ethereum Escrow', oneLiner: 'Solidity escrow with unit, fuzz and invariant tests in Foundry.', summary: '', tier: 'archive', rank: 22, categories: ['finance'], team: 'Solo', period: 'Oct 2026', status: 'Built', stack: ['Solidity', 'Foundry'], metrics: [], links: {}, evidence: 'Local build', tech: [] },
-  { slug: 'matchkey', title: 'MatchKey', oneLiner: 'AI job matching with an HR copilot and a multi-agent MCP backend.', summary: '', tier: 'archive', rank: 23, categories: ['ai'], competition: true, team: 'Team', recognition: 'Finalist · Accenture GenAI Mavericks', period: 'Nov 2025', status: 'Prototype', stack: ['FastAPI', 'PostgreSQL', 'MCP', 'Docker'], metrics: [], links: {}, evidence: 'Local build', tech: [] },
-  { slug: 'arcadia', title: 'Arcadia', oneLiner: 'Puzzle-gated secret-society platform built for GDG Tech Roulette.', summary: '', tier: 'archive', rank: 24, categories: ['ai'], competition: true, team: 'Team', recognition: 'Finalist · GDG Tech Roulette (top 9 of 32)', period: 'Apr 2026', status: 'Live', stack: ['Next.js', 'TypeScript'], metrics: [], links: { live: 'https://arcadiatechroulette.vercel.app', code: 'https://github.com/jacksangster03/ArcadiaTechRoulette' }, evidence: 'Live app', tech: [] },
-  { slug: 'doeat', title: 'DO EAT! rush-hour simulation', oneLiner: 'Interactive replay of a café rush-hour simulation for an IE group project.', summary: '', tier: 'archive', rank: 25, categories: ['science'], team: 'Team', period: 'Nov 2026', status: 'Live', stack: ['TypeScript'], metrics: [], links: { live: 'https://doeat-cafe-simulation.vercel.app' }, evidence: 'Live app', shots: [{ key: 'doeat', alt: 'DO EAT simulation replay', caption: 'Live app' }], tech: [] },
-  { slug: 'geomadrid', title: 'GeoMadrid', oneLiner: 'Map quiz on official boundaries for all 179 municipalities of the Community of Madrid.', summary: '', tier: 'archive', rank: 26, categories: ['ai'], team: 'Solo', period: '2026', status: 'Built', stack: ['TypeScript', 'Next.js'], metrics: [], links: { code: 'https://github.com/jacksangster03/geomadrid' }, evidence: 'Local build', tech: [] },
+  { slug: 'fincore', title: 'FinCore', oneLiner: 'Double-entry ledger with atomic, idempotent transfers and reconciliation.', summary: '', tier: 'archive', rank: 12, categories: ['finance'], team: 'Solo', period: 'Oct 2026', status: 'Built', stack: ['FastAPI', 'React', 'TypeScript', 'SQLite'], metrics: [{ value: '15', label: 'backend tests' }], links: {}, evidence: 'Terminal output', tech: [] },
+  { slug: 'rag-agent', title: 'Regulatory RAG agent', oneLiner: 'Page-cited RAG over drug-discovery and regulatory PDFs, with a guarded LLM router.', summary: '', tier: 'archive', rank: 13, categories: ['ai', 'science'], team: 'Solo', period: 'Oct 2026', status: 'Coursework', stack: ['Python', 'Hugging Face', 'FAISS', 'Qwen3-4B'], metrics: [{ value: '90%', label: 'answers correct, dev set' }], links: {}, evidence: 'Local build', tech: [] },
+  { slug: 'pathout', title: 'Pathout', oneLiner: 'Command dashboard for building evacuation: incident replay, stair loads and plan changes.', summary: '', tier: 'archive', rank: 14, categories: ['ai'], competition: true, team: 'Team', recognition: 'Finalist · IE Tech Venture Bootcamp', period: 'Oct 2026', status: 'Prototype', stack: ['React', 'TypeScript', 'Vite'], metrics: [], links: {}, evidence: 'Local build', tech: [] },
+  {
+    // Source: ~/IE/MCSBT/Term 1/Intro AI and ML/Final Project/evident_signal_intelligence/README.md (aggregate figures only;
+    // partner data confidential and absent from the repo). Group coursework project; all 15 commits by jacksangster03.
+    slug: 'evident',
+    title: 'Evident',
+    oneLiner: 'Growth-signal classification for a B2B sales pipeline, evaluated under a frozen protocol on real commercial data.',
+    summary:
+      'Evident sells software to dental laboratories. Its prospecting pipeline uses an AI research agent that writes a free-text list of “growth signals” and an A/B/C grade for every lab, and nobody checks that list. We built and evaluated a local language-model pipeline, plus rules, TF-IDF and sentence-embedding baselines, that reads each statement and decides whether it describes a genuine growth event, what kind, and how recent. Confidential data never left the laptop. We then tested whether better classification would have improved outreach order against real MQL and SQL outcomes. It would not have, and the write-up says so.',
+    tier: 'featured', rank: 4, categories: ['ai', 'finance'],
+    team: 'Team; pipeline and evaluation code mine',
+    period: 'Nov 2026', status: 'Built',
+    stack: ['Python', 'scikit-learn', 'sentence-transformers', 'Ollama (Qwen)', 'pandas', 'Streamlit'],
+    metrics: [
+      { value: '0.90', label: 'growth F1, 340 held-out statements' },
+      { value: '2,722', label: 'statements across 1,450 labs' },
+      { value: '17%', label: 'of grades broke the documented rule' },
+    ],
+    highlights: [
+      'Frozen evaluation protocol: a 43-statement dev set chooses prompts, regularisation and routing thresholds, then one scoring pass on 340 held-out statements.',
+      'Four model families compared: keyword rules (F1 0.80), TF-IDF + logistic regression, MPNet embeddings + logistic regression, and a local Qwen LLM with schema-validated JSON and verbatim evidence quotes (F1 0.90).',
+      'Data audit found 17% of A/B/C grades disagreed with the documented fit rule; a controlled re-grade from the recorded evidence obeyed it 100% of the time.',
+      'Commercial test against real MQL and SQL outcomes showed no outreach gain, so the recommendation was a verification tool, not lead re-prioritisation.',
+      'Paired lab-cluster bootstrap, McNemar and Holm correction over twelve pre-specified comparisons; one earlier claim withdrawn after audit.',
+    ],
+    steps: [
+      { title: 'Audit', text: 'Validate the export: 1,450 labs, 2,722 statements, 254 placeholders, and the grade-rule deviations.' },
+      { title: 'Annotate', text: 'One annotator labels 383 statements against a written guide; the labels are audited and versioned.' },
+      { title: 'Freeze', text: 'Prompts, hyperparameters and thresholds are chosen on the 43-statement dev set and written to a frozen config.' },
+      { title: 'Score once', text: 'Every model is scored once on the 340 held-out statements; cross-fitted rows are labelled as not held-out.' },
+      { title: 'Test the business claim', text: 'Would the better classifier have re-ordered outreach towards the labs that became MQLs and SQLs? No measurable difference.' },
+    ],
+    decisions: [
+      { q: 'Why run the LLM locally?', a: 'The partner’s data is confidential. Qwen through Ollama on the laptop meant no statement ever reached an external API.' },
+      { q: 'Why report that there was no sales uplift?', a: 'Because the outcome test did not show one. The defensible value is signal quality and auditability; claiming prioritisation gains would not survive a second look.' },
+      { q: 'Why keep the rules baseline?', a: 'It is free, transparent and best at placeholders and hiring statements; it also shows what the LLM adds (context-dependent distinctions) and what it does not.' },
+    ],
+    links: {},
+    shots: [{ key: 'evident-f1', alt: 'Bar chart of growth-event F1 on the 340 held-out statements: rules 0.80, TF-IDF 0.74, MPNet 0.75, Qwen few-shot 0.90', caption: 'Held-out growth F1 by model family (figure drawn from the project README)' }],
+    evidence: 'Screenshot',
+    tech: ['Python', 'Machine learning', 'LLMs & RAG', 'NLP'],
+    related: ['argo', 'seil'],
+  },
+  { slug: 'xrpl-medisettle', title: 'XRPL MediSettle', oneLiner: 'Conditional escrow payments on the XRP Ledger testnet with a read-only dashboard.', summary: '', tier: 'archive', rank: 16, categories: ['finance'], team: 'Solo', period: 'Oct 2026', status: 'Built', stack: ['Python', 'XRPL'], metrics: [], links: {}, evidence: 'Local build', tech: [] },
+  { slug: 'briefly', title: 'Briefly', oneLiner: 'Portfolio-aware market briefs and event alerts via Telegram and email.', summary: '', tier: 'archive', rank: 17, categories: ['finance', 'ai'], team: 'Solo', period: 'Apr 2026 –', status: 'In progress', stack: ['Python', 'Telegram', 'Finnhub'], metrics: [], links: { code: 'https://github.com/jacksangster03/Briefly' }, evidence: 'Local build', tech: [] },
+  { slug: 'eeg', title: 'EEG motor-imagery decoding', oneLiner: 'CSP + LDA brain-computer-interface pipeline across all 109 PhysioNet subjects.', summary: '', tier: 'archive', rank: 18, categories: ['science'], team: 'Solo', period: 'Jul 2026', status: 'Built', stack: ['Python', 'MNE', 'scikit-learn'], metrics: [{ value: '0.62', label: 'mean AUC' }], links: { code: 'https://github.com/jacksangster03/eeg-motor-imagery-decoding' }, evidence: 'Local build', tech: [] },
+  { slug: 'atmospheric', title: 'Atmospheric Intelligence', oneLiner: 'Multi-model forecast ingestion and station verification for Madrid.', summary: '', tier: 'archive', rank: 19, categories: ['science'], team: 'Solo', period: 'Aug 2026 –', status: 'In progress', stack: ['Python', 'FastAPI', 'DuckDB'], metrics: [{ value: '259', label: 'tests' }], links: {}, evidence: 'Local build', tech: [] },
+  { slug: 'casmi', title: 'CASMI 2026 structure identification', oneLiner: 'Molecular structure identification from tandem mass spectra: data audit, leakage-safe folds and a reproduced FPNet baseline.', summary: '', tier: 'archive', rank: 20, categories: ['science'], team: 'Solo', period: 'Nov 2026 –', status: 'In progress', stack: ['Python', 'RDKit', 'PyTorch'], metrics: [{ value: '0.51', label: 'reproduced NP-panel MRR' }], links: {}, evidence: 'Local build', tech: [] },
+  { slug: 'tox21', title: 'Tox21 toxicity prediction', oneLiner: 'Multitask neural networks against a random forest across 12 toxicity assays.', summary: '', tier: 'archive', rank: 21, categories: ['science'], team: 'Solo', period: 'Apr 2026', status: 'Built', stack: ['Python', 'DeepChem', 'PyTorch'], metrics: [], links: { code: 'https://github.com/jacksangster03/tox21-deepchem' }, evidence: 'Local build', tech: [] },
+  { slug: 'smiles-iupac', title: 'SMILES ↔ IUPAC', oneLiner: 'Transformer prototype with custom chemical tokenisers; GSoC 2026 proposal to DeepChem.', summary: '', tier: 'archive', rank: 22, categories: ['science'], team: 'Solo', period: 'Mar – Apr 2026', status: 'Prototype', stack: ['Python', 'PyTorch', 'DeepChem'], metrics: [], links: { code: 'https://github.com/jacksangster03/smiles-iupac' }, evidence: 'Local build', tech: [] },
+  { slug: 'ethereum-escrow', title: 'Ethereum Escrow', oneLiner: 'Solidity escrow with unit, fuzz and invariant tests in Foundry.', summary: '', tier: 'archive', rank: 23, categories: ['finance'], team: 'Solo', period: 'Oct 2026', status: 'Built', stack: ['Solidity', 'Foundry'], metrics: [], links: {}, evidence: 'Local build', tech: [] },
+  { slug: 'matchkey', title: 'MatchKey', oneLiner: 'AI job matching with an HR copilot and a multi-agent MCP backend.', summary: '', tier: 'archive', rank: 24, categories: ['ai'], competition: true, team: 'Team', recognition: 'Finalist · Accenture GenAI Mavericks', period: 'Nov 2025', status: 'Prototype', stack: ['FastAPI', 'PostgreSQL', 'MCP', 'Docker'], metrics: [], links: {}, evidence: 'Local build', tech: [] },
+  { slug: 'arcadia', title: 'Arcadia', oneLiner: 'Puzzle-gated secret-society platform built for GDG Tech Roulette.', summary: '', tier: 'archive', rank: 25, categories: ['ai'], competition: true, team: 'Team', recognition: 'Finalist · GDG Tech Roulette (top 9 of 32)', period: 'Apr 2026', status: 'Live', stack: ['Next.js', 'TypeScript'], metrics: [], links: { live: 'https://arcadiatechroulette.vercel.app', code: 'https://github.com/jacksangster03/ArcadiaTechRoulette' }, evidence: 'Live app', tech: [] },
+  { slug: 'doeat', title: 'DO EAT! rush-hour simulation', oneLiner: 'Interactive replay of a café rush-hour simulation for an IE group project.', summary: '', tier: 'archive', rank: 26, categories: ['science'], team: 'Team', period: 'Nov 2026', status: 'Live', stack: ['TypeScript'], metrics: [], links: { live: 'https://doeat-cafe-simulation.vercel.app' }, evidence: 'Live app', shots: [{ key: 'doeat', alt: 'DO EAT simulation replay', caption: 'Live app' }], tech: [] },
+  { slug: 'close-the-books', title: 'Close the Books', oneLiner: 'Bank reconciliation against open invoices for a synthetic 17-entity group: allocation, categories and exception codes.', summary: '', tier: 'archive', rank: 28, categories: ['finance'], competition: true, team: 'Team of 5', recognition: 'Participant · Talky × Anthropic Claude Code Hackathon', period: 'Nov 2026', status: 'Prototype', stack: ['Python', 'pandas'], metrics: [], links: {}, evidence: 'Local build', tech: [] },
+  { slug: 'geomadrid', title: 'GeoMadrid', oneLiner: 'Map quiz on official boundaries for all 179 municipalities of the Community of Madrid.', summary: '', tier: 'archive', rank: 27, categories: ['ai'], team: 'Solo', period: '2026', status: 'Built', stack: ['TypeScript', 'Next.js'], metrics: [], links: { code: 'https://github.com/jacksangster03/geomadrid' }, evidence: 'Local build', tech: [] },
 ];
 
 export const byRank = [...projects].sort((a, b) => a.rank - b.rank);

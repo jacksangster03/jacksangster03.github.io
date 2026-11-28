@@ -20,10 +20,38 @@ export interface Activity {
 
 export const activity: Activity[] = [
   {
+    // Source: ~/IE/MCSBT/External/Done/Talky x Anthropic (PLAN.md: Sat 7 Nov 2026, La Nave Madrid, ~70 people, team of 5). No ranking recorded.
+    slug: 'talky-anthropic-hackathon-2026',
+    title: 'Claude Code Hackathon: Close the Books',
+    result: 'Participant · team of 5',
+    date: 'Nov 2026', sort: '2026-11-07',
+    text: 'One-day challenge by Talky and the Claude community with Anthropic’s support, at La Nave, Madrid: reconcile bank movements against open invoices for a synthetic industrial group and code the exceptions.',
+    project: 'close-the-books',
+    kind: 'hackathon',
+  },
+  {
+    // Source: cv-builder master_cv.yaml (GSK × IE Biopharma & AI Gateway 2025/26), ~/.claude/context/background.md (11 sessions).
+    slug: 'gsk-gateway-2026',
+    title: 'GSK × IE Biopharma & AI Gateway',
+    result: 'Team project',
+    date: '2025 – 2026', sort: '2026-03-15', dateNote: 'dates to confirm',
+    text: 'Eleven-session industry gateway during the Master in Management: a team project on streamlining regulatory compliance in global clinical research.',
+    kind: 'programme',
+  },
+  {
+    // Source: ~/IE/MCSBT/External/Energy Transformation Gateway (agenda); stated by Jack 28 Nov 2026. In progress; no outcome claimed.
+    slug: 'repsol-gateway-2027',
+    title: 'Energy Transformation & Circularity Gateway with Repsol',
+    result: 'In progress',
+    date: '2026 – 2027', sort: '2026-11-20', dateNote: 'dates to confirm',
+    text: 'Industry project within the Master in Computer Science & Business Technology, run with Repsol. Started; outcomes to follow.',
+    kind: 'programme',
+  },
+  {
     slug: 'kearney-datathon-2026',
     title: 'Kearney × IE Sustainability Datathon',
     result: 'In progress',
-    date: 'Nov 2026', sort: '2026-11',
+    date: 'Nov 2026', sort: '2026-11-25',
     text: 'Team Tierra: zero-emission transition model for EMT Madrid’s 2,210-bus fleet, built from public data only. Every line, every depot, year by year to 2035.',
     project: 'tierra',
     kind: 'competition',

@@ -1,0 +1,143 @@
+---
+// Three V4 homepage explorations sharing one component set.
+//   a: compact scientific editorial   b: living scientific canvas   c: personal research notebook
+import LayoutV3 from '../../layouts/LayoutV3.astro';
+import Hero from '../../components/v4/Hero.astro';
+import Showcase from '../../components/v4/Showcase.astro';
+import Filmstrip from '../../components/v4/Filmstrip.astro';
+import Now from '../../components/v4/Now.astro';
+import Skeletal from '../../components/v4/Skeletal.astro';
+import Krebs from '../../components/v4/Krebs.astro';
+import Protein from '../../components/v4/Protein.astro';
+import Map from '../../components/v3/Map.astro';
+import Icon from '../../components/v2/Icon.astro';
+import ProjectData from '../../components/ProjectData.astro';
+import DetailSheet from '../../components/DetailSheet.astro';
+import { Image } from 'astro:assets';
+import portrait from '../../assets/photos/jack-bryce-canyon.jpg';
+import { getProject, byRank, CATEGORY_LABEL } from '../../data/projects';
+import { education, profile } from '../../data/profile';
+import { recent } from '../../data/activity';
+
+export function getStaticPaths() { return ['a', 'b', 'c'].map((v) => ({ params: { v } })); }
+const v = Astro.params.v as 'a' | 'b' | 'c';
+const layout = v === 'a' ? 'split' : v === 'b' ? 'canvas' : 'figure';
+const show = ['memory-lab', 'evident', 'repmint', 'argo', 'tierra', 'seil', 'sentinel'].map(getProject);
+const strip = recent.filter((a) => a.photo || a.result).slice(0, 12);
+const steps = [...education].reverse();
+const areas = [
+  { key: 'science', title: 'Science', text: 'Molecules, neurons and the experiments that check a result.', n: byRank.filter((p) => p.categories.includes('science')).length },
+  { key: 'ai', title: 'AI', text: 'Models that are evaluated before they are believed, and systems around them.', n: byRank.filter((p) => p.categories.includes('ai')).length },
+  { key: 'finance', title: 'Finance', text: 'Pricing, risk and decisions with a number attached.', n: byRank.filter((p) => p.categories.includes('finance')).length },
+];
+const titles = { a: 'Exploration A: scientific editorial', b: 'Exploration B: living canvas', c: 'Exploration C: research notebook' };
+const fig = (n: number, text: string) => (v === 'c' ? `Fig. ${n}. ${text}` : text);
+---
+<LayoutV3 title={`Jack Sangster. ${titles[v]}`} description={profile.intro} path={`/explore/${v}/`}>
+  <ProjectData />
+  <div class:list={['x', `x-${v}`]}>
+    <Hero layout={layout} />
+
+    {v === 'a' && (
+      <section class="section areas" id="next" aria-label="Areas">
+        <div class="wrap">
+          <ul class="agrid" data-stagger>
+            {areas.map((a) => <li><a href={`/projects/?view=${a.key}`}><span class="at">{a.title}</span><span class="ax">{a.text}</span><span class="an mono">{a.n} projects <Icon name="arrow" size={14} class="arrow" /></span></a></li>)}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="section sw" id={v === 'a' ? undefined : 'next'} aria-labelledby="sw-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker mask"><span>{v === 'c' ? '1. Selected work' : 'Selected work'}</span></p>
+          <div class="row"><h2 id="sw-h" class="h-section"><span class="mask"><span>Things I've built.</span></span></h2><a class="tlink" href="/projects/" data-reveal>All {byRank.length} projects <Icon name="arrow" size={16} class="arrow" /></a></div>
+        </div>
+        <div data-reveal><Showcase projects={show} /></div>
+        {v === 'c' && <p class="figcap" data-reveal>{fig(2, 'Seven projects, five and a half seconds each. Screens are from local or live builds; the Evident figure is drawn from the project write-up.')}</p>}
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="ab-h">
+      {v !== 'c' && <Skeletal side={v === 'b' ? 'left' : 'right'} opacity={v === 'b' ? 0.1 : 0.07} />}
+      <div class="wrap abgrid">
+        <div class="abcopy">
+          <p class="kicker mask"><span>{v === 'c' ? '2. Background' : 'About'}</span></p>
+          <h2 id="ab-h" class="h-section"><span class="mask"><span>From molecules</span></span><span class="mask"><span>to machines.</span></span></h2>
+          <p class="atext" data-reveal>Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. What holds it together is an interest in how machine learning solves real problems in science, healthcare and finance.</p>
+          <a class="tlink" href="/about/" data-reveal data-delay="1">Full background <Icon name="arrow" size={16} class="arrow" /></a>
+          <ol class="tl" data-stagger>
+            {steps.map((e, i) => <li><span class="tw mono">{e.when}</span><span class="td">{e.degree}</span><span class="ts">{e.faculty ?? e.school}{i === steps.length - 1 ? ' · in progress' : ''}</span></li>)}
+          </ol>
+        </div>
+        <div class="abvis">
+          {v === 'b' ? (
+            <figure class="photo" data-reveal><Image src={portrait} alt="Jack Sangster at Bryce Canyon" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 40vw" format="webp" quality={78} loading="lazy" /></figure>
+          ) : (
+            <div class="sci" data-reveal>
+              <Protein class="in-view" caption={true}>{fig(3, 'Human choline kinase beta, Cα trace from PDB 3FEG. The enzyme from my final-year project.')}</Protein>
+              <Krebs>{fig(4, 'The citric acid cycle, eight intermediates in order. Biochemistry was the first discipline.')}</Krebs>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section class="section act" id="milestones" aria-labelledby="ms-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker mask"><span>{v === 'c' ? '3. Activity and milestones' : 'Activity and milestones'}</span></p>
+          <div class="row"><h2 id="ms-h" class="h-section"><span class="mask"><span>Out building things.</span></span></h2><a class="tlink" href="/activity/" data-reveal>Full archive <Icon name="arrow" size={16} class="arrow" /></a></div>
+        </div>
+      </div>
+      <div class="wrap" data-reveal><Filmstrip items={strip} /></div>
+    </section>
+
+    <Now />
+
+    {v !== 'a' && <Map />}
+
+    {v === 'b' && (
+      <section class="section" id="research-strip" aria-labelledby="rs-h">
+        <div class="wrap rsgrid">
+          <div><p class="kicker mask"><span>Research</span></p><h2 id="rs-h" class="h-section"><span class="mask"><span>Before the keyboard.</span></span></h2><p class="lede" data-reveal>Three years of wet-lab biochemistry taught me to distrust a result until the controls agree. The structure on the right is the enzyme I characterised.</p><a class="tlink" href="/research/" data-reveal>Research <Icon name="arrow" size={16} class="arrow" /></a></div>
+          <div data-reveal><Protein>Human choline kinase beta, Cα trace from PDB 3FEG.</Protein></div>
+        </div>
+      </section>
+    )}
+  </div>
+  <DetailSheet />
+</LayoutV3>
+
+<style is:global>
+  .x .section { padding-block: clamp(48px, 7vw, 96px); }
+  .x-c .section { padding-block: clamp(40px, 5vw, 64px); }
+  .x .section-head { margin-bottom: clamp(20px, 3vw, 36px); }
+  .x .areas { padding-block: 0 clamp(40px, 5vw, 64px); }
+  .x .agrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .x .agrid li + li { border-left: 1px solid var(--rule); }
+  .x .agrid a { display: grid; gap: 6px; padding: var(--s5) var(--s4); text-decoration: none; transition: background-color var(--dur-small); }
+  .x .agrid a:hover { background: var(--surface); }
+  .x .at { font-family: var(--f-display); font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
+  .x .ax { color: var(--muted); font-size: 14.5px; max-width: 30ch; }
+  .x .an { font-size: 12px; color: var(--accent-ink); display: inline-flex; gap: 6px; align-items: center; margin-top: 4px; }
+  .x .figcap { margin-top: var(--s4); font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+  .x .about { position: relative; }
+  .x .abgrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .x .abcopy { display: grid; gap: var(--s4); }
+  .x .atext { color: var(--muted); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.65; max-width: 52ch; }
+  .x .tl { margin-top: var(--s4); border-top: 1px solid var(--rule); }
+  .x .tl li { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: 2px var(--s4); padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .x .tw { font-size: 12px; color: var(--muted); grid-row: 1 / span 2; padding-top: 3px; }
+  .x .td { font-family: var(--f-display); font-weight: 700; font-size: 16px; letter-spacing: -.015em; }
+  .x .ts { font-size: 13.5px; color: var(--muted); }
+  .x .sci { display: grid; gap: var(--s6); justify-items: center; }
+  .x .photo { margin: 0; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; max-width: 440px; }
+  .x .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .x .rsgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .x .rsgrid > div:first-child { display: grid; gap: var(--s3); }
+  .x-c .h-section { font-size: clamp(26px, 3vw, 36px); }
+  .x-b .section.tint { background: transparent; }
+  @media (max-width: 860px) { .x .agrid { grid-template-columns: 1fr; } .x .agrid li + li { border-left: 0; border-top: 1px solid var(--rule); } .x .abgrid, .x .rsgrid { grid-template-columns: 1fr; } }
+</style>
