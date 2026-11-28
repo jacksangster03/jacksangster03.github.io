@@ -272,7 +272,7 @@ export const projects: Project[] = [
     title: 'AI Memory Lab',
     oneLiner: 'Reproducible experiments on catastrophic forgetting, developed for [YOU] on AI + X (IE University × UC Berkeley).',
     summary:
-      'Developed as part of [YOU] on AI + X, a joint programme between IE University and UC Berkeley. A study of what neural networks forget when they learn tasks in sequence. Sixty stored runs reproduce the reference results within 0.1 percentage points, and every number on the website is generated from those runs.',
+      'Developed as part of [YOU] on AI + X, a collaborative programme between IE University and UC Berkeley, for which I was selected as one of 20 students from over 200 applicants. A study of what neural networks forget when they learn tasks in sequence. Sixty stored runs reproduce the reference results within 0.1 percentage points, and every number on the website is generated from those runs.',
     tier: 'showcase', rank: 1, categories: ['science', 'ai'],
     team: 'Solo',
     period: 'Nov 2026', status: 'Live',
