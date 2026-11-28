@@ -1,0 +1,223 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Media from '../../components/Media.astro';
+import ProjectData from '../../components/ProjectData.astro';
+import DetailSheet from '../../components/DetailSheet.astro';
+import { prominent, getProject, CATEGORY_LABEL, type Project } from '../../data/projects';
+
+export function getStaticPaths() {
+  return prominent.map((p) => ({ params: { slug: p.slug } }));
+}
+const p: Project = getProject(Astro.params.slug!);
+const i = prominent.findIndex((x) => x.slug === p.slug);
+const prev = prominent[(i - 1 + prominent.length) % prominent.length];
+const next = prominent[(i + 1) % prominent.length];
+const related = (p.related ?? []).map(getProject).filter(Boolean);
+const shots = p.shots ?? [];
+---
+<Layout title={`${p.title}: ${p.oneLiner}`} description={p.oneLiner} variant="case">
+  <ProjectData />
+  <article class="case">
+    <header class="wrap ch">
+      <nav class="crumbs mono" aria-label="Breadcrumb">
+        <a href="/ha/#work">Work</a><span aria-hidden="true">/</span>
+        <a href={`/ha/#explore?domain=${p.categories[0]}`}>{CATEGORY_LABEL[p.categories[0]]}</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{p.title}</span>
+      </nav>
+      <h1>{p.title}</h1>
+      <p class="lede">{p.oneLiner}</p>
+      <dl class="glance">
+        <div><dt>Team</dt><dd>{p.team}</dd></div>
+        <div><dt>When</dt><dd>{p.period}</dd></div>
+        <div><dt>Status</dt><dd>{p.status}</dd></div>
+        <div><dt>{p.recognition ? 'Recognition' : 'Domain'}</dt><dd>{p.recognition ?? p.categories.map((c) => CATEGORY_LABEL[c]).join(' · ')}</dd></div>
+      </dl>
+      <p class="links">
+        {p.links.live && <a class="btn primary" href={p.links.live} rel="noopener">Open live app ↗</a>}
+        {p.links.code && <a class="btn" href={p.links.code} rel="noopener">Code ↗</a>}
+      </p>
+    </header>
+
+    <div class="wrap hero-media">
+      {shots.length > 1 ? (
+        <div class="gallery" data-gallery>
+          <div class="g-tabs" role="tablist" aria-label="Screens">
+            {shots.map((s, k) => (
+              <button type="button" role="tab" id={`g-${k}`} aria-controls={`gp-${k}`} aria-selected={k === 0 ? 'true' : 'false'} tabindex={k === 0 ? 0 : -1}>{s.caption}</button>
+            ))}
+          </div>
+          {shots.map((_, k) => (
+            <div role="tabpanel" id={`gp-${k}`} aria-labelledby={`g-${k}`} hidden={k !== 0}>
+              <Media project={p} index={k} sizes="(max-width: 1280px) 100vw, 1280px" widths={[800, 1280, 1920]} eager={k === 0} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <Media project={p} sizes="(max-width: 1280px) 100vw, 1280px" widths={[800, 1280, 1920]} eager />
+      )}
+      {shots[0] && shots.length === 1 && <p class="cap mono">{shots[0].caption}</p>}
+      {!shots.length && p.terminal && <p class="cap mono">{p.terminal.caption}</p>}
+    </div>
+
+    <div class="wrap body">
+      <section class="overview">
+        <h2 class="label">Overview</h2>
+        <p class="sum">{p.summary}</p>
+        <dl class="metrics">
+          {p.metrics.map((m) => <div><dd>{m.value}</dd><dt>{m.label}</dt></div>)}
+        </dl>
+      </section>
+
+      {p.highlights && (
+        <section>
+          <h2 class="label">Highlights</h2>
+          <ul class="hl">{p.highlights.map((h) => <li>{h}</li>)}</ul>
+        </section>
+      )}
+
+      {p.steps && (
+        <section aria-labelledby="how">
+          <h2 class="label" id="how">How it works</h2>
+          <div class="steps" data-steps>
+            <ol class="s-list" role="tablist" aria-orientation="vertical" aria-label="Steps">
+              {p.steps.map((s, k) => (
+                <li role="presentation"><button type="button" role="tab" id={`s-${k}`} aria-controls="s-panel" aria-selected={k === 0 ? 'true' : 'false'} tabindex={k === 0 ? 0 : -1}><span class="mono">{String(k + 1).padStart(2, '0')}</span> {s.title}</button></li>
+              ))}
+            </ol>
+            <div class="s-panel" id="s-panel" role="tabpanel" aria-live="polite">
+              {p.steps.map((s, k) => <p data-step={k} hidden={k !== 0}><strong>{s.title}.</strong> {s.text}</p>)}
+              <div class="s-track" aria-hidden="true">{p.steps.map((_, k) => <i class:list={[k === 0 && 'on']}></i>)}</div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {p.decisions && (
+        <section>
+          <h2 class="label">Decisions</h2>
+          <div class="dec">
+            {p.decisions.map((d) => (
+              <details><summary>{d.q}</summary><p>{d.a}</p></details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section>
+        <h2 class="label">Stack</h2>
+        <p class="stack">{p.stack.map((s) => <span class="chip">{s}</span>)}</p>
+      </section>
+
+      {related.length > 0 && (
+        <section>
+          <h2 class="label">Related</h2>
+          <ul class="rel">
+            {related.map((r) => (
+              <li>{r.tier !== 'archive' ? <a href={`/work/${r.slug}/`}><strong>{r.title}</strong><span>{r.oneLiner}</span></a> : <button type="button" data-details={r.slug}><strong>{r.title}</strong><span>{r.oneLiner}</span></button>}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+
+    <nav class="wrap pn" aria-label="More projects">
+      <a href={`/work/${prev.slug}/`} class="pn-a"><span class="mono">← Previous</span><strong>{prev.title}</strong></a>
+      <a href={`/work/${next.slug}/`} class="pn-a next"><span class="mono">Next →</span><strong>{next.title}</strong></a>
+    </nav>
+  </article>
+  <DetailSheet />
+
+  <script>
+    // Generic roving tabs for the screen gallery and the step trace.
+    function tabs(root: Element | null, onChange: (k: number) => void) {
+      if (!root) return;
+      const t = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const go = (k: number, focus = false) => {
+        t.forEach((b, j) => { b.setAttribute('aria-selected', String(j === k)); b.tabIndex = j === k ? 0 : -1; });
+        if (focus) t[k].focus();
+        onChange(k);
+      };
+      t.forEach((b, k) => {
+        b.addEventListener('click', () => go(k));
+        b.addEventListener('keydown', (e) => {
+          const fwd = ['ArrowRight', 'ArrowDown'].includes(e.key), back = ['ArrowLeft', 'ArrowUp'].includes(e.key);
+          if (fwd || back) { e.preventDefault(); go((k + (fwd ? 1 : -1) + t.length) % t.length, true); }
+        });
+      });
+    }
+    const g = document.querySelector('[data-gallery]');
+    tabs(g, (k) => g?.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach((p, j) => (p.hidden = j !== k)));
+    const s = document.querySelector('[data-steps]');
+    tabs(s, (k) => {
+      s?.querySelectorAll<HTMLElement>('[data-step]').forEach((p, j) => (p.hidden = j !== k));
+      s?.querySelectorAll('.s-track i').forEach((x, j) => x.classList.toggle('on', j <= k));
+    });
+  </script>
+
+  <style>
+    .ch { padding-top: clamp(24px, 4vw, 48px); display: grid; gap: var(--s4); }
+    .crumbs { font-size: 12px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; }
+    .crumbs a { text-decoration: none; } .crumbs a:hover { color: var(--ink); text-decoration: underline; }
+    h1 { font-family: var(--f-display); font-size: clamp(48px, 7vw, 104px); line-height: .95; letter-spacing: -.025em; }
+    .lede { font-size: clamp(18px, 1.8vw, 22px); max-width: 52ch; }
+    .glance { margin: var(--s3) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--rule); }
+    .glance div { padding: 14px 16px 14px 0; }
+    .glance div + div { padding-left: 16px; border-left: 1px solid var(--rule); }
+    .glance dt { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .glance dd { margin: 4px 0 0; font-size: 15px; }
+    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-media { margin-top: var(--s6); }
+    .hero-media :global(.media) { aspect-ratio: 16 / 10; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+    .cap { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .g-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .g-tabs button { font-family: var(--f-mono); font-size: 12px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: transparent; cursor: pointer; color: var(--muted); }
+    .g-tabs button[aria-selected='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .body { display: grid; gap: clamp(40px, 5vw, 64px); padding-block: clamp(48px, 6vw, 88px); max-width: 920px; }
+    .body section { display: grid; gap: var(--s4); }
+    .sum { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; }
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--rule); }
+    .metrics div { padding: 16px 12px 0 0; }
+    .metrics dd { margin: 0; font-family: var(--f-display); font-size: clamp(30px, 3.4vw, 44px); line-height: 1; }
+    .metrics dt { margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .hl { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .hl li { padding-left: 20px; position: relative; font-size: 16.5px; }
+    .hl li::before { content: ''; position: absolute; left: 0; top: .65em; width: 8px; height: 1px; background: var(--ink); }
+    .steps { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5); align-items: start; }
+    .s-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+    .s-list button { width: 100%; text-align: left; padding: 10px 12px; border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer; font-size: 15px; color: var(--muted); display: flex; gap: 10px; transition: background-color var(--dur-small), color var(--dur-small); }
+    .s-list button .mono { font-size: 11px; padding-top: 3px; }
+    .s-list button:hover { color: var(--ink); }
+    .s-list button[aria-selected='true'] { color: var(--ink); background: var(--raised); border-color: var(--rule); box-shadow: var(--shadow); }
+    .s-panel { padding: var(--s5); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); min-height: 160px; display: grid; align-content: space-between; gap: var(--s5); font-size: 17px; }
+    .s-track { display: flex; gap: 4px; }
+    .s-track i { flex: 1; height: 3px; border-radius: 2px; background: var(--rule); transition: background-color var(--dur-medium); }
+    .s-track i.on { background: var(--ink); }
+    .dec { display: grid; border-top: 1px solid var(--rule); }
+    .dec details { border-bottom: 1px solid var(--rule); padding: 14px 0; }
+    .dec summary { cursor: pointer; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+    .dec summary::after { content: '+'; font-family: var(--f-mono); color: var(--muted); }
+    .dec details[open] summary::after { content: '–'; }
+    .dec summary::-webkit-details-marker { display: none; }
+    .dec p { margin-top: 10px; color: var(--muted); max-width: 64ch; }
+    .stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rel { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3); }
+    .rel a, .rel button { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--rule); border-radius: var(--radius-lg); text-decoration: none; background: var(--raised); text-align: left; width: 100%; cursor: pointer; transition: transform var(--dur-small) var(--ease-out), box-shadow var(--dur-small); }
+    .rel a:hover, .rel button:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); }
+    .rel strong { font-family: var(--f-display); font-size: 22px; font-weight: 500; }
+    .rel span { color: var(--muted); font-size: 14px; }
+    .pn { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); padding-bottom: var(--s8); }
+    .pn-a { display: grid; gap: 4px; padding: 20px; border-top: 1px solid var(--rule); text-decoration: none; }
+    .pn-a .mono { font-size: 12px; color: var(--muted); }
+    .pn-a strong { font-family: var(--f-display); font-size: 28px; font-weight: 500; }
+    .pn-a.next { text-align: right; }
+    .pn-a:hover strong { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+    @media (max-width: 767px) {
+      .glance { grid-template-columns: 1fr 1fr; }
+      .glance div:nth-child(3) { padding-left: 0; border-left: 0; }
+      .glance div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+      .steps { grid-template-columns: 1fr; }
+      .rel { grid-template-columns: 1fr; }
+      .metrics dd { font-size: 28px; }
+    }
+  </style>
+</Layout>

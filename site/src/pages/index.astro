@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Portfolio prototypes" variant="index">
+  <section class="wrap choose">
+    <p class="label">Local prototypes · not deployed</p>
+    <h1>Two hero layouts, same content</h1>
+    <p class="lead">Everything below the hero is shared, so the comparison is only about the first screen.</p>
+    <div class="opts">
+      <a href="/ha/" class="opt">
+        <span class="mono">H-A</span>
+        <strong>Split with constellation</strong>
+        <span>Facts on the left; an interactive project map with a live preview on the right. Mobile switches to a swipeable project rail.</span>
+      </a>
+      <a href="/hc/" class="opt">
+        <span class="mono">H-C</span>
+        <strong>Editorial index sheet</strong>
+        <span>A FOCUS / EDUCATION / WORK / BASED spec table beside a large media frame with the three lead projects.</span>
+      </a>
+    </div>
+  </section>
+  <style>
+    .choose { padding-block: clamp(48px, 10vw, 120px); display: grid; gap: 16px; }
+    h1 { font-family: var(--f-display); font-size: clamp(40px, 6vw, 76px); letter-spacing: -.02em; line-height: 1; }
+    .lead { color: var(--muted); font-size: 18px; max-width: 52ch; }
+    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .opt { display: grid; gap: 8px; padding: 28px; border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--raised); text-decoration: none; transition: transform var(--dur-small) var(--ease-out), box-shadow var(--dur-small); }
+    .opt:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+    .opt strong { font-family: var(--f-display); font-size: 30px; font-weight: 500; }
+    .opt span:last-child { color: var(--muted); }
+    @media (max-width: 767px) { .opts { grid-template-columns: 1fr; } }
+  </style>
+</Layout>

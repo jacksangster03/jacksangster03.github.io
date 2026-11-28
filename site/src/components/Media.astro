@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+import { img } from '../data/media';
+
+interface Props {
+  project: Project;
+  index?: number;
+  sizes?: string;
+  widths?: number[];
+  eager?: boolean;
+  label?: boolean;
+  class?: string;
+  fit?: 'cover' | 'contain';
+}
+const { project: p, index = 0, sizes = '(max-width: 767px) 100vw, 50vw', widths = [480, 800, 1200, 1600], eager = false, label = true, class: cls = '', fit = 'cover' } = Astro.props;
+const shot = p.shots?.[index];
+const light = shot ? img(shot.key, shot.themed ? 'light' : undefined) : undefined;
+const dark = shot?.themed ? img(shot.key, 'dark') : undefined;
+const loading = eager ? 'eager' : 'lazy';
+const escHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const termHtml = (p.terminal?.lines ?? [])
+  .map((l) => {
+    const cls = l.startsWith('$') ? 'cmd' : l.includes('passed') ? 'ok' : l.startsWith('MODE') ? 'head' : '';
+    return `<span class="${cls}">${escHtml(l) || ' '}</span>`;
+  })
+  .join('\n');
+---
+<figure class:list={['media', `fit-${fit}`, cls]}>
+  {shot && light ? (
+    <>
+      <Image src={light} alt={shot.alt} widths={widths} sizes={sizes} loading={loading} format="webp" quality={78} class:list={[dark && 'theme-light-only']} />
+      {dark && <Image src={dark} alt={shot.alt} widths={widths} sizes={sizes} loading={loading} format="webp" quality={78} class="theme-dark-only" />}
+      {label && <figcaption class="evidence">{p.evidence}</figcaption>}
+    </>
+  ) : p.terminal ? (
+    <div class="term" role="img" aria-label={`${p.terminal.title}: ${p.terminal.lines.filter(Boolean).join('; ')}`}>
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.terminal.title}</span></div>
+      <pre aria-hidden="true" set:html={termHtml}></pre>
+      {label && <figcaption class="evidence">{p.evidence}</figcaption>}
+    </div>
+  ) : (
+    <div class="typo" aria-hidden="true"><span>{p.title}</span></div>
+  )}
+</figure>
+
+<style>
+  .media { margin: 0; position: relative; overflow: hidden; background: var(--media-bg); border-radius: var(--radius); border: 1px solid var(--rule); isolation: isolate; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .fit-contain :global(img) { object-fit: contain; }
+  .evidence { position: absolute; right: 10px; bottom: 10px; z-index: 2; }
+  .term { height: 100%; background: #0f1112; color: #d6d9dc; display: flex; flex-direction: column; }
+  .term-bar { display: flex; align-items: center; gap: 6px; padding: 10px 12px; border-bottom: 1px solid #23272b; font-family: var(--f-mono); font-size: 11px; color: #8b9096; }
+  .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3f44; }
+  .term-bar span { margin-left: 8px; }
+  .term pre { margin: 0; padding: 16px 18px; font-family: var(--f-mono); font-size: clamp(11px, 1.05vw, 13px); line-height: 1.75; overflow: auto; flex: 1; }
+  .term :global(.cmd) { color: #93a3ff; } .term :global(.ok) { color: #4fd1b8; } .term :global(.head) { color: #8b9096; }
+  .typo { height: 100%; min-height: 160px; display: grid; place-items: end start; padding: 18px; background:
+    repeating-linear-gradient(90deg, transparent 0 23px, color-mix(in srgb, var(--rule) 60%, transparent) 23px 24px),
+    var(--media-bg); }
+  .typo span { font-family: var(--f-display); font-size: 26px; letter-spacing: -.01em; color: var(--muted); }
+</style>

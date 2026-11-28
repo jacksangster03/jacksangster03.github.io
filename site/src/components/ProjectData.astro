@@ -1,0 +1,27 @@
+---
+// Serialises the data the client needs (preview dock, H-C frame, details sheet).
+import { byRank, CATEGORY_LABEL } from '../data/projects';
+import { posterUrls } from '../data/media';
+
+const data = await Promise.all(
+  byRank.map(async (p) => ({
+    slug: p.slug,
+    title: p.title,
+    oneLiner: p.oneLiner,
+    team: p.team,
+    period: p.period,
+    status: p.status,
+    recognition: p.recognition ?? null,
+    stack: p.stack,
+    highlights: (p.highlights ?? []).slice(0, 3),
+    categories: p.categories.map((c) => ({ key: c, label: CATEGORY_LABEL[c] })),
+    evidence: p.evidence,
+    caseStudy: p.tier !== 'archive' ? `/work/${p.slug}/` : null,
+    live: p.links.live ?? null,
+    code: p.links.code ?? null,
+    poster: await posterUrls(p, 960),
+    terminal: p.terminal ?? null,
+  })),
+);
+---
+<script type="application/json" id="project-data" set:html={JSON.stringify(data)} />

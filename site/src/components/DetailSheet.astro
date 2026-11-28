@@ -1,0 +1,105 @@
+---
+// One shared details sheet. Any element with data-details="<slug>" opens it.
+// Bottom sheet on mobile, centred panel on larger screens.
+---
+<dialog class="sheet" id="detail-sheet" aria-labelledby="sheet-title">
+  <div class="sheet-inner">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-media" data-s-media></div>
+    <div class="sheet-body">
+      <p class="label" data-s-cats></p>
+      <h2 id="sheet-title" data-s-title></h2>
+      <p class="sheet-one" data-s-one></p>
+      <p class="sheet-meta mono" data-s-meta></p>
+      <ul class="sheet-list" data-s-high></ul>
+      <p class="sheet-stack" data-s-stack></p>
+      <div class="sheet-actions" data-s-actions></div>
+    </div>
+    <button class="sheet-close" type="button" data-s-close aria-label="Close details">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  type P = {
+    slug: string; title: string; oneLiner: string; team: string; period: string; status: string;
+    recognition: string | null; stack: string[]; highlights: string[];
+    categories: { key: string; label: string }[]; evidence: string; caseStudy: string | null;
+    live: string | null; code: string | null;
+    poster: { light?: string; dark?: string; alt: string } | null;
+    terminal: { title: string; lines: string[] } | null;
+  };
+  const el = document.getElementById('project-data');
+  const data: P[] = el ? JSON.parse(el.textContent || '[]') : [];
+  const dlg = document.getElementById('detail-sheet') as HTMLDialogElement | null;
+  const q = (s: string) => dlg?.querySelector<HTMLElement>(`[data-s-${s}]`)!;
+  let opener: HTMLElement | null = null;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  function open(slug: string, from: HTMLElement) {
+    const p = data.find((d) => d.slug === slug);
+    if (!p || !dlg) return;
+    opener = from;
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const src = p.poster ? (dark ? p.poster.dark : p.poster.light) : undefined;
+    q('media').innerHTML = src
+      ? `<img src="${src}" alt="${esc(p.poster!.alt)}"><span class="evidence">${esc(p.evidence)}</span>`
+      : p.terminal
+        ? `<pre class="mini-term">${p.terminal.lines.map(esc).join('\n')}</pre>`
+        : '';
+    q('media').hidden = !src && !p.terminal;
+    q('cats').innerHTML = p.categories.map((c) => `<span class="dot ${c.key}"></span> ${esc(c.label)}`).join('&ensp;');
+    q('title').textContent = p.title;
+    q('one').textContent = p.oneLiner;
+    q('meta').textContent = [p.recognition, p.team, p.period].filter(Boolean).join(' · ');
+    q('high').innerHTML = p.highlights.map((h) => `<li>${esc(h)}</li>`).join('');
+    q('high').hidden = p.highlights.length === 0;
+    q('stack').innerHTML = p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join(' ');
+    q('actions').innerHTML = [
+      p.caseStudy && `<a class="btn primary" href="${p.caseStudy}">Case study <span class="arrow" aria-hidden="true">→</span></a>`,
+      p.live && `<a class="btn" href="${p.live}" rel="noopener">Live app ↗</a>`,
+      p.code && `<a class="btn" href="${p.code}" rel="noopener">Code ↗</a>`,
+    ].filter(Boolean).join('');
+    dlg.showModal();
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-details]');
+    if (t) { e.preventDefault(); open(t.dataset.details!, t); }
+  });
+  q('close')?.addEventListener('click', () => dlg?.close());
+  dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg?.addEventListener('close', () => opener?.focus());
+</script>
+
+<style is:global>
+  .sheet { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100%; height: 100%; margin: 0; }
+  .sheet::backdrop { background: rgb(10 10 10 / .42); backdrop-filter: blur(2px); }
+  .sheet[open] { display: grid; place-items: center; }
+  .sheet:focus, .sheet:focus-visible { outline: none; }
+  .sheet-inner { position: relative; width: min(720px, 100% - 32px); max-height: calc(100dvh - 48px); overflow: auto; background: var(--raised); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius-lg); box-shadow: var(--shadow-lift); animation: sheet-in var(--dur-medium) var(--ease-out); }
+  .sheet-grab { display: none; }
+  .sheet-media { position: relative; aspect-ratio: 16 / 9; background: var(--media-bg); border-bottom: 1px solid var(--rule); overflow: hidden; }
+  .sheet-media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .sheet-media .evidence { position: absolute; right: 10px; bottom: 10px; }
+  .mini-term { margin: 0; height: 100%; background: #0f1112; color: #d6d9dc; padding: 16px; font-family: var(--f-mono); font-size: 12px; line-height: 1.7; overflow: auto; }
+  .sheet-body { padding: var(--s5) var(--s6) var(--s6); display: grid; gap: var(--s3); }
+  .sheet-body h2 { font-family: var(--f-display); font-size: 32px; letter-spacing: -.01em; }
+  .sheet-one { font-size: 17px; }
+  .sheet-meta { font-size: 12.5px; color: var(--muted); }
+  .sheet-list { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); }
+  .sheet-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sheet-actions { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s3); }
+  .sheet-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--rule); background: var(--raised); display: grid; place-items: center; cursor: pointer; }
+  @keyframes sheet-in { from { opacity: 0; transform: translateY(16px) scale(.985); } }
+  @media (max-width: 767px) {
+    .sheet[open] { place-items: end center; }
+    .sheet-inner { width: 100%; border-radius: 18px 18px 0 0; max-height: 92dvh; animation-name: sheet-up; }
+    .sheet-grab { display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--rule-strong); margin: 8px auto; }
+    .sheet-body { padding: var(--s4) var(--s5) var(--s6); }
+    .sheet-body h2 { font-size: 28px; }
+  }
+  @keyframes sheet-up { from { transform: translateY(100%); } }
+</style>
