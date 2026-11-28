@@ -29,3 +29,8 @@ Achievements line on the CV: UK Chemistry Olympiad Gold and ABRSM Grade 8 come f
 Project statuses checked 28 Nov: Argo demo returns 404 (shown as Built, no live link, correct); RepMint, SEIL, Sentinel, AI Memory Lab live links return 200; Tierra "In progress" correct until the datathon result; Briefly and Atmospheric Intelligence "In progress" with last commits in Oct and Aug respectively (consider "Paused" for Atmospheric); CASMI "In progress" correct.
 
 Evident wording checked against `evident_signal_intelligence/README.md` sections 1, 3, 4, 7, 9 and 11 on 28 Nov: 2,722 statements, 1,450 labs, 340 held-out, growth F1 0.90 (Qwen v2, with the README's caveat that v2 was chosen after seeing the held-out result; v1 scores 0.876), 17% grade-rule deviations, no outreach gain. Team project; 15 of 15 commits yours.
+
+
+## Programme attribution added 29 Nov 2026
+
+[YOU] on AI + X (IE University × UC Berkeley): AI Memory Lab card, research page and case study now say "selected as one of 20 students from over 200 applicants". Owner-stated figures; the programme's formal name and whether the 200+ figure counts applicants or eligible students are still to be confirmed by Jack.
