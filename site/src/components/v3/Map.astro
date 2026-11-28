@@ -1,0 +1,103 @@
+---
+// Interactive knowledge map: disciplines and projects as an SVG network. Click or hover a node
+// to light up its connections and read a line about it.
+import Icon from '../v2/Icon.astro';
+
+type Node = { id: string; label: string; kind: 'field' | 'project'; x: number; y: number; text: string; href?: string };
+const nodes: Node[] = [
+  { id: 'bio', label: 'Biochemistry', kind: 'field', x: 120, y: 90, text: 'Three years at Imperial: structural biology, cryo-EM, NMR, a final-year project on a kinase variant. The reason molecules keep showing up.' },
+  { id: 'fin', label: 'Finance', kind: 'field', x: 120, y: 300, text: 'Equity research, DCF models, a master\'s in management with a finance focus. The habit of asking what a decision is worth.' },
+  { id: 'cs', label: 'Computer science', kind: 'field', x: 560, y: 90, text: 'Software engineering, data systems and ML at IE. The toolset that turns the other two into things that run.' },
+  { id: 'ml', label: 'Machine learning', kind: 'field', x: 560, y: 300, text: 'PyTorch, scikit-learn, continual learning, graph and sequence models. Where the three fields overlap most.' },
+  { id: 'memory', label: 'AI Memory Lab', kind: 'project', x: 345, y: 60, text: 'Reproduced continual-learning results on catastrophic forgetting, with an interactive results site.', href: '/work/memory-lab/' },
+  { id: 'casmi', label: 'CASMI', kind: 'project', x: 250, y: 190, text: 'Molecular structure identification from tandem mass spectra: chemistry meets deep learning.', href: '/v3/projects/?project=casmi' },
+  { id: 'eeg', label: 'EEG decoding', kind: 'project', x: 440, y: 190, text: 'A CSP + LDA brain-computer-interface pipeline across 109 subjects.', href: '/v3/projects/?project=eeg' },
+  { id: 'argo', label: 'Argo', kind: 'project', x: 345, y: 330, text: 'An AI deal desk for Amazon Shipping: language models read, deterministic code prices, a logistic model estimates win probability.', href: '/work/argo/' },
+  { id: 'tierra', label: 'Tierra Atlas', kind: 'project', x: 200, y: 400, text: 'Zero-emission fleet planning for Madrid\'s buses: data, routing and cost under one model.', href: '/work/tierra/' },
+  { id: 'seil', label: 'SEIL', kind: 'project', x: 500, y: 400, text: 'Compliance-aware scientific exchange for AstraZeneca Spain oncology.', href: '/work/seil/' },
+];
+const edges: [string, string][] = [
+  ['bio', 'memory'], ['bio', 'casmi'], ['bio', 'eeg'], ['bio', 'seil'],
+  ['fin', 'argo'], ['fin', 'tierra'],
+  ['cs', 'memory'], ['cs', 'argo'], ['cs', 'seil'], ['cs', 'tierra'], ['cs', 'eeg'],
+  ['ml', 'memory'], ['ml', 'casmi'], ['ml', 'eeg'], ['ml', 'argo'], ['ml', 'tierra'],
+];
+const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+---
+<section class="section tint" id="map" aria-labelledby="map-h">
+  <div class="wrap mgrid">
+    <div class="mcopy">
+      <p class="kicker mask"><span>How it connects</span></p>
+      <h2 id="map-h" class="h-section"><span class="mask"><span>One background,</span></span><span class="mask"><span>many entry points.</span></span></h2>
+      <p class="lede" data-reveal>Select a field or a project to see what feeds into what.</p>
+      <div class="mdesc" data-reveal data-delay="1" aria-live="polite">
+        <p class="mtitle" data-m-title>Machine learning</p>
+        <p class="mtext" data-m-text>{byId.ml.text}</p>
+        <a class="tlink" data-m-link hidden href="#">Open project <Icon name="arrow" size={15} class="arrow" /></a>
+      </div>
+    </div>
+    <div class="mviz" data-reveal data-delay="1">
+      <svg viewBox="0 0 680 460" role="group" aria-label="Knowledge map" data-map>
+        {edges.map(([a, b]) => <line x1={byId[a].x} y1={byId[a].y} x2={byId[b].x} y2={byId[b].y} data-edge={`${a} ${b}`} />)}
+        {nodes.map((n) => (
+          <g class={`node ${n.kind}`} data-node={n.id} tabindex="0" role="button" aria-label={n.label} transform={`translate(${n.x} ${n.y})`}>
+            <circle r={n.kind === 'field' ? 30 : 22} class="halo" />
+            <circle r={n.kind === 'field' ? 9 : 6} class="core" />
+            <text y={n.kind === 'field' ? 28 : 22}>{n.label}</text>
+          </g>
+        ))}
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ nodes, edges }}>
+  const svg = document.querySelector('[data-map]');
+  if (svg) {
+    const title = document.querySelector('[data-m-title]'), text = document.querySelector('[data-m-text]'), link = document.querySelector('[data-m-link]');
+    const gs = [...svg.querySelectorAll('[data-node]')];
+    const ls = [...svg.querySelectorAll('[data-edge]')];
+    let active = 'ml';
+    const apply = (id) => {
+      active = id;
+      const n = nodes.find((x) => x.id === id);
+      const linked = new Set(edges.filter(([a, b]) => a === id || b === id).flat());
+      gs.forEach((g) => { g.classList.toggle('on', g.dataset.node === id); g.classList.toggle('near', linked.has(g.dataset.node) && g.dataset.node !== id); g.classList.toggle('dim', !linked.has(g.dataset.node)); });
+      ls.forEach((l) => l.classList.toggle('lit', l.dataset.edge.split(' ').includes(id)));
+      if (title) title.textContent = n.label; if (text) text.textContent = n.text;
+      if (link) { if (n.href) { link.hidden = false; link.href = n.href; } else link.hidden = true; }
+    };
+    gs.forEach((g) => {
+      g.addEventListener('click', () => apply(g.dataset.node));
+      g.addEventListener('mouseenter', () => apply(g.dataset.node));
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apply(g.dataset.node); } });
+    });
+    apply(active);
+  }
+</script>
+
+<style>
+  .mgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .mcopy { display: grid; gap: var(--s4); }
+  .mdesc { margin-top: var(--s3); padding-top: var(--s4); border-top: 1px solid var(--rule-strong); display: grid; gap: 8px; min-height: 150px; }
+  .mtitle { font-family: var(--f-display); font-weight: 700; font-size: 20px; letter-spacing: -.02em; }
+  .mtext { color: var(--muted); max-width: 44ch; }
+  .mviz svg { width: 100%; height: auto; overflow: visible; }
+  line { stroke: var(--rule-strong); stroke-width: 1.2; transition: stroke var(--dur-medium), stroke-width var(--dur-medium), opacity var(--dur-medium); }
+  line.lit { stroke: var(--accent); stroke-width: 2; }
+  .node { cursor: pointer; transition: opacity var(--dur-medium); }
+  .node.dim { opacity: .35; }
+  .node:focus-visible { outline: none; }
+  .node:focus-visible .halo { stroke: var(--accent); stroke-width: 1.5; }
+  .halo { fill: var(--accent); opacity: 0; transition: opacity var(--dur-medium), r var(--dur-medium); }
+  .node.on .halo { opacity: .12; }
+  .node:hover .halo { opacity: .08; }
+  .core { fill: var(--accent); transition: fill var(--dur-medium), r var(--dur-medium); }
+  .node.project .core { fill: var(--ink); }
+  .node.on .core { fill: var(--accent); }
+  .node.near .core { fill: var(--accent-ink); }
+  text { font-family: var(--f-display); font-weight: 600; font-size: 13px; fill: var(--ink); text-anchor: middle; dominant-baseline: hanging; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+  .node.project text { font-size: 12px; fill: var(--muted); font-weight: 500; }
+  .node.on text { fill: var(--accent-ink); }
+  @media (max-width: 860px) { .mgrid { grid-template-columns: 1fr; } text { font-size: 15px; } .node.project text { font-size: 14px; } }
+</style>

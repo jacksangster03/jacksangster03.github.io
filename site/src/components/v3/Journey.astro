@@ -1,0 +1,45 @@
+---
+// Academic journey: three degrees on one line that draws itself when in view.
+import { education } from '../../data/profile';
+const steps = [...education].reverse(); // chronological: Imperial → IE Business School → IE SST
+---
+<section class="section" id="research" aria-labelledby="ed-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker mask"><span>Academic journey</span></p>
+      <h2 id="ed-h" class="h-section"><span class="mask"><span>Three degrees, one direction.</span></span></h2>
+      <p class="lede" data-reveal>Life sciences first, then finance, now computation. Each one changed what the next one was for.</p>
+    </div>
+    <ol class="tl" data-stagger data-tl>
+      {steps.map((e, i) => (
+        <li class="tstep">
+          <span class="tdot" aria-hidden="true"></span>
+          <p class="twhen">{e.when} · {e.where}{i === steps.length - 1 && ' · in progress'}</p>
+          <h3>{e.degree}</h3>
+          <p class="tschool">{e.faculty ?? e.school}{e.faculty && e.school !== e.faculty ? `, ${e.school}` : ''}</p>
+          <p class="tnote">{e.note}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .tl { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); padding-top: 28px; }
+  .tl::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--rule); }
+  .tl::after { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform 1.6s var(--ease-expo); }
+  .tl.in::after { transform: scaleX(1); }
+  .tstep { position: relative; display: grid; gap: 8px; }
+  .tdot { position: absolute; top: -28px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+  .tstep:last-child .tdot { background: var(--accent); }
+  .twhen { font-size: 13px; font-weight: 500; color: var(--accent-ink); letter-spacing: .03em; text-transform: uppercase; }
+  .tstep h3 { font-size: clamp(20px, 1.9vw, 24px); letter-spacing: -.02em; }
+  .tschool { font-weight: 500; }
+  .tnote { color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 36ch; }
+  @media (max-width: 860px) {
+    .tl { grid-template-columns: 1fr; padding-top: 0; padding-left: 28px; gap: var(--s6); }
+    .tl::before, .tl::after { left: 5px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; transform-origin: top; }
+    .tl.in::after { transform: scaleY(1); } .tl::after { transform: scaleY(0); }
+    .tdot { top: 4px; left: -28px; }
+  }
+</style>

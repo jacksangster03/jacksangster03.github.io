@@ -1,0 +1,21 @@
+---
+import LayoutV3 from '../../../layouts/LayoutV3.astro';
+import Hero from '../../../components/v3/Hero.astro';
+import About from '../../../components/v3/About.astro';
+import Selected from '../../../components/v3/Selected.astro';
+import Journey from '../../../components/v3/Journey.astro';
+import Milestones from '../../../components/v3/Milestones.astro';
+import Map from '../../../components/v3/Map.astro';
+import { profile } from '../../../data/profile';
+
+export function getStaticPaths() { return [{ params: { visual: 'brain' } }, { params: { visual: 'morph' } }]; }
+const visual = Astro.params.visual as 'brain' | 'morph';
+---
+<LayoutV3 title="Jack Sangster: science, computation and AI" description={profile.intro} path={`/v3/${visual}/`} home>
+  <Hero mode={visual} />
+  <About />
+  <Selected />
+  <Milestones />
+  <Journey />
+  <Map />
+</LayoutV3>

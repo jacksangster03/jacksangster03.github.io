@@ -1,0 +1,208 @@
+---
+// V3 chrome: Interactive Scientific Portfolio. Routes live under /v3/ while the direction is chosen.
+import '../styles/v3.css';
+import { profile } from '../data/profile';
+import Icon from '../components/v2/Icon.astro';
+
+interface Props { title: string; description?: string; path?: string; home?: boolean }
+const site = (Astro.site ?? new URL('https://jacksangster03.github.io')).href.replace(/\/$/, '');
+const { title, description = 'Projects, research and competition builds across applied AI, machine learning and scientific computing.', path = Astro.url.pathname, home = false } = Astro.props;
+const base = '/v3';
+// Section anchors on the home page; dedicated pages elsewhere.
+const homeHref = (hash: string) => (home ? `#${hash}` : `${base}/brain/#${hash}`);
+const nav = [
+  { href: homeHref('about'), label: 'About' },
+  { href: `${base}/projects/`, label: 'Projects' },
+  { href: homeHref('research'), label: 'Research' },
+  { href: homeHref('milestones'), label: 'Activity' },
+  { href: homeHref('contact'), label: 'Contact' },
+];
+const current = (href: string) => (!href.includes('#') && path.startsWith(href) ? 'page' : undefined);
+const which = path.includes('/v3/morph') ? 'morph' : 'brain';
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href={`${site}/`} />
+  <meta name="theme-color" content="#fcfdfb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b1612" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23152d26'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2316845b'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <script is:inline>
+    (function () {
+      var d = document.documentElement; d.classList.add('js');
+      var t = null; try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hdr" data-header>
+    <div class="wrap bar">
+      <a class="mark" href={`${base}/${which}/`} aria-label="Jack Sangster, home"><span class="mark-dot" aria-hidden="true"></span>Jack Sangster</a>
+      <nav aria-label="Primary" class="nav" data-nav>
+        {nav.map((n) => <a href={n.href} aria-current={current(n.href)} data-section={n.href.startsWith('#') ? n.href.slice(1) : undefined}>{n.label}</a>)}
+        <span class="ink" aria-hidden="true"></span>
+      </nav>
+      <div class="tools">
+        <a class="ib" href={profile.github} rel="noopener" aria-label="GitHub" title="GitHub"><Icon name="github" size={17} /></a>
+        <a class="ib" href={profile.linkedin} rel="noopener" aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" size={16} /></a>
+        {profile.cv && <a class="ib cv" href={profile.cv} download><Icon name="file" size={15} /><span>CV</span></a>}
+        <button class="ib" type="button" data-theme-toggle aria-label="Switch colour theme"><Icon name="sun" size={17} /></button>
+        <button class="ib menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu aria-label="Menu"><Icon name="menu" size={18} class="i-open" /><Icon name="close" size={18} class="i-close" /></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile" class="wrap">
+        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <div class="mm-links">
+          <a class="btn sm" href={profile.github} rel="noopener"><Icon name="github" />GitHub</a>
+          <a class="btn sm" href={profile.linkedin} rel="noopener"><Icon name="linkedin" />LinkedIn</a>
+          <a class="btn sm" href={`mailto:${profile.email}`}><Icon name="mail" />Email</a>
+          {profile.cv && <a class="btn sm" href={profile.cv} download><Icon name="file" />CV</a>}
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="ftr" id="contact">
+    <div class="wrap fgrid">
+      <div class="fc">
+        <p class="kicker">Contact</p>
+        <h2 class="fh"><span class="mask"><span>Let's talk.</span></span></h2>
+        <p class="favail">{profile.availability}</p>
+        <a href={`mailto:${profile.email}`} class="email">{profile.email}</a>
+      </div>
+      <div class="flinks">
+        <a class="btn" href={profile.linkedin} rel="noopener"><Icon name="linkedin" />LinkedIn</a>
+        <a class="btn" href={profile.github} rel="noopener"><Icon name="github" />GitHub</a>
+        {profile.cv && <a class="btn" href={profile.cv} download><Icon name="file" />CV</a>}
+      </div>
+    </div>
+    <div class="wrap fmeta"><span>Jack Sangster · {profile.based}</span><span>{new Date().getFullYear()}</span></div>
+  </footer>
+
+  <!-- Review only. Remove before deployment. -->
+  <div class="switch" role="group" aria-label="Prototype (review)">
+    <a href="/v3/brain/" aria-current={which === 'brain' && home ? 'true' : undefined}>Brain</a>
+    <a href="/v3/morph/" aria-current={which === 'morph' && home ? 'true' : undefined}>Morph</a>
+    <a href="/v3/projects/" aria-current={path.startsWith('/v3/projects') ? 'true' : undefined}>Projects</a>
+    <a href="/a/" class="prev">A</a><a href="/b/" class="prev">B</a><a href="/" class="prev">Old</a>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const tbtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    const setTheme = (t: string) => { root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch {} dispatchEvent(new CustomEvent('themechange')); };
+    tbtn?.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      const d = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
+      if (!d.startViewTransition || reduce.matches) { setTheme(next); return; }
+      d.startViewTransition(() => setTheme(next));
+    });
+
+    const header = document.querySelector<HTMLElement>('[data-header]');
+    const onScroll = () => header?.classList.toggle('scrolled', scrollY > 12);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
+    const menu = document.getElementById('mobile-menu');
+    const setMenu = (open: boolean) => {
+      menuBtn?.setAttribute('aria-expanded', String(open));
+      if (!menu) return;
+      if (open) { menu.hidden = false; menu.classList.remove('closing'); }
+      else if (!menu.hidden) {
+        if (reduce.matches) { menu.hidden = true; return; }
+        menu.classList.add('closing');
+        menu.addEventListener('animationend', () => { menu.hidden = true; menu.classList.remove('closing'); }, { once: true });
+      }
+    };
+    menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn?.focus(); } });
+
+    // Reveals: once, when in view. Masked text, staggered groups and plain fades share one observer.
+    const els = [...document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger], .mask')];
+    if (els.length && !reduce.matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+      els.forEach((el) => io.observe(el));
+      setTimeout(() => els.forEach((el) => el.classList.add('in')), 4000);
+    } else els.forEach((el) => el.classList.add('in'));
+
+    // Active-section underline in the nav (home only).
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav] a[data-section]')];
+    const ink = document.querySelector<HTMLElement>('[data-nav] .ink');
+    const moveInk = (a: HTMLElement | null) => { if (!ink) return; if (!a) { ink.style.opacity = '0'; return; } ink.style.opacity = '1'; ink.style.width = `${a.offsetWidth}px`; ink.style.transform = `translateX(${a.offsetLeft}px)`; };
+    if (links.length) {
+      const secs = links.map((a) => document.getElementById(a.dataset.section!)).filter(Boolean) as HTMLElement[];
+      const so = new IntersectionObserver((entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!vis) return;
+        const a = links.find((l) => l.dataset.section === vis.target.id) ?? null;
+        links.forEach((l) => l.classList.toggle('active', l === a)); moveInk(a);
+      }, { threshold: [0.25, 0.5], rootMargin: '-20% 0px -40% 0px' });
+      secs.forEach((s) => so.observe(s));
+      addEventListener('scroll', () => { if (scrollY < 200) { links.forEach((l) => l.classList.remove('active')); moveInk(null); } }, { passive: true });
+    }
+  </script>
+
+  <style is:global>
+    .hdr { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color var(--dur-small); }
+    .hdr.scrolled { border-bottom-color: var(--rule); }
+    .bar { height: 64px; display: flex; align-items: center; gap: var(--s6); }
+    .mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 800; font-size: 16px; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+    .mark-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .nav { position: relative; display: flex; gap: 2px; margin-left: var(--s4); align-items: center; }
+    .nav a { position: relative; text-decoration: none; font-family: var(--f-display); font-size: 14.5px; font-weight: 600; color: var(--muted); padding: 8px 12px; border-radius: 999px; transition: color var(--dur-small), background-color var(--dur-small); }
+    .nav a:hover { color: var(--ink); }
+    .nav a.active, .nav a[aria-current='page'] { color: var(--ink); }
+    .nav .ink { position: absolute; left: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent); opacity: 0; transition: transform var(--dur-medium) var(--ease-expo), width var(--dur-medium) var(--ease-expo), opacity var(--dur-small); }
+    .tools { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+    .ib { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; min-width: 36px; padding: 0 9px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--muted); text-decoration: none; cursor: pointer; font-family: var(--f-display); font-size: 13.5px; font-weight: 700; transition: color var(--dur-small), background-color var(--dur-small), border-color var(--dur-small); }
+    .ib:hover { color: var(--ink); background: var(--surface); }
+    .ib.cv { border-color: var(--rule-strong); color: var(--ink); margin: 0 6px; }
+    .ib.cv:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .menu-btn { display: none; } .menu-btn .i-close { display: none; }
+    .menu-btn[aria-expanded='true'] .i-open { display: none; } .menu-btn[aria-expanded='true'] .i-close { display: block; }
+    .mobile-menu { border-top: 1px solid var(--rule); background: var(--bg); animation: menu-in 240ms var(--ease-expo); }
+    .mobile-menu.closing { animation: menu-out 160ms var(--ease-io) forwards; }
+    @keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+    @keyframes menu-out { to { opacity: 0; transform: translateY(-8px); } }
+    .mobile-menu nav { display: grid; padding-block: var(--s3) var(--s5); }
+    .mobile-menu nav > a { font-family: var(--f-display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .mm-links { display: flex; gap: 8px; margin-top: var(--s4); flex-wrap: wrap; }
+    @media (max-width: 860px) { .nav { display: none; } .menu-btn { display: inline-flex; } .tools .ib:not(.menu-btn):not(.cv):not([data-theme-toggle]) { display: none; } }
+
+    .ftr { background: var(--forest); color: #e8f1ec; margin-top: 0; }
+    .fgrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); padding-block: clamp(64px, 8vw, 112px) var(--s7); align-items: end; }
+    .ftr .kicker { color: var(--mint); }
+    .fh { font-size: clamp(40px, 5.5vw, 72px); letter-spacing: -.035em; margin: var(--s3) 0 var(--s4); color: #fff; }
+    .favail { color: #a9c0b5; max-width: 48ch; margin-bottom: var(--s5); }
+    .email { font-family: var(--f-display); font-size: clamp(18px, 2.2vw, 26px); font-weight: 700; letter-spacing: -.02em; text-decoration: none; color: #fff; border-bottom: 2px solid var(--mint); padding-bottom: 2px; word-break: break-all; transition: color var(--dur-small), border-color var(--dur-small); }
+    .email:hover { color: var(--mint); }
+    .flinks { display: flex; gap: 10px; flex-wrap: wrap; justify-content: end; }
+    .ftr .btn { border-color: #2d4a40; color: #fff; }
+    .ftr .btn:hover { background: #fff; color: var(--forest); border-color: #fff; }
+    .fmeta { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s4) var(--s5); font-size: 13.5px; color: #7f988d; border-top: 1px solid #1d3a31; }
+    @media (max-width: 1099px) { .fgrid { grid-template-columns: 1fr; align-items: start; } .flinks { justify-content: start; } }
+
+    .switch { position: fixed; right: 12px; bottom: 12px; z-index: 60; display: flex; gap: 2px; padding: 3px; border: 1px solid var(--rule-strong); border-radius: 999px; background: color-mix(in srgb, var(--raised) 92%, transparent); backdrop-filter: blur(10px); box-shadow: var(--shadow); font-size: 12px; font-family: var(--f-display); font-weight: 700; }
+    .switch a { text-decoration: none; padding: 5px 10px; border-radius: 999px; color: var(--muted); white-space: nowrap; }
+    .switch a[aria-current='true'] { background: var(--ink); color: var(--bg); }
+    .switch a:hover:not([aria-current]) { color: var(--ink); background: var(--surface); }
+    .switch .prev { opacity: .6; padding: 5px 7px; }
+  </style>
+</body>
+</html>

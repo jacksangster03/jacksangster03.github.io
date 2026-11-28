@@ -1,0 +1,36 @@
+---
+// Short personal introduction with the portrait. Masked photo reveal.
+import { Image } from 'astro:assets';
+import portrait from '../../assets/photos/jack-bryce-canyon.jpg';
+import Icon from '../v2/Icon.astro';
+---
+<section class="section about" id="about" aria-labelledby="about-h">
+  <div class="wrap agrid">
+    <figure class="photo" data-reveal>
+      <Image src={portrait} alt="Jack Sangster at Bryce Canyon" widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={78} loading="lazy" />
+    </figure>
+    <div class="acopy">
+      <p class="kicker mask"><span>About</span></p>
+      <h2 id="about-h" class="h-section"><span class="mask"><span>From molecules</span></span><span class="mask"><span>to machines.</span></span></h2>
+      <div class="atext" data-reveal data-delay="1">
+        <p>My background spans biochemistry, finance and computer science. I studied biochemistry at Imperial College London, then moved to Madrid for two master's degrees at IE University: management with a finance focus, and now computer science and business technology.</p>
+        <p>What holds it together is an interest in how machine learning and computational methods solve real problems in science, healthcare and finance. Most of what I build starts in a hackathon, a company challenge or a research question.</p>
+      </div>
+      <a class="tlink" href="/about/" data-reveal data-delay="2">Full background <Icon name="arrow" size={16} class="arrow" /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .agrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .photo { margin: 0; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; background: var(--media-bg); position: relative; }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-expo); }
+  .js .photo::after { content: ''; position: absolute; inset: 0; background: var(--surface); transform-origin: right; transition: transform 1.1s var(--ease-expo); }
+  .js .photo.in::after { transform: scaleX(0); }
+  .js .photo :global(img) { transform: scale(1.08); }
+  .js .photo.in :global(img) { transform: none; }
+  .acopy { display: grid; gap: var(--s5); }
+  .atext { display: grid; gap: var(--s4); font-size: clamp(17px, 1.35vw, 19px); line-height: 1.65; color: var(--muted); max-width: 54ch; }
+  .atext p:first-child { color: var(--ink); }
+  @media (max-width: 860px) { .agrid { grid-template-columns: 1fr; } .photo { aspect-ratio: 4 / 3; } }
+</style>

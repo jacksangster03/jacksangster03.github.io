@@ -1,0 +1,105 @@
+---
+// Editorial selected work: one featured project full width, then two supporting, then a quiet list.
+import { byRank, CATEGORY_LABEL, getProject } from '../../data/projects';
+import Media from '../Media.astro';
+import Icon from '../v2/Icon.astro';
+
+const lead = getProject('memory-lab');
+const pair = [getProject('repmint'), getProject('seil')];
+const rest = ['argo', 'tierra', 'sentinel', 'signal'].map(getProject);
+const kind = (p: typeof lead) => p.categories.map((c) => CATEGORY_LABEL[c].split(' &')[0]).join(' · ');
+const yr = (p: typeof lead) => p.period.match(/20\d\d/g)?.pop();
+---
+<section class="section" id="projects-home" aria-labelledby="sel-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker mask"><span>Selected work</span></p>
+      <div class="row">
+        <h2 id="sel-h" class="h-section"><span class="mask"><span>Things I've built.</span></span></h2>
+        <a class="tlink" href="/v3/projects/" data-reveal>All {byRank.length} projects <Icon name="arrow" size={16} class="arrow" /></a>
+      </div>
+    </div>
+
+    <a class="lead" href={`/work/${lead.slug}/`} data-reveal>
+      <span class="lmedia"><Media project={lead} sizes="(max-width: 860px) 100vw, 1240px" widths={[800, 1200, 1800]} label={false} eager={false} /></span>
+      <span class="lcopy">
+        <span class="lmeta"><span class="num">01</span> {kind(lead)} · {yr(lead)}</span>
+        <span class="ltitle">{lead.title} <Icon name="arrow" size={22} class="arrow" /></span>
+        <span class="lone">{lead.oneLiner}</span>
+        <span class="ltags">{lead.stack.slice(0, 3).map((s) => <span>{s}</span>)}</span>
+      </span>
+    </a>
+
+    <ul class="pair" data-stagger>
+      {pair.map((p, i) => (
+        <li>
+          <a class="pcard" href={`/work/${p.slug}/`}>
+            <span class="pmedia"><Media project={p} sizes="(max-width: 860px) 100vw, 600px" widths={[600, 900, 1200]} label={false} /></span>
+            <span class="pcopy">
+              <span class="lmeta"><span class="num">0{i + 2}</span> {kind(p)} · {yr(p)}</span>
+              <span class="ptitle">{p.title} <Icon name="arrow" size={18} class="arrow" /></span>
+              <span class="pone">{p.oneLiner}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <ul class="rest" data-stagger>
+      {rest.map((p, i) => (
+        <li>
+          <a href={`/work/${p.slug}/`}>
+            <span class="num">0{i + 4}</span>
+            <span class="rtitle">{p.title}</span>
+            <span class="rone">{p.oneLiner}</span>
+            <span class="rrec">{p.recognition?.split(' ·')[0] ?? p.status}</span>
+            <Icon name="arrow" size={16} class="arrow" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .num { font-family: var(--f-mono); font-size: 12px; color: var(--accent-ink); font-weight: 500; }
+  .lmeta { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); font-weight: 500; }
+  .lead { display: grid; gap: var(--s5); text-decoration: none; }
+  .lmedia { display: block; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--media-bg); box-shadow: var(--shadow); }
+  .lmedia :global(.media) { aspect-ratio: 21 / 10; border: 0; border-radius: 0; transition: transform 1s var(--ease-expo); }
+  .lead:hover .lmedia :global(.media) { transform: scale(1.02); }
+  .lcopy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s3) var(--s6); align-items: start; }
+  .lmeta { grid-column: 1 / -1; }
+  .ltitle { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-display); font-weight: 800; font-size: clamp(30px, 3.6vw, 48px); letter-spacing: -.03em; line-height: 1.05; }
+  .ltitle .arrow, .ptitle .arrow { color: var(--accent); transition: transform var(--dur-medium) var(--ease-expo); }
+  .lead:hover .ltitle .arrow { transform: translate(6px, -2px); }
+  .lone { font-size: clamp(16px, 1.35vw, 19px); color: var(--muted); line-height: 1.55; max-width: 44ch; }
+  .ltags { grid-column: 1; display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+  .ltags span { font-size: 13px; font-weight: 500; color: var(--muted); padding: 3px 10px; border: 1px solid var(--rule); border-radius: 999px; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); margin-top: clamp(48px, 6vw, 80px); }
+  .pcard { display: grid; gap: var(--s4); text-decoration: none; }
+  .pmedia { display: block; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--media-bg); }
+  .pmedia :global(.media) { aspect-ratio: 16 / 10; border: 0; border-radius: 0; transition: transform 1s var(--ease-expo); }
+  .pcard:hover .pmedia :global(.media) { transform: scale(1.03); }
+  .pcopy { display: grid; gap: 6px; }
+  .ptitle { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 800; font-size: clamp(22px, 2.2vw, 30px); letter-spacing: -.025em; }
+  .pcard:hover .ptitle .arrow { transform: translate(5px, -2px); }
+  .pone { color: var(--muted); max-width: 44ch; }
+
+  .rest { margin-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--rule); }
+  .rest li { border-bottom: 1px solid var(--rule); }
+  .rest a { display: grid; grid-template-columns: 3ch minmax(0, 2fr) minmax(0, 3fr) auto 16px; align-items: center; gap: var(--s5); padding: 18px 0; text-decoration: none; transition: padding-left var(--dur-medium) var(--ease-expo); }
+  .rest a:hover { padding-left: 8px; }
+  .rtitle { font-family: var(--f-display); font-weight: 700; font-size: 18px; letter-spacing: -.02em; }
+  .rone { color: var(--muted); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rrec { font-size: 13px; font-weight: 500; color: var(--accent-ink); white-space: nowrap; }
+  .rest .arrow { color: var(--muted); transition: transform var(--dur-small) var(--ease-out), color var(--dur-small); }
+  .rest a:hover .arrow { transform: translateX(4px); color: var(--accent-ink); }
+  @media (max-width: 860px) {
+    .lcopy { grid-template-columns: 1fr; } .ltags { grid-column: 1; }
+    .pair { grid-template-columns: 1fr; gap: var(--s7); }
+    .rest a { grid-template-columns: 3ch minmax(0, 1fr) 16px; gap: 6px var(--s4); }
+    .rone, .rrec { grid-column: 2; white-space: normal; }
+  }
+</style>
