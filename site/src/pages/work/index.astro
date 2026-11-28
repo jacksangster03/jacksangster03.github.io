@@ -1,22 +1,23 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Explore from '../../components/Explore.astro';
-import ProjectData from '../../components/ProjectData.astro';
-import DetailSheet from '../../components/DetailSheet.astro';
-import { byRank, prominent } from '../../data/projects';
+// /work/ moved to /projects/. Keeps old links and query strings working.
 ---
-<Layout title="Work: projects, hackathon builds and research by Jack Sangster" description={`${byRank.length} projects across applied AI, scientific computing and quantitative modelling, with ${prominent.length} written-up case studies.`} path="/work/">
-  <ProjectData />
-  <header class="wrap ph">
-    <h1>Work</h1>
-    <p class="lede">{byRank.length} projects across AI and software, science and research, and finance and decision systems. Team projects say so; prototypes are labelled as prototypes. {prominent.length} have full case studies; the rest open a short summary.</p>
-  </header>
-  <Explore />
-  <DetailSheet />
-</Layout>
-
-<style>
-  .ph { padding-top: clamp(24px, 4vw, 48px); display: grid; gap: var(--s4); }
-  h1 { font-family: var(--f-display); font-size: clamp(48px, 7vw, 96px); line-height: .95; letter-spacing: -.025em; }
-  .lede { font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); max-width: 64ch; }
-</style>
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>Projects</title>
+  <link rel="canonical" href="https://jacksangster03.github.io/projects/" />
+  <meta name="robots" content="noindex" />
+  <script is:inline>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.has('domain')) { q.set('view', q.get('domain')); q.delete('domain'); }
+      if (q.get('competition') === '1') { q.set('view', 'competitions'); q.delete('competition'); }
+      var s = q.toString();
+      location.replace('/projects/' + (s ? '?' + s : '') + location.hash);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=/projects/" />
+</head>
+<body><p>Moved to <a href="/projects/">/projects/</a>.</p></body>
+</html>

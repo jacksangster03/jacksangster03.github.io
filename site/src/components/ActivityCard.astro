@@ -9,9 +9,9 @@ const { item: a, compact = false, eager = false } = Astro.props;
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
 const photo = a.photo ? photos[`../assets/photos/${a.photo}.jpg`]?.default : undefined;
-// Only link to projects that have a case-study page; archive-tier projects are reachable from /work/.
+// Only link to projects that have a case-study page; archive-tier projects are reachable from /projects/.
 const caseStudy = a.project && prominent.some((p) => p.slug === a.project) ? `/work/${a.project}/` : undefined;
-const summary = a.project && !caseStudy ? `/work/?project=${a.project}` : undefined;
+const summary = a.project && !caseStudy ? `/projects/?project=${a.project}` : undefined;
 ---
 <article class:list={['act', compact && 'compact', !photo && 'nophoto']} id={a.slug}>
   {photo && (

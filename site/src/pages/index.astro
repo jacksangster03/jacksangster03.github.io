@@ -1,32 +1,19 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import HeroHC from '../components/HeroHC.astro';
-import FeaturedGrid from '../components/FeaturedGrid.astro';
-import ActivityCard from '../components/ActivityCard.astro';
-import { recent } from '../data/activity';
+import LayoutV3 from '../layouts/LayoutV3.astro';
+import Hero from '../components/v3/Hero.astro';
+import About from '../components/v3/About.astro';
+import Selected from '../components/v3/Selected.astro';
+import Journey from '../components/v3/Journey.astro';
+import Milestones from '../components/v3/Milestones.astro';
+import Map from '../components/v3/Map.astro';
 import { profile } from '../data/profile';
 
-const latest = recent.filter((a) => a.photo || a.result).slice(0, 4);
 ---
-<Layout title="Jack Sangster: applied AI, machine learning and scientific computing" description={profile.intro} path="/" variant="home">
-  <HeroHC />
-  <FeaturedGrid />
-  <section class="section recent" aria-labelledby="recent-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="recent-h">Recent activity</h2>
-        <a class="tlink" href="/activity/">All achievements and events →</a>
-      </div>
-      <div class="rgrid">
-        {latest.map((a) => <ActivityCard item={a} compact />)}
-      </div>
-    </div>
-  </section>
-</Layout>
-
-<style>
-  .recent { padding-block: clamp(40px, 6vw, 80px) 0; }
-  .rgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); align-items: stretch; }
-  @media (max-width: 1099px) { .rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 767px) { .rgrid { grid-template-columns: 1fr; } }
-</style>
+<LayoutV3 title="Jack Sangster: science, computation and AI" description={profile.intro} path="/">
+  <Hero />
+  <About />
+  <Selected />
+  <Milestones />
+  <Journey />
+  <Map />
+</LayoutV3>

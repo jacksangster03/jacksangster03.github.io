@@ -138,23 +138,24 @@ export const skills: SkillGroup[] = [
   { name: 'Finance', items: ['DCF / DDM', 'Comparable analysis', 'Portfolio optimisation', 'Monte Carlo'], evidence: "Queen's Tower, Stockhub, Briefly, FIFA model" },
 ];
 
-export const languages = ['English (native)', 'Spanish (native)', 'German (A-level)', 'Russian (GCSE)'];
+export const languages = ['English (native)', 'Spanish (native)', 'German (intermediate)', 'French (beginner)', 'Russian (beginner)'];
 
 export interface Competition {
   result: string;
   event: string;
   detail: string;
   slug?: string; // case study
+  team?: string; // who the result belongs to; blank where not yet confirmed
 }
 
 export const competitions: Competition[] = [
-  { result: '1st', event: 'IE × Amazon Shipping Industry Challenge 2026', detail: '240+ students · Argo', slug: 'argo' },
-  { result: '1st', event: 'IE AI Module Demo Day 2026', detail: '240+ students · RepMint', slug: 'repmint' },
+  { result: '1st', event: 'IE × Amazon Shipping Industry Challenge 2026', detail: '240+ students · Argo', slug: 'argo', team: 'Team of 5' },
+  { result: '1st', event: 'IE AI Module Demo Day 2026', detail: '240+ students · RepMint', slug: 'repmint', team: 'Team build' },
   { result: '1st', event: 'Citi Corporate Banking Game', detail: 'IE Business School' },
   { result: '1st', event: 'IE MiM Capstone Simulation', detail: 'Cross-functional business simulation' },
-  { result: '2nd', event: 'AstraZeneca × IE Tech Impact Lab 2026', detail: '24 teams · SEIL', slug: 'seil' },
-  { result: '2nd', event: 'IE Cursor AI Hackathon 2026', detail: '300+ competitors · Sentinel', slug: 'sentinel' },
-  { result: 'Finalist', event: 'IE Tech Venture Bootcamp 2026', detail: 'Pathout' },
-  { result: 'Finalist', event: 'GDG TechRoulette 2026', detail: 'Top 9 of 32 teams · Arcadia' },
-  { result: 'Finalist', event: 'Accenture GenAI Mavericks 2025', detail: 'MatchKey' },
+  { result: '2nd', event: 'AstraZeneca × IE Tech Impact Lab 2026', detail: '24 teams · SEIL', slug: 'seil', team: 'Team' },
+  { result: '2nd', event: 'IE Cursor AI Hackathon 2026', detail: '300+ competitors · Sentinel', slug: 'sentinel', team: 'Team' },
+  { result: 'Finalist', event: 'IE Tech Venture Bootcamp 2026', detail: 'Pathout', team: 'Team' },
+  { result: 'Finalist', event: 'GDG TechRoulette 2026', detail: 'Top 9 of 32 teams · Arcadia', team: 'Team' },
+  { result: 'Finalist', event: 'Accenture GenAI Mavericks 2025', detail: 'MatchKey', team: 'Team' },
 ];

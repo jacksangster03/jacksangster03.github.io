@@ -16,7 +16,7 @@ const yr = (p: typeof lead) => p.period.match(/20\d\d/g)?.pop();
       <p class="kicker mask"><span>Selected work</span></p>
       <div class="row">
         <h2 id="sel-h" class="h-section"><span class="mask"><span>Things I've built.</span></span></h2>
-        <a class="tlink" href="/v3/projects/" data-reveal>All {byRank.length} projects <Icon name="arrow" size={16} class="arrow" /></a>
+        <a class="tlink" href="/projects/" data-reveal>All {byRank.length} projects <Icon name="arrow" size={16} class="arrow" /></a>
       </div>
     </div>
 
@@ -66,7 +66,7 @@ const yr = (p: typeof lead) => p.period.match(/20\d\d/g)?.pop();
   .lmeta { display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); font-weight: 500; }
   .lead { display: grid; gap: var(--s5); text-decoration: none; }
   .lmedia { display: block; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--media-bg); box-shadow: var(--shadow); }
-  .lmedia :global(.media) { aspect-ratio: 21 / 10; border: 0; border-radius: 0; transition: transform 1s var(--ease-expo); }
+  .lmedia :global(.media) { aspect-ratio: 12 / 5; border: 0; border-radius: 0; transition: transform 1s var(--ease-expo); }
   .lead:hover .lmedia :global(.media) { transform: scale(1.02); }
   .lcopy { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s3) var(--s6); align-items: start; }
   .lmeta { grid-column: 1 / -1; }

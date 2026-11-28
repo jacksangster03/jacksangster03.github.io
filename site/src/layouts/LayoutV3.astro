@@ -1,24 +1,28 @@
 ---
-// V3 chrome: Interactive Scientific Portfolio. Routes live under /v3/ while the direction is chosen.
+// Site chrome. Navigation goes to pages; Contact is the footer on every page.
 import '../styles/v3.css';
 import { profile } from '../data/profile';
 import Icon from '../components/v2/Icon.astro';
 
-interface Props { title: string; description?: string; path?: string; home?: boolean }
+interface Props { title: string; description?: string; path?: string; image?: string }
 const site = (Astro.site ?? new URL('https://jacksangster03.github.io')).href.replace(/\/$/, '');
-const { title, description = 'Projects, research and competition builds across applied AI, machine learning and scientific computing.', path = Astro.url.pathname, home = false } = Astro.props;
-const base = '/v3';
-// Section anchors on the home page; dedicated pages elsewhere.
-const homeHref = (hash: string) => (home ? `#${hash}` : `${base}/brain/#${hash}`);
+const { title, description = 'Projects, research and competition builds across applied AI, machine learning and scientific computing.', path = Astro.url.pathname, image = `${site}/og.png` } = Astro.props;
+const canonical = `${site}${path}`;
 const nav = [
-  { href: homeHref('about'), label: 'About' },
-  { href: `${base}/projects/`, label: 'Projects' },
-  { href: homeHref('research'), label: 'Research' },
-  { href: homeHref('milestones'), label: 'Activity' },
-  { href: homeHref('contact'), label: 'Contact' },
+  { href: '/about/', label: 'About' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/research/', label: 'Research' },
+  { href: '/activity/', label: 'Activity' },
+  { href: '#contact', label: 'Contact' },
 ];
-const current = (href: string) => (!href.includes('#') && path.startsWith(href) ? 'page' : undefined);
-const which = path.includes('/v3/morph') ? 'morph' : 'brain';
+const current = (href: string) => (href !== '#contact' && (path === href || path.startsWith(href) || (href === '/projects/' && path.startsWith('/work/'))) ? 'page' : undefined);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: site, email: `mailto:${profile.email}`,
+  jobTitle: 'Graduate student, Computer Science & Business Technology',
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Imperial College London' }, { '@type': 'CollegeOrUniversity', name: 'IE University' }],
+  address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
+  sameAs: [profile.github, profile.linkedin],
+};
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -27,14 +31,24 @@ const which = path.includes('/v3/morph') ? 'morph' : 'brain';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="robots" content="noindex" />
-  <link rel="canonical" href={`${site}/`} />
+  <link rel="canonical" href={canonical} />
   <meta name="theme-color" content="#fcfdfb" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b1612" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Jack Sangster" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={image} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={image} />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23152d26'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2316845b'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script is:inline>
     (function () {
       var d = document.documentElement; d.classList.add('js');
@@ -48,10 +62,9 @@ const which = path.includes('/v3/morph') ? 'morph' : 'brain';
   <a class="skip" href="#main">Skip to content</a>
   <header class="hdr" data-header>
     <div class="wrap bar">
-      <a class="mark" href={`${base}/${which}/`} aria-label="Jack Sangster, home"><span class="mark-dot" aria-hidden="true"></span>Jack Sangster</a>
-      <nav aria-label="Primary" class="nav" data-nav>
-        {nav.map((n) => <a href={n.href} aria-current={current(n.href)} data-section={n.href.startsWith('#') ? n.href.slice(1) : undefined}>{n.label}</a>)}
-        <span class="ink" aria-hidden="true"></span>
+      <a class="mark" href="/" aria-label="Jack Sangster, home"><span class="mark-dot" aria-hidden="true"></span>Jack Sangster</a>
+      <nav aria-label="Primary" class="nav">
+        {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
       </nav>
       <div class="tools">
         <a class="ib" href={profile.github} rel="noopener" aria-label="GitHub" title="GitHub"><Icon name="github" size={17} /></a>
@@ -63,7 +76,8 @@ const which = path.includes('/v3/morph') ? 'morph' : 'brain';
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
       <nav aria-label="Mobile" class="wrap">
-        {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+        {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
         <div class="mm-links">
           <a class="btn sm" href={profile.github} rel="noopener"><Icon name="github" />GitHub</a>
           <a class="btn sm" href={profile.linkedin} rel="noopener"><Icon name="linkedin" />LinkedIn</a>
@@ -92,14 +106,6 @@ const which = path.includes('/v3/morph') ? 'morph' : 'brain';
     </div>
     <div class="wrap fmeta"><span>Jack Sangster · {profile.based}</span><span>{new Date().getFullYear()}</span></div>
   </footer>
-
-  <!-- Review only. Remove before deployment. -->
-  <div class="switch" role="group" aria-label="Prototype (review)">
-    <a href="/v3/brain/" aria-current={which === 'brain' && home ? 'true' : undefined}>Brain</a>
-    <a href="/v3/morph/" aria-current={which === 'morph' && home ? 'true' : undefined}>Morph</a>
-    <a href="/v3/projects/" aria-current={path.startsWith('/v3/projects') ? 'true' : undefined}>Projects</a>
-    <a href="/a/" class="prev">A</a><a href="/b/" class="prev">B</a><a href="/" class="prev">Old</a>
-  </div>
 
   <script>
     const root = document.documentElement;
@@ -140,22 +146,6 @@ const which = path.includes('/v3/morph') ? 'morph' : 'brain';
       els.forEach((el) => io.observe(el));
       setTimeout(() => els.forEach((el) => el.classList.add('in')), 4000);
     } else els.forEach((el) => el.classList.add('in'));
-
-    // Active-section underline in the nav (home only).
-    const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav] a[data-section]')];
-    const ink = document.querySelector<HTMLElement>('[data-nav] .ink');
-    const moveInk = (a: HTMLElement | null) => { if (!ink) return; if (!a) { ink.style.opacity = '0'; return; } ink.style.opacity = '1'; ink.style.width = `${a.offsetWidth}px`; ink.style.transform = `translateX(${a.offsetLeft}px)`; };
-    if (links.length) {
-      const secs = links.map((a) => document.getElementById(a.dataset.section!)).filter(Boolean) as HTMLElement[];
-      const so = new IntersectionObserver((entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!vis) return;
-        const a = links.find((l) => l.dataset.section === vis.target.id) ?? null;
-        links.forEach((l) => l.classList.toggle('active', l === a)); moveInk(a);
-      }, { threshold: [0.25, 0.5], rootMargin: '-20% 0px -40% 0px' });
-      secs.forEach((s) => so.observe(s));
-      addEventListener('scroll', () => { if (scrollY < 200) { links.forEach((l) => l.classList.remove('active')); moveInk(null); } }, { passive: true });
-    }
   </script>
 
   <style is:global>
@@ -166,9 +156,10 @@ const which = path.includes('/v3/morph') ? 'morph' : 'brain';
     .mark-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
     .nav { position: relative; display: flex; gap: 2px; margin-left: var(--s4); align-items: center; }
     .nav a { position: relative; text-decoration: none; font-family: var(--f-display); font-size: 14.5px; font-weight: 600; color: var(--muted); padding: 8px 12px; border-radius: 999px; transition: color var(--dur-small), background-color var(--dur-small); }
+    .nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-medium) var(--ease-expo); }
     .nav a:hover { color: var(--ink); }
-    .nav a.active, .nav a[aria-current='page'] { color: var(--ink); }
-    .nav .ink { position: absolute; left: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--accent); opacity: 0; transition: transform var(--dur-medium) var(--ease-expo), width var(--dur-medium) var(--ease-expo), opacity var(--dur-small); }
+    .nav a:hover::after, .nav a[aria-current='page']::after { transform: scaleX(1); }
+    .nav a[aria-current='page'] { color: var(--ink); }
     .tools { display: flex; align-items: center; gap: 2px; margin-left: auto; }
     .ib { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; min-width: 36px; padding: 0 9px; border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--muted); text-decoration: none; cursor: pointer; font-family: var(--f-display); font-size: 13.5px; font-weight: 700; transition: color var(--dur-small), background-color var(--dur-small), border-color var(--dur-small); }
     .ib:hover { color: var(--ink); background: var(--surface); }
@@ -182,27 +173,22 @@ const which = path.includes('/v3/morph') ? 'morph' : 'brain';
     @keyframes menu-out { to { opacity: 0; transform: translateY(-8px); } }
     .mobile-menu nav { display: grid; padding-block: var(--s3) var(--s5); }
     .mobile-menu nav > a { font-family: var(--f-display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .mobile-menu nav > a[aria-current='page'] { color: var(--accent-ink); }
     .mm-links { display: flex; gap: 8px; margin-top: var(--s4); flex-wrap: wrap; }
     @media (max-width: 860px) { .nav { display: none; } .menu-btn { display: inline-flex; } .tools .ib:not(.menu-btn):not(.cv):not([data-theme-toggle]) { display: none; } }
 
     .ftr { background: var(--forest); color: #e8f1ec; margin-top: 0; }
-    .fgrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); padding-block: clamp(64px, 8vw, 112px) var(--s7); align-items: end; }
+    .fgrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); padding-block: clamp(56px, 7vw, 96px) var(--s7); align-items: end; }
     .ftr .kicker { color: var(--mint); }
     .fh { font-size: clamp(40px, 5.5vw, 72px); letter-spacing: -.035em; margin: var(--s3) 0 var(--s4); color: #fff; }
     .favail { color: #a9c0b5; max-width: 48ch; margin-bottom: var(--s5); }
-    .email { font-family: var(--f-display); font-size: clamp(18px, 2.2vw, 26px); font-weight: 700; letter-spacing: -.02em; text-decoration: none; color: #fff; border-bottom: 2px solid var(--mint); padding-bottom: 2px; word-break: break-all; transition: color var(--dur-small), border-color var(--dur-small); }
+    .email { font-family: var(--f-display); font-size: clamp(18px, 2.2vw, 26px); font-weight: 700; letter-spacing: -.02em; text-decoration: none; color: #fff; border-bottom: 2px solid var(--mint); padding-bottom: 2px; word-break: break-all; transition: color var(--dur-small); }
     .email:hover { color: var(--mint); }
     .flinks { display: flex; gap: 10px; flex-wrap: wrap; justify-content: end; }
     .ftr .btn { border-color: #2d4a40; color: #fff; }
     .ftr .btn:hover { background: #fff; color: var(--forest); border-color: #fff; }
     .fmeta { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s4) var(--s5); font-size: 13.5px; color: #7f988d; border-top: 1px solid #1d3a31; }
     @media (max-width: 1099px) { .fgrid { grid-template-columns: 1fr; align-items: start; } .flinks { justify-content: start; } }
-
-    .switch { position: fixed; right: 12px; bottom: 12px; z-index: 60; display: flex; gap: 2px; padding: 3px; border: 1px solid var(--rule-strong); border-radius: 999px; background: color-mix(in srgb, var(--raised) 92%, transparent); backdrop-filter: blur(10px); box-shadow: var(--shadow); font-size: 12px; font-family: var(--f-display); font-weight: 700; }
-    .switch a { text-decoration: none; padding: 5px 10px; border-radius: 999px; color: var(--muted); white-space: nowrap; }
-    .switch a[aria-current='true'] { background: var(--ink); color: var(--bg); }
-    .switch a:hover:not([aria-current]) { color: var(--ink); background: var(--surface); }
-    .switch .prev { opacity: .6; padding: 5px 7px; }
   </style>
 </body>
 </html>

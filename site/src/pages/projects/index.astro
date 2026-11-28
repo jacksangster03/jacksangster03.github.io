@@ -1,0 +1,21 @@
+---
+import LayoutV3 from '../../layouts/LayoutV3.astro';
+import Explorer from '../../components/v2/Explorer.astro';
+import ProjectData from '../../components/ProjectData.astro';
+import DetailSheet from '../../components/DetailSheet.astro';
+import { byRank, prominent } from '../../data/projects';
+---
+<LayoutV3 title="Projects by Jack Sangster" description={`${byRank.length} projects across applied AI, scientific computing and quantitative modelling, with ${prominent.length} case studies.`} path="/projects/">
+  <ProjectData />
+  <header class="wrap ph">
+    <p class="kicker mask"><span>Portfolio</span></p>
+    <h1 class="h-section"><span class="mask"><span>Explore my work.</span></span></h1>
+    <p class="lede" data-reveal>Projects across artificial intelligence, scientific research and quantitative modelling.</p>
+  </header>
+  <Explorer />
+  <DetailSheet />
+</LayoutV3>
+
+<style>
+  .ph { padding-top: clamp(32px, 5vw, 64px); display: grid; gap: var(--s3); }
+</style>

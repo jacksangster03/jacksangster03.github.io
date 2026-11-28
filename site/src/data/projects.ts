@@ -47,7 +47,7 @@ export interface Project {
 export const CATEGORY_LABEL: Record<Category, string> = {
   ai: 'AI & Software',
   science: 'Science & Research',
-  finance: 'Finance & Decision Systems',
+  finance: 'Finance & Data',
 };
 
 export const projects: Project[] = [
