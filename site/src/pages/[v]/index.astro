@@ -1,0 +1,98 @@
+---
+import LayoutV2 from '../../layouts/LayoutV2.astro';
+import Hero from '../../components/v2/Hero.astro';
+import Card from '../../components/v2/Card.astro';
+import Icon from '../../components/v2/Icon.astro';
+import ProjectData from '../../components/ProjectData.astro';
+import DetailSheet from '../../components/DetailSheet.astro';
+import { showcase, byRank, prominent } from '../../data/projects';
+import { recent } from '../../data/activity';
+import { competitions } from '../../data/profile';
+import { profile } from '../../data/profile';
+
+export function getStaticPaths() { return [{ params: { v: 'a' } }, { params: { v: 'b' } }]; }
+const v = Astro.params.v as 'a' | 'b';
+const base = `/${v}`;
+const latest = recent.slice(0, 4);
+const wins = competitions.filter((c) => c.result === '1st' || c.result === '2nd').length;
+---
+<LayoutV2 title="Jack Sangster: applied AI, machine learning and scientific computing" description={profile.intro} variant={v} path={`${base}/`}>
+  <ProjectData />
+  <Hero base={base} />
+
+  <section class="section sel" aria-labelledby="sel-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="sel-h">Selected work</h2>
+        <a class="tlink" href={`${base}/work/`}>All {byRank.length} projects <Icon name="arrow" size={15} class="arrow" /></a>
+      </div>
+      <ul class="cards" data-reveal data-delay="1">
+        {showcase.map((p, i) => <Card project={p} size="lg" eager={i === 0} />)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section go" aria-label="Explore">
+    <div class="wrap">
+      <ul class="panels" data-reveal>
+        <li><a href={`${base}/work/`}><span class="pn">Work</span><span class="pd">{byRank.length} projects across AI, science and finance, {prominent.length} written up as case studies.</span><Icon name="arrow" size={16} class="pa" /></a></li>
+        <li><a href="/about/"><span class="pn">About</span><span class="pd">Background, education, experience and skills. Biochemistry to computer science.</span><Icon name="arrow" size={16} class="pa" /></a></li>
+        <li><a href="/activity/"><span class="pn">Activity</span><span class="pd">{wins} podium finishes in {competitions.length} competitions, talks and events, with photos.</span><Icon name="arrow" size={16} class="pa" /></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section rec" aria-labelledby="rec-h">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="rec-h">Recent</h2>
+        <a class="tlink" href="/activity/">All activity <Icon name="arrow" size={15} class="arrow" /></a>
+      </div>
+      <ul class="rlist" data-reveal data-delay="1">
+        {latest.map((a) => {
+          const slug = a.project && prominent.some((p) => p.slug === a.project) ? a.project : undefined;
+          const href = slug ? `/work/${slug}/` : `/activity/#${a.slug}`;
+          return (
+            <li>
+              <a href={href}>
+                <span class="rd">{a.date}</span>
+                <span class="rt">{a.title}</span>
+                <span class="rr">{a.result ?? ''}</span>
+                <Icon name="arrow" size={15} class="ra" />
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+  <DetailSheet />
+</LayoutV2>
+
+<style>
+  .sel { padding-top: var(--s4); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+  .panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+  .panels a { position: relative; display: grid; gap: 6px; padding: var(--s4) var(--s5) var(--s5); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); text-decoration: none; min-height: 132px; transition: border-color var(--dur-small), background-color var(--dur-small); }
+  .panels a:hover { border-color: var(--accent); background: var(--raised); }
+  :root[data-variant='b'] .panels a:hover { border-color: var(--ink); }
+  .pn { font-size: 18px; font-weight: 600; letter-spacing: -.015em; }
+  .pd { font-size: 14px; color: var(--muted); max-width: 32ch; }
+  .pa { position: absolute; right: var(--s4); top: var(--s4); color: var(--muted); transition: transform var(--dur-small) var(--ease-out), color var(--dur-small); }
+  .panels a:hover .pa { transform: translateX(3px); color: var(--accent-ink); }
+  .rlist li { border-top: 1px solid var(--rule); }
+  .rlist li:last-child { border-bottom: 1px solid var(--rule); }
+  .rlist a { display: grid; grid-template-columns: 7ch minmax(0, 1fr) auto 16px; align-items: center; gap: var(--s4); padding: 12px 10px; margin: 0 -10px; text-decoration: none; border-radius: var(--radius); transition: background-color var(--dur-small); }
+  .rlist a:hover { background: var(--surface); }
+  .rd { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .rt { font-weight: 500; font-size: 15px; }
+  .rr { font-size: 13px; color: var(--accent-ink); font-weight: 500; white-space: nowrap; }
+  .ra { color: var(--muted); transition: transform var(--dur-small) var(--ease-out); }
+  .rlist a:hover .ra { transform: translateX(3px); color: var(--accent-ink); }
+  @media (max-width: 1099px) { .cards, .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) {
+    .cards, .panels { grid-template-columns: minmax(0, 1fr); }
+    .rlist a { grid-template-columns: minmax(0, 1fr) 16px; gap: 2px var(--s3); padding: 12px 6px; margin: 0 -6px; }
+    .rd { grid-row: 1; } .rt { grid-row: 2; } .rr { grid-row: 3; } .ra { grid-row: 1 / span 3; }
+  }
+</style>

@@ -1,0 +1,44 @@
+---
+// Home hero: name, positioning, short intro, direct links with icons, three facts.
+import { profile, education } from '../../data/profile';
+import Icon from './Icon.astro';
+
+interface Props { base: string }
+const { base } = Astro.props;
+---
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>{profile.based} · {education[0].school}</p>
+    <h1 id="hero-h" class="h1" data-reveal>Jack Sangster</h1>
+    <p class="tag" data-reveal data-delay="1">{profile.tagline}</p>
+    <p class="lede" data-reveal data-delay="1">{profile.intro}</p>
+    <div class="acts" data-reveal data-delay="2">
+      <a class="btn primary" href={`${base}/work/`}>Explore projects <Icon name="arrow" class="arrow" /></a>
+      <a class="btn" href={profile.github} rel="noopener"><Icon name="github" />GitHub</a>
+      <a class="btn" href={profile.linkedin} rel="noopener"><Icon name="linkedin" />LinkedIn</a>
+      <a class="btn" href={`mailto:${profile.email}`}><Icon name="mail" />Email</a>
+      {profile.cv && <a class="btn" href={profile.cv} download><Icon name="file" />CV</a>}
+    </div>
+    <dl class="facts" data-reveal data-delay="3">
+      <div><dt>Now</dt><dd>{education[0].degree}, {education[0].school}</dd></div>
+      <div><dt>Before</dt><dd>Master in Management, IE Business School · {education[2].degree}, Imperial College London</dd></div>
+      <div><dt>Focus</dt><dd>{profile.focus.join(' · ')}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(28px, 5vw, 56px) clamp(24px, 4vw, 40px); }
+  .eyebrow { margin-bottom: var(--s3); }
+  .tag { margin-top: var(--s4); font-size: clamp(19px, 2vw, 24px); font-weight: 500; letter-spacing: -.02em; line-height: 1.3; max-width: 30ch; }
+  .lede { margin-top: var(--s3); }
+  .acts { margin-top: var(--s5); display: flex; flex-wrap: wrap; gap: 8px; }
+  .facts { margin: var(--s5) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); border-top: 1px solid var(--rule); padding-top: var(--s4); }
+  .facts div { display: grid; gap: 2px; }
+  dt { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  dd { margin: 0; font-size: 14px; color: var(--ink); line-height: 1.45; }
+  @media (max-width: 767px) {
+    .facts { grid-template-columns: 1fr; gap: var(--s3); }
+    .acts .btn.primary { width: 100%; justify-content: center; height: 42px; }
+  }
+</style>

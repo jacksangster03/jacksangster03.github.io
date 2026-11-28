@@ -1,0 +1,58 @@
+---
+// Large project preview. The whole card is one action: case study for written-up projects,
+// summary sheet for the rest. Hover: image scales 2%, arrow moves, border picks up the accent.
+import type { Project } from '../../data/projects';
+import { CATEGORY_LABEL } from '../../data/projects';
+import Media from '../Media.astro';
+import Icon from './Icon.astro';
+
+interface Props { project: Project; base?: string; eager?: boolean; size?: 'md' | 'lg'; sizes?: string; widths?: number[] }
+const { project: p, eager = false, size = 'md', sizes = size === 'lg' ? '(max-width: 767px) 100vw, (max-width: 1099px) 50vw, 400px' : '(max-width: 767px) 100vw, (max-width: 1099px) 50vw, 380px', widths = [480, 800, 1200] } = Astro.props;
+const caseStudy = p.tier !== 'archive';
+const href = caseStudy ? `/work/${p.slug}/` : undefined;
+const Tag = caseStudy ? 'a' : 'button';
+const period = p.period.replace(/\s–\s?$/, ' –');
+const flag = p.status === 'Live' ? 'Live' : p.status === 'In progress' ? 'In progress' : undefined;
+const rec = p.recognition?.split(' (')[0];
+const kind = p.categories.map((c) => CATEGORY_LABEL[c].split(' &')[0]).join(', ');
+---
+<li class:list={['pc', size]} style={`view-transition-name: p-${p.slug}`}>
+  <Tag class="pc-link" href={href} type={caseStudy ? undefined : 'button'} data-details={caseStudy ? undefined : p.slug} aria-label={`${p.title}: ${p.oneLiner}`}>
+    <span class="pc-media">
+      <Media project={p} sizes={sizes} widths={widths} eager={eager} label={false} />
+    </span>
+    <span class="pc-body">
+      <span class="pc-top"><span class="pc-kind">{kind}</span><span class="pc-meta">{[flag, period].filter(Boolean).join(' · ')}</span></span>
+      <span class="pc-title">{p.title} <Icon name="arrow" size={16} class="pc-arrow" /></span>
+      <span class="pc-one">{p.oneLiner}</span>
+      {rec && <span class="pc-rec">{rec}</span>}
+    </span>
+  </Tag>
+</li>
+
+<style>
+  .pc { list-style: none; min-width: 0; display: grid; }
+  .pc-link { display: grid; grid-template-rows: auto 1fr; width: 100%; min-width: 0; height: 100%; padding: 0; margin: 0; text-align: left; text-decoration: none; color: inherit; background: var(--raised); border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: border-color var(--dur-small), box-shadow var(--dur-small), transform var(--dur-small) var(--ease-out); }
+  .pc-link:hover, .pc-link:focus-visible { border-color: var(--accent); box-shadow: var(--shadow); }
+  :root[data-variant='b'] .pc-link:hover, :root[data-variant='b'] .pc-link:focus-visible { border-color: var(--rule-strong); }
+  .pc-link:active { transform: translateY(1px); }
+  .pc-media { display: block; overflow: hidden; border-bottom: 1px solid var(--rule); background: var(--media-bg); }
+  .pc-media :global(.media) { aspect-ratio: 16 / 10; border: 0; border-radius: 0; transition: transform var(--dur-medium) var(--ease-out); }
+  .lg .pc-media :global(.media) { aspect-ratio: 16 / 9; }
+  .pc-link:hover .pc-media :global(.media) { transform: scale(1.02); }
+  .pc-media :global(.typo) { min-height: 0; height: 100%; }
+  .pc-media :global(.typo span) { font-family: var(--f-sans); font-weight: 600; font-size: 20px; letter-spacing: -.02em; }
+  .pc-media :global(.term pre) { font-size: 10.5px; line-height: 1.6; padding: 10px 12px; }
+  .pc-body { display: grid; gap: 4px; padding: 14px 16px 16px; align-content: start; }
+  .pc-top { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--muted); min-width: 0; }
+  .pc-kind { font-weight: 500; }
+  .pc-meta { text-align: right; white-space: nowrap; flex: none; }
+  .pc-kind { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pc-title { display: inline-flex; align-items: center; gap: 6px; font-size: 17px; font-weight: 600; letter-spacing: -.015em; margin-top: 2px; }
+  .lg .pc-title { font-size: 19px; }
+  .pc-arrow { color: var(--muted); transition: transform var(--dur-small) var(--ease-out), color var(--dur-small); }
+  .pc-link:hover .pc-arrow { transform: translateX(4px); color: var(--accent-ink); }
+  .pc-one { font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .pc-rec { justify-self: start; margin-top: 6px; font-size: 12px; font-weight: 500; color: var(--accent-ink); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; max-width: 100%; line-height: 1.4; }
+  ::view-transition-group(*) { animation-duration: 220ms; animation-timing-function: var(--ease-out); }
+</style>

@@ -1,0 +1,48 @@
+---
+// Compact list row for smaller projects and coursework. One action per row, same rule as Card.
+import type { Project } from '../../data/projects';
+import { CATEGORY_LABEL } from '../../data/projects';
+import Icon from './Icon.astro';
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const caseStudy = p.tier !== 'archive';
+const Tag = caseStudy ? 'a' : 'button';
+const year = p.period.match(/20\d\d/g)?.pop() ?? '';
+const rec = p.recognition?.split(' ·')[0];
+const search = [p.title, p.oneLiner, p.stack.join(' '), p.categories.map((c) => CATEGORY_LABEL[c]).join(' '), p.recognition ?? '', p.period, p.status].join(' ').toLowerCase();
+---
+<li class="pr" data-search={search} data-cats={p.categories.join(' ')} data-comp={p.competition ? '1' : '0'}>
+  <Tag class="pr-link" href={caseStudy ? `/work/${p.slug}/` : undefined} type={caseStudy ? undefined : 'button'} data-details={caseStudy ? undefined : p.slug}>
+    <span class="pr-main">
+      <span class="pr-title">{p.title}{rec && <span class="pr-rec">{rec}</span>}</span>
+      <span class="pr-one">{p.oneLiner}</span>
+    </span>
+    <span class="pr-side">
+      <span class="pr-stack">{p.stack.slice(0, 3).join(' · ')}</span>
+      <span class="pr-year">{year}</span>
+      <Icon name="arrow" size={15} class="pr-arrow" />
+    </span>
+  </Tag>
+</li>
+
+<style>
+  .pr { list-style: none; border-top: 1px solid var(--rule); }
+  .pr:last-child { border-bottom: 1px solid var(--rule); }
+  .pr-link { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); align-items: center; width: 100%; padding: 12px 10px; margin: 0 -10px; width: calc(100% + 20px); text-align: left; text-decoration: none; color: inherit; background: transparent; border: 0; border-radius: var(--radius); cursor: pointer; transition: background-color var(--dur-small); }
+  .pr-link:hover, .pr-link:focus-visible { background: var(--surface); }
+  .pr-main { display: grid; gap: 2px; min-width: 0; }
+  .pr-title { font-weight: 600; font-size: 15px; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pr-rec { font-weight: 500; font-size: 12px; color: var(--accent-ink); background: var(--accent-soft); padding: 1px 7px; border-radius: 999px; }
+  .pr-one { font-size: 13.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pr-side { display: flex; align-items: center; gap: var(--s4); color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .pr-stack { max-width: 26ch; overflow: hidden; text-overflow: ellipsis; }
+  .pr-year { min-width: 4ch; text-align: right; }
+  .pr-arrow { transition: transform var(--dur-small) var(--ease-out), color var(--dur-small); }
+  .pr-link:hover .pr-arrow { transform: translateX(3px); color: var(--accent-ink); }
+  @media (max-width: 767px) {
+    .pr-stack { display: none; }
+    .pr-one { white-space: normal; }
+    .pr-link { padding: 12px 6px; margin: 0 -6px; width: calc(100% + 12px); }
+  }
+</style>
