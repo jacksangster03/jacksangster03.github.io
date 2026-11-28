@@ -29,9 +29,9 @@ const views = [
 <section class="xp" aria-labelledby="xp-h">
   <div class="wrap xp-grid">
     <nav class="side" aria-label="Project views">
-      <ul class="vlist" role="tablist" aria-orientation="vertical">
+      <ul class="vlist" role="tablist" aria-orientation="vertical" aria-label="Project views">
         {views.map((v, i) => (
-          <li>
+          <li role="presentation">
             <button type="button" role="tab" id={`vt-${v.key}`} aria-controls={`view-${v.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="vbtn" data-view-btn={v.key}>
               <span>{v.label}</span><span class="vn">{v.n}</span>
             </button>
@@ -195,7 +195,7 @@ const views = [
   .vbtn:hover { color: var(--ink); background: var(--surface); }
   .vbtn[aria-selected='true'] { color: var(--accent-ink); background: var(--accent-soft); }
   :root[data-variant='b'] .vbtn[aria-selected='true'] { color: var(--bg); background: var(--ink); }
-  .vn { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .vn { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .vbtn[aria-selected='true'] .vn { color: inherit; opacity: .75; }
   .vlist li:nth-child(2) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }
   .vlist li:nth-last-child(1) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); }

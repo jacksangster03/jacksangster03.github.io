@@ -1,0 +1,28 @@
+# Refreshes the public GitHub activity used by the home page's "Now" section (site/src/data/github-events.json)
+# and rebuilds. Public events only, default token only. Daily and on demand. Commits only on change.
+name: Refresh site data
+
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pull public events
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/refresh-data.sh
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/src/data/github-events.json
+          git diff --cached --quiet || git commit -m "Refresh public GitHub activity"
+          git push

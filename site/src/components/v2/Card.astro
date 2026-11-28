@@ -17,7 +17,7 @@ const rec = p.recognition?.split(' (')[0];
 const kind = p.categories.map((c) => CATEGORY_LABEL[c].split(' &')[0]).join(', ');
 ---
 <li class:list={['pc', size]} style={`view-transition-name: p-${p.slug}`}>
-  <Tag class="pc-link" href={href} type={caseStudy ? undefined : 'button'} data-details={caseStudy ? undefined : p.slug} aria-label={`${p.title}: ${p.oneLiner}`}>
+  <Tag class="pc-link" href={href} type={caseStudy ? undefined : 'button'} data-details={caseStudy ? undefined : p.slug}>
     <span class="pc-media">
       <Media project={p} sizes={sizes} widths={widths} eager={eager} label={false} />
     </span>

@@ -17,7 +17,7 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
     <div class="hcopy">
       <p class="kicker hk mask"><span>{kicker}</span></p>
       <h1 id="hero-h" class="h-display"><span class="mask"><span>Jack</span></span><span class="mask"><span>Sangster</span></span></h1>
-      <p class="typed mask" aria-live="polite"><span><span data-typed data-lines={JSON.stringify(lines)}>{lines[0]}</span><span class="caret" aria-hidden="true"></span></span></p>
+      <p class="typed mask" aria-live="off"><span><span data-typed data-lines={JSON.stringify(lines)}>{lines[0]}</span><span class="caret" aria-hidden="true"></span></span></p>
       {layout === 'figure' && <p class="abstract mask"><span>Biochemistry at Imperial, then finance and computer science at IE. I build and evaluate machine-learning systems for science, health and finance, and write down what did not work.</span></p>}
       <div class="hacts mask"><span>
         <a class="btn primary" href="/projects/">Explore projects <Icon name="arrow" class="arrow" /></a>
