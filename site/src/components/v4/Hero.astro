@@ -81,10 +81,12 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   .canvas .hacts > span { justify-content: center; }
   .btn.ghost { border-color: transparent; color: var(--muted); } .btn.ghost:hover { color: var(--ink); background: var(--surface); }
   .hvis { margin: 0; position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; }
-  .hvis canvas { width: min(100%, 66vh); aspect-ratio: 1; display: block; }
+  .hvis canvas { width: min(100%, 74vh); aspect-ratio: 1; display: block; }
   .figure .hvis { border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); padding: var(--s3) var(--s4); gap: 2px; }
   .figure .hvis canvas { width: min(100%, 52vh); }
-  .vcap { font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: baseline; min-height: 1.4em; }
+  .vcap { position: absolute; left: 8%; bottom: 10%; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; gap: 10px; align-items: center; min-height: 1.4em; padding-left: 22px; }
+  .vcap::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; height: 1px; background: var(--accent); }
+  .split .hvis { padding-bottom: 28px; }
   .vcap .fig { font-family: var(--f-mono); font-size: 11.5px; color: var(--accent-ink); } .vcap .fig:empty { display: none; }
   .vcap [data-caption].swap { animation: fadeup 500ms var(--ease-expo); }
   .loss { font-size: 12px; color: var(--accent-ink); font-variant-numeric: tabular-nums; }

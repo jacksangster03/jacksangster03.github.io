@@ -1,36 +1,36 @@
 ---
-// "Currently exploring": in-progress projects from the catalogue plus recent public GitHub activity
-// (data/github-events.json, refreshed by the profile repository's workflow and copied here).
-import { byRank } from '../../data/projects';
+// Current work: in-progress projects from the catalogue plus recent public GitHub activity on repositories
+// that belong to a catalogued project (data/github-events.json, refreshed by the workflow). Repositories
+// outside the catalogue never appear, so a refresh cannot add unrelated badges.
+import { byRank, projects } from '../../data/projects';
 import events from '../../data/github-events.json';
 import Icon from '../v2/Icon.astro';
 
 const inProgress = byRank.filter((p) => p.status === 'In progress');
-const own = (events as { repo: string; last: string }[]).filter((e) => e.repo.startsWith('jacksangster03/') && e.repo !== 'jacksangster03/jacksangster03').slice(0, 4);
+const known = new Map(projects.filter((p) => p.links.code?.includes('github.com/')).map((p) => [p.links.code!.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '').toLowerCase(), p]));
+const own = (events as { repo: string; last: string }[]).filter((e) => known.has(e.repo.toLowerCase())).slice(0, 4).map((e) => ({ ...e, project: known.get(e.repo.toLowerCase())! }));
 const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 ---
 <section class="section now" id="now" aria-labelledby="now-h">
   <div class="wrap ngrid">
     <div class="ncopy">
-      <p class="kicker mask"><span>Now</span></p>
-      <h2 id="now-h" class="h-section"><span class="mask"><span>Current work.</span></span></h2>
-      <p class="lede" data-reveal>In progress this month.</p>
+      <h2 id="now-h" class="h-section"><span class="mask"><span>Current work</span></span></h2>
     </div>
     <ol class="entries" data-stagger>
       {inProgress.map((p) => (
         <li>
           <a href={p.tier !== 'archive' ? `/work/${p.slug}/` : `/projects/?project=${p.slug}`}>
             <span class="when mono">{p.period}</span>
-            <span class="what"><b>{p.title}</b> {p.oneLiner}</span>
+            <span class="what"><b>{p.title}</b><span class="desc">{p.oneLiner}</span></span>
             {p.metrics[0] && <span class="num"><b>{p.metrics[0].value}</b> {p.metrics[0].label}</span>}
             <Icon name="arrow" size={15} class="arrow" />
           </a>
         </li>
       ))}
-      <li class="gh">
+      {own.length > 0 && <li class="gh">
         <span class="when mono">GitHub</span>
-        <span class="what repos">{own.map((e) => <a class="repo" href={`https://github.com/${e.repo}`} rel="noopener">{e.repo.split('/')[1]}<span class="d">{fmt(e.last)}</span></a>)}</span>
-      </li>
+        <span class="repos">{own.map((e) => <a class="repo" href={`https://github.com/${e.repo}`} rel="noopener" title={e.project.title}><span class="rn">{e.repo.split('/')[1]}</span><span class="d">{fmt(e.last)}</span></a>)}</span>
+      </li>}
     </ol>
   </div>
 </section>
@@ -38,18 +38,19 @@ const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'n
 <style>
   .ngrid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
   .ncopy { display: grid; gap: var(--s3); }
-  .entries { border-top: 1px solid var(--rule); }
+  .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
   .entries li { border-bottom: 1px solid var(--rule); }
-  .entries a, .entries .gh { display: grid; grid-template-columns: 9ch minmax(0, 1fr) auto 16px; gap: var(--s4); align-items: baseline; padding: 10px 0; text-decoration: none; }
-  .entries .gh { grid-template-columns: 9ch minmax(0, 1fr); }
+  .entries a, .entries .gh { display: grid; grid-template-columns: 9ch minmax(0, 1fr) auto 16px; gap: var(--s4); align-items: baseline; padding: 11px 0; text-decoration: none; }
+  .entries .gh { grid-template-columns: 9ch minmax(0, 1fr); align-items: center; }
   .entries a:hover .arrow { transform: translateX(4px); color: var(--accent-ink); }
   .when { font-size: 12px; color: var(--muted); }
-  .what { font-size: 15px; color: var(--muted); } .what b { color: var(--ink); font-weight: 600; margin-right: 6px; }
-  .repos { display: flex; flex-wrap: wrap; gap: 6px 10px; }
-  .repo { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; color: var(--accent-ink); text-decoration: none; font-weight: 500; font-size: 14px; padding: 2px 10px; border: 1px solid var(--rule); border-radius: 999px; }
+  .what { font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; } .what b { color: var(--ink); font-weight: 600; white-space: nowrap; } .desc { font-size: 14px; }
+  .repos { display: flex; flex-wrap: wrap; gap: 8px; }
+  .repo { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-ink); text-decoration: none; font-weight: 500; font-size: 13.5px; line-height: 1; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); max-width: 100%; }
   .repo:hover { border-color: var(--accent); }
-  .d { font-family: var(--f-mono); font-size: 11px; color: var(--faint); }
+  .rn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .d { font-family: var(--f-mono); font-size: 11px; color: var(--faint); flex: none; }
   .num { font-size: 13px; color: var(--muted); white-space: nowrap; } .num b { font-family: var(--f-display); font-weight: 700; color: var(--ink); }
   .arrow { color: var(--muted); transition: transform var(--dur-small) var(--ease-out), color var(--dur-small); }
-  @media (max-width: 860px) { .ngrid { grid-template-columns: 1fr; } .entries a { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px var(--s3); } .when, .what, .num { grid-column: 1; } .num { white-space: normal; } .arrow { grid-column: 2; grid-row: 1; } .entries .gh { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) { .ngrid { grid-template-columns: 1fr; gap: var(--s4); } .entries a { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px var(--s3); } .when, .what, .num { grid-column: 1; } .num { white-space: normal; } .arrow { grid-column: 2; grid-row: 1; } .entries .gh { grid-template-columns: 1fr; gap: 6px; } }
 </style>

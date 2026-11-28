@@ -14,7 +14,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/jacksangster/',
   // Served from public/cv/. Empty string hides every CV link.
   cv: '/cv/Jack_Sangster_CV.pdf',
-  availability: 'Open to applied AI, machine learning, scientific computing and software roles. Madrid first, then the UK and remote.',
+  availability: 'Open to applied AI, machine learning, scientific computing and software roles.',
 };
 
 export interface Education {

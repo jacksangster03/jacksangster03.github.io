@@ -72,6 +72,8 @@ h1, h2, h3, h4 { margin: 0; font-family: var(--f-display); font-weight: 700; let
 p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+svg :focus-visible, [tabindex]:focus-visible { outline-color: var(--focus); }
+svg a:focus, svg [tabindex]:focus { outline: 2px solid var(--focus); }
 ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 
 .wrap { width: min(100% - 2 * var(--margin), var(--container)); margin-inline: auto; }
@@ -117,9 +119,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Sections */
 section { position: relative; }
-.section { padding-block: clamp(44px, 6vw, 80px); }
+.section { padding-block: clamp(36px, 5vw, 64px); }
 .section.tint { background: var(--surface); }
-.section-head { display: grid; gap: 8px; margin-bottom: clamp(20px, 3vw, 36px); }
+.section-head { display: grid; gap: 8px; margin-bottom: clamp(16px, 2.5vw, 28px); }
 .section-head .row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s5); flex-wrap: wrap; }
 .section-head p.lede { max-width: 52ch; }
 

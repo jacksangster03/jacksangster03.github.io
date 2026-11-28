@@ -1,0 +1,44 @@
+---
+// Technical toolkit: compact rows of real brand logos (simple-icons paths, brand colours), grouped.
+// Items with a project link open that project's case study; the rest are plain. Near-black brand
+// marks switch to the text colour in dark mode.
+import { toolkit } from '../../data/toolkit';
+import icons from '../../data/simple-icons.json';
+import { projects } from '../../data/projects';
+import Icon from '../v2/Icon.astro';
+const P = new Map(projects.map((p) => [p.slug, p]));
+const href = (slug?: string) => { const p = slug ? P.get(slug) : undefined; return p ? (p.tier !== 'archive' ? `/work/${p.slug}/` : `/projects/?project=${p.slug}`) : undefined; };
+const I = icons as Record<string, { hex: string; path: string; title: string }>;
+const dark = (hex: string) => { const r = parseInt(hex.slice(0, 2), 16), g = parseInt(hex.slice(2, 4), 16), b = parseInt(hex.slice(4, 6), 16); return 0.2126 * r + 0.7152 * g + 0.0722 * b < 70; };
+---
+<section class="section tk" id="toolkit" aria-labelledby="tk-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="row"><h2 id="tk-h" class="h-section"><span class="mask"><span>Technical toolkit</span></span></h2><a class="tlink" href="/projects/" data-reveal>Projects by technology <Icon name="arrow" size={16} class="arrow" /></a></div>
+    </div>
+    <div class="groups" data-stagger>
+      {toolkit.map((g) => (
+        <div class="g">
+          <h3 class="gh">{g.group}</h3>
+          <ul class="trow">
+            {g.items.map((t) => { const ic = t.icon ? I[t.icon] : null; const h = href(t.project); const title = t.project && P.get(t.project) ? `Used in ${P.get(t.project)!.title}` : undefined;
+              const inner = <>{ic && <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={ic.path} fill={`#${ic.hex}`} class:list={[{ inv: dark(ic.hex) }]} /></svg></span>}<span>{t.label}</span></>;
+              return <li>{h ? <a class="pill" href={h} title={title}>{inner}</a> : <span class="pill">{inner}</span>}</li>; })}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .groups { display: grid; border-bottom: 1px solid var(--rule); }
+  .g { display: grid; grid-template-columns: 16ch minmax(0, 1fr); gap: var(--s4); align-items: start; padding: var(--s3) 0; border-top: 1px solid var(--rule); }
+  .gh { font-family: var(--f-sans); font-size: 13.5px; font-weight: 600; color: var(--muted); letter-spacing: 0; line-height: 1.5; padding-top: 7px; }
+  .trow { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: border-color var(--dur-small), background-color var(--dur-small); }
+  a.pill:hover { border-color: var(--accent); background: var(--surface); }
+  .ico { display: inline-flex; width: 15px; height: 15px; flex: none; } .ico svg { width: 15px; height: 15px; }
+  :global(:root[data-theme='dark']) .inv { fill: #e8f1ec; }
+  @media (max-width: 860px) { .g { grid-template-columns: 1fr; gap: 8px; } .gh { padding-top: 0; } }
+</style>

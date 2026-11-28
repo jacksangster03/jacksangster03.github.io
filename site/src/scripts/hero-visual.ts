@@ -6,6 +6,7 @@
 
 import dopamine from '../data/dopamine.json';
 import chkb from '../data/chkb_ca.json';
+import brain from '../data/brain.json';
 
 type V3 = [number, number, number];
 const TAU = Math.PI * 2;
@@ -18,7 +19,7 @@ export const SHAPES = [
   { key: 'surface', caption: 'Gradient descent on a loss surface' },
 ] as const;
 
-interface Shape { pts: V3[]; size: Float32Array; tint: Uint8Array; lines: [number, number][]; path?: V3[]; loss?: number[] }
+interface Shape { pts: V3[]; size: Float32Array; tint: Uint8Array; lines: [number, number][]; path?: V3[]; loss?: number[]; nrm?: V3[] }
 function rng(seed: number) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
 function finalize(pts: V3[], size: Float32Array, tint: Uint8Array, lines: [number, number][], extra: Partial<Shape> = {}): Shape {
@@ -26,39 +27,23 @@ function finalize(pts: V3[], size: Float32Array, tint: Uint8Array, lines: [numbe
   const key = (p: V3) => Math.floor((p[1] + 1.3) * 6) * 100 + ((Math.atan2(p[2], p[0]) + Math.PI) / TAU) * 99;
   idx.sort((a, b) => key(pts[a]) - key(pts[b]));
   const inv = new Int32Array(pts.length); idx.forEach((old, k) => { inv[old] = k; });
-  return { pts: idx.map((i) => pts[i]), size: Float32Array.from(idx.map((i) => size[i])), tint: Uint8Array.from(idx.map((i) => tint[i])), lines: lines.map(([a, b]) => [inv[a], inv[b]] as [number, number]), ...extra };
+  const nrm = extra.nrm ? idx.map((i) => extra.nrm![i]) : undefined;
+  return { pts: idx.map((i) => pts[i]), size: Float32Array.from(idx.map((i) => size[i])), tint: Uint8Array.from(idx.map((i) => tint[i])), lines: lines.map(([a, b]) => [inv[a], inv[b]] as [number, number]), ...extra, nrm };
 }
 
 function brainShape(n: number, rand: () => number): Shape {
-  // Lateral anatomy: cerebrum longer front to back than it is wide, temporal lobes bulging low and
-  // lateral, frontal pole sloping down, occipital taper, flat underside, a narrow longitudinal fissure,
-  // gyri running roughly front to back, cerebellum tucked behind and below, a short brainstem.
-  const pts: V3[] = [];
-  const cerebellum = Math.floor(n * 0.11), stem = Math.floor(n * 0.025);
-  while (pts.length < n - cerebellum - stem) {
-    const u = rand() * 2 - 1, phi = rand() * TAU, r = Math.sqrt(1 - u * u);
-    let x = r * Math.cos(phi) * 0.56, y = u * 0.62, z = r * Math.sin(phi) * 0.92;
-    const side = x >= 0 ? 1 : -1, ax = Math.abs(x);
-    if (y < -0.05 && z > -0.35 && z < 0.45) { x *= 1 + 0.28 * -y; y -= 0.1 * -y; }
-    if (z > 0.5) y -= (z - 0.5) * 0.18;
-    if (z < -0.45) { y -= (-z - 0.45) * 0.45; x *= 0.85; }
-    if (y < -0.3) y = -0.3 + (y + 0.3) * 0.45;
-    if (y < -0.1 && z < -0.15) continue;
-    if (ax < 0.06) { x = side * (0.06 + ax * 0.2); if (y > 0.15) y -= 0.06; }
-    const g = Math.sin(11 * z + 2 * Math.sin(3 * y) + side * 0.7) * Math.cos(6 * y + 1.5 * z) + 0.3 * Math.sin(19 * z - 4 * y);
-    if (g < -0.5 && rand() > 0.22) continue;
-    pts.push([x, y, z]);
-  }
-  for (let i = 0; i < cerebellum; i++) {
-    const u = rand() * 2 - 1, phi = rand() * TAU, r = Math.sqrt(1 - u * u);
-    const y = u * 0.2;
-    if (Math.sin(34 * y) < -0.55 && rand() > 0.3) { i--; continue; }
-    pts.push([r * Math.cos(phi) * 0.38, y - 0.44, r * Math.sin(phi) * 0.27 - 0.5]);
-  }
-  for (let i = 0; i < stem; i++) { const t = rand(), a = rand() * TAU, rr = 0.075 * Math.sqrt(rand()); pts.push([Math.cos(a) * rr, -0.3 - t * 0.42, -0.12 - t * 0.12 + Math.sin(a) * rr]); }
+  // Real cortical geometry: fsaverage pial surface sampled by face area (weighted toward sulci), with
+  // outward normals so the near side is lit and the far side fades (src/data/brain.json). Cerebellum
+  // and brainstem are procedural. Lines: a sparse nearest-neighbour mesh for the synaptic pulses.
+  const src = (brain.pts as number[][]).slice(0, n).map((p) => [p[0] * 1.02, p[1] * 1.02, p[2] * 1.02] as V3);
+  const nrm = (brain.nrm as number[][]).slice(0, n).map((p) => [p[0], p[1], p[2]] as V3);
+  const pts: V3[] = src.slice();
+  while (pts.length < n) { const i = Math.floor(rand() * src.length); pts.push([src[i][0] + (rand() - 0.5) * 0.02, src[i][1] + (rand() - 0.5) * 0.02, src[i][2] + (rand() - 0.5) * 0.02]); nrm.push(nrm[i]); }
   const lines: [number, number][] = [];
-  for (let s = 0; s < 420; s++) { const i = Math.floor((s / 420) * n); let best = -1, bd = 1e9; for (let j = 0; j < n; j += 2) { if (j === i) continue; const d = (pts[i][0] - pts[j][0]) ** 2 + (pts[i][1] - pts[j][1]) ** 2 + (pts[i][2] - pts[j][2]) ** 2; if (d < bd) { bd = d; best = j; } } if (best >= 0 && bd < 0.02) lines.push([i, best]); }
-  return finalize(pts, new Float32Array(n).fill(1), new Uint8Array(n), lines);
+  for (let s = 0; s < 420; s++) { const i = Math.floor((s / 420) * n); let best = -1, bd = 1e9; for (let j = 0; j < n; j += 2) { if (j === i) continue; const d = (pts[i][0] - pts[j][0]) ** 2 + (pts[i][1] - pts[j][1]) ** 2 + (pts[i][2] - pts[j][2]) ** 2; if (d < bd && d > 0.0004) { bd = d; best = j; } } if (best >= 0 && bd < 0.02) lines.push([i, best]); }
+  const size = new Float32Array(n), tint = new Uint8Array(n);
+  for (let i = 0; i < n; i++) { size[i] = 1.25 + rand() * 0.9; tint[i] = rand() < 0.015 ? 1 : 0; }
+  return finalize(pts, size, tint, lines, { nrm });
 }
 
 function dnaShape(n: number, rand: () => number): Shape {
@@ -141,7 +126,7 @@ export function mount(canvas: HTMLCanvasElement, opts: { accent: string; mint: s
   const delay = new Float32Array(N).map((_, i) => (((i * 2654435761) >>> 0) % 1000) / 1000);
 
   let w = 0, h = 0, cx = 0, cy = 0, scale = 1;
-  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5; };
+  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.56; };
   resize();
   const ro = new ResizeObserver(() => { resize(); if (reduce) drawStatic(); }); ro.observe(canvas);
 
@@ -161,7 +146,7 @@ export function mount(canvas: HTMLCanvasElement, opts: { accent: string; mint: s
     morphing = true; morphT0 = now; morphDur = MORPH;
     listeners.forEach((cb) => cb(idx)); if (idx !== 5) lossListeners.forEach((cb) => cb(null));
   }
-  const proj = new Float32Array(N * 3), lit = new Float32Array(N); const order = new Uint16Array(N).map((_, i) => i);
+  const proj = new Float32Array(N * 3), lit = new Float32Array(N), back = new Float32Array(N).fill(1); const order = new Uint16Array(N).map((_, i) => i);
 
   function step(now: number) {
     if (morphing) {
@@ -192,6 +177,12 @@ export function mount(canvas: HTMLCanvasElement, opts: { accent: string; mint: s
       if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 14; sx += (dx / d) * f; sy += (dy / d) * f; }
       proj[i * 3] = sx; proj[i * 3 + 1] = sy; proj[i * 3 + 2] = z;
       const len = Math.hypot(x, y, z) || 1; lit[i] = Math.max(0, Math.min(1, 0.55 + 0.45 * ((-x * 0.45 + y * 0.6 + -z * 0.65) / len)));
+      if (target.nrm && lineAlpha > 0.5) {
+        // surface shading: rotate the normal with the object, light from the upper left and the viewer
+        const q = target.nrm[i]; const nx = q[0] * v.cy1 + q[2] * v.sy1; let nz = -q[0] * v.sy1 + q[2] * v.cy1; const ny = q[1] * v.cx1 - nz * v.sx1; nz = q[1] * v.sx1 + nz * v.cx1;
+        const facing = -nz; const l = Math.max(0, -nx * 0.35 + ny * 0.5 + facing * 0.8);
+        lit[i] = Math.max(0, Math.min(1, 0.25 + 0.75 * l)); back[i] = facing < -0.05 ? 0.07 : facing < 0.18 ? 0.4 : 1;
+      } else back[i] = 1;
     }
   }
   const mix = (a: string, b: string, t: number) => { const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16)); return `rgb(${pa.map((v, i) => Math.round(v + (pb[i] - v) * t)).join(' ')})`; };
@@ -214,8 +205,8 @@ export function mount(canvas: HTMLCanvasElement, opts: { accent: string; mint: s
     order.sort((i, j) => proj[j * 3 + 2] - proj[i * 3 + 2]);
     for (let k = 0; k < N; k++) {
       const i = order[k], z = proj[i * 3 + 2]; const depth = Math.min(1, Math.max(0, 1 - (z + 1) / 2));
-      const r = Math.max(0.3, (0.55 + depth * 1.15) * curSize[i]);
-      ctx!.globalAlpha = 0.25 + depth * 0.7; const shade = Math.round(lit[i] * 7);
+      const r = Math.max(0.3, (0.6 + depth * 1.2) * curSize[i]);
+      ctx!.globalAlpha = (0.3 + depth * 0.68) * back[i]; const shade = Math.round(lit[i] * 7);
       ctx!.fillStyle = target.tint[i] && lineAlpha > 0.5 ? mintRamp[shade] : ramp[7 - shade];
       ctx!.beginPath(); ctx!.arc(proj[i * 3], proj[i * 3 + 1], r, 0, TAU); ctx!.fill();
     }

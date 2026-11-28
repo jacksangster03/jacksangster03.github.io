@@ -7,9 +7,9 @@ import Showcase from '../components/v4/Showcase.astro';
 import Filmstrip from '../components/v4/Filmstrip.astro';
 import Now from '../components/v4/Now.astro';
 import Skeletal from '../components/v4/Skeletal.astro';
-import Krebs from '../components/v4/Krebs.astro';
-import Protein from '../components/v4/Protein.astro';
-import Map from '../components/v3/Map.astro';
+import Toolkit from '../components/v4/Toolkit.astro';
+import chkbLight from '../assets/research/chkb-light.png';
+import chkbDark from '../assets/research/chkb-dark.png';
 import Icon from '../components/v2/Icon.astro';
 import ProjectData from '../components/ProjectData.astro';
 import DetailSheet from '../components/DetailSheet.astro';
@@ -24,9 +24,9 @@ const show = ['memory-lab', 'evident', 'repmint', 'argo', 'tierra', 'seil', 'sen
 const strip = recent.filter((a) => a.photo || (a.project && getProject(a.project)?.shots?.length)).slice(0, 12);
 const steps = [...education].reverse();
 const areas = [
-  { key: 'science', title: 'Science', text: 'Molecules, neurons and experiments.' },
-  { key: 'ai', title: 'AI', text: 'Models, evaluated before they are believed.' },
-  { key: 'finance', title: 'Finance', text: 'Pricing, risk and decisions.' },
+  { key: 'science', title: 'Science', text: 'Biochemistry & scientific computing' },
+  { key: 'ai', title: 'AI', text: 'Machine learning & applied AI' },
+  { key: 'finance', title: 'Finance', text: 'Financial modelling & analytics' },
 ].map((a) => ({ ...a, n: byRank.filter((p) => p.categories.includes(a.key as 'ai')).length }));
 ---
 <LayoutV3 title="Jack Sangster: science, AI and finance" description={profile.intro} path="/">
@@ -45,8 +45,7 @@ const areas = [
     <section class="section sw" id="projects-home" aria-labelledby="sw-h">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker mask"><span>Selected work</span></p>
-          <div class="row"><h2 id="sw-h" class="h-section"><span class="mask"><span>Things I've built.</span></span></h2><a class="tlink" href="/projects/" data-reveal>All {byRank.length} projects <Icon name="arrow" size={16} class="arrow" /></a></div>
+          <div class="row"><h2 id="sw-h" class="h-section"><span class="mask"><span>Selected work</span></span></h2><a class="tlink" href="/projects/" data-reveal>All {byRank.length} projects <Icon name="arrow" size={16} class="arrow" /></a></div>
         </div>
         <div data-reveal><Showcase projects={show} /></div>
       </div>
@@ -56,9 +55,8 @@ const areas = [
       <Skeletal side="right" opacity={0.13} />
       <div class="wrap abgrid">
         <div class="abcopy">
-          <p class="kicker mask"><span>About</span></p>
-          <h2 id="ab-h" class="h-section"><span class="mask"><span>From molecules</span></span><span class="mask"><span>to machines.</span></span></h2>
-          <p class="atext" data-reveal>Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. The common thread is machine learning applied to science, health and finance.</p>
+          <h2 id="ab-h" class="h-section"><span class="mask"><span>About</span></span></h2>
+          <p class="atext" data-reveal>Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. I build and evaluate machine-learning systems for science, health and finance.</p>
           <a class="tlink" href="/about/" data-reveal data-delay="1">Full background <Icon name="arrow" size={16} class="arrow" /></a>
           <ol class="tl" data-stagger>
             {steps.map((e, i) => <li><span class="tw mono">{e.when}</span><span class="td">{e.degree}</span><span class="ts">{e.faculty ?? e.school}{i === steps.length - 1 ? ' · in progress' : ''}</span></li>)}
@@ -71,8 +69,7 @@ const areas = [
     <section class="section act" id="milestones" aria-labelledby="ms-h">
       <div class="wrap">
         <div class="section-head">
-          <p class="kicker mask"><span>Activity and milestones</span></p>
-          <div class="row"><h2 id="ms-h" class="h-section"><span class="mask"><span>Competitions, hackathons, programmes.</span></span></h2><a class="tlink" href="/activity/" data-reveal>Full archive <Icon name="arrow" size={16} class="arrow" /></a></div>
+          <div class="row"><h2 id="ms-h" class="h-section"><span class="mask"><span>Recent activity</span></span></h2><a class="tlink" href="/activity/" data-reveal>Full archive <Icon name="arrow" size={16} class="arrow" /></a></div>
         </div>
       </div>
       <div class="wrap" data-reveal><Filmstrip items={strip} /></div>
@@ -81,20 +78,24 @@ const areas = [
     <Now />
 
     <section class="section tint research" id="research-strip" aria-labelledby="rs-h">
-      <Skeletal side="left" opacity={0.12} names={['tryptophan', 'cysteine']} />
+      <Skeletal side="left" opacity={0.09} names={['tryptophan', 'cysteine']} />
       <div class="wrap rsgrid">
         <div class="rscopy">
-          <p class="kicker mask"><span>Research</span></p>
-          <h2 id="rs-h" class="h-section"><span class="mask"><span>Before the keyboard.</span></span></h2>
-          <p class="lede" data-reveal>Three years of wet-lab biochemistry before any of this. The enzyme on the right is the one I characterised in my final year.</p>
-          <a class="tlink" href="/research/" data-reveal>Research <Icon name="arrow" size={16} class="arrow" /></a>
-          <div data-reveal data-delay="1"><Krebs>The citric acid cycle, eight intermediates in order.</Krebs></div>
+          <h2 id="rs-h" class="h-section"><span class="mask"><span>Scientific research</span></span></h2>
+          <p class="rsorg mono" data-reveal>Imperial College London · final-year project</p>
+          <p class="lede" data-reveal>Functional characterisation of the human choline kinase β Q328R variant: site-directed mutagenesis, protein purification and coupled enzyme kinetics.</p>
+          <p class="atext" data-reveal data-delay="1">The same structural and kinetic thinking now goes into molecular machine learning: structure identification from mass spectra, toxicity prediction and chemical language models.</p>
+          <a class="tlink" href="/research/" data-reveal data-delay="1">Research details <Icon name="arrow" size={16} class="arrow" /></a>
         </div>
-        <div data-reveal><Protein>Human choline kinase beta, Cα trace from PDB 3FEG.</Protein></div>
+        <figure class="chkb" data-reveal>
+          <Image class="theme-light-only" src={chkbLight} alt="Cartoon representation of human choline kinase beta, PDB 3FEG: alpha helices, beta sheets and loops" widths={[520, 900]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={80} loading="lazy" />
+          <Image class="theme-dark-only" src={chkbDark} alt="" widths={[520, 900]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={80} loading="lazy" />
+          <figcaption>Human choline kinase β, PDB 3FEG, chain A. Cartoon rendered with PyMOL: helices, sheets and loops.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <Map />
+    <Toolkit />
   </div>
   <DetailSheet />
 </LayoutV3>
@@ -119,7 +120,11 @@ const areas = [
   .x .ts { font-size: 13.5px; color: var(--muted); }
   .x .photo { margin: 0; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; max-width: 420px; justify-self: end; }
   .x .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .x .rsgrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .x .rsgrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
   .x .rscopy { display: grid; gap: var(--s3); }
+  .x .rsorg { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
+  .x .chkb { margin: 0; display: grid; gap: 8px; justify-items: center; }
+  .x .chkb img { width: 100%; max-width: 560px; height: auto; }
+  .x .chkb figcaption { font-size: 13px; color: var(--muted); text-align: center; max-width: 48ch; }
   @media (max-width: 860px) { .x .agrid { grid-template-columns: 1fr; } .x .agrid li + li { border-left: 0; border-top: 1px solid var(--rule); } .x .abgrid, .x .rsgrid { grid-template-columns: 1fr; } .x .photo { justify-self: start; } }
 </style>
