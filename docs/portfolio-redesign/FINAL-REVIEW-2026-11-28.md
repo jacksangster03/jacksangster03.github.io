@@ -60,7 +60,7 @@ One wording difference to note: the CV says "basic" for Russian and French, the 
 
 **Refresh workflows.** Site: `.github/workflows/refresh-data.yml` and `scripts/refresh-data.sh` pull only the public events API (which cannot return private repositories) and were run locally (6 public repositories summarised). Profile: `.github/workflows/profile.yml` filters `fork == false and private == false` at the API query and has a second guard step that fails the job if any `"private": true` appears in the data; `scripts/refresh.sh` mirrors it locally. Neither workflow is enabled yet (they run on the branch only once merged). No secrets beyond the default `GITHUB_TOKEN`.
 
-**CV.** `web` (Evident, SEIL, Sentinel, Argo): one page, every skills line, achievements line, Finance Society with membership figure, full coursework note. `web5` (adds AI Memory Lab): now one page without removing any skills line. Cost, all content edits in `web5.yaml` only, template and CSS untouched: the school-era achievements line is dropped; the Finance Society line loses "membership grew 10% to 1,000+"; the MCSBT coursework note loses "relational database design" and "concurrent" (keeps SQL and socket programming); the StockHub bullet is shortened to one line. `web_argo`, `web_sentinel`, `ai_ml_2026`, `bioai_2026`, `finance_2026` all one page. The site still ships the earlier four-project PDF (Tox21, no Evident) in `site/public/cv/`; it will be replaced by `web.pdf` or `web5.pdf` once you choose.
+**CV.** `web` (Evident, SEIL, Sentinel, Argo): one page, every skills line, achievements line, Finance Society with membership figure, full coursework note. `web5` (adds AI Memory Lab): your choice for the site. One page without removing any skills line, with the full summary and the Finance Society membership figure. Cost, all content edits in `web5.yaml` only, template and CSS untouched: the school-era achievements line is dropped; the MCSBT coursework note loses "relational database design" and "concurrent" (keeps SQL and socket programming); the Imperial research clause reads "human CHKB Q328R" instead of "the human CHKB Q328R variant"; the StockHub bullet is shortened to one line. `web_argo`, `web_sentinel`, `ai_ml_2026`, `bioai_2026`, `finance_2026` all one page. `site/public/cv/Jack_Sangster_CV.pdf` is now `web5.pdf`.
 
 ## 4. Checks that need deployment (cannot be done locally)
 
@@ -75,8 +75,7 @@ One wording difference to note: the CV says "basic" for Russian and French, the 
 1. Citi Corporate Banking Game and MiM capstone: team or individual, and the month. Shown as "1st place" with team attribution on the capstone (verified from the capstone folder) and unresolved on the Citi game.
 2. IndesIAhack: nothing on disk; not on the site.
 3. Screen recordings for the showcase (project screenshots are used meanwhile).
-4. CV choice for the site: `web` or `web5`.
-5. Push and deploy approval for the three branches.
+4. Merge and deploy approval. Pushing `redesign/prototypes` and `redesign/concepts` publishes nothing by itself: the site deploys from the Pages source branch and the profile README is read from `main`, so both need a merge once you approve.
 
 ## 6. Repositories
 
