@@ -122,6 +122,19 @@ const jsonLd = {
     const onScroll = () => header?.classList.toggle('scrolled', scrollY > 12);
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+    // Contact in the navigation: active while the footer is in view (click, scroll, direct #contact link,
+    // back navigation), the page's own section otherwise.
+    const navLinks = [...document.querySelectorAll<HTMLAnchorElement>('.nav a, #mobile-menu nav a')];
+    const original = new Map(navLinks.map((a) => [a, a.getAttribute('aria-current')]));
+    const footer = document.getElementById('contact');
+    const setContact = (on: boolean) => navLinks.forEach((a) => { const isContact = a.getAttribute('href') === '#contact'; if (on) { if (isContact) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); } else { const o = original.get(a); if (o) a.setAttribute('aria-current', o); else a.removeAttribute('aria-current'); } });
+    if (footer) {
+      const check = () => { const r = footer.getBoundingClientRect(); const vh = innerHeight; const on = r.top < vh * 0.55 || (r.bottom <= vh + 2 && r.top < vh); setContact(on); };
+      addEventListener('scroll', check, { passive: true }); addEventListener('resize', check); addEventListener('hashchange', () => setTimeout(check, 50)); addEventListener('popstate', () => setTimeout(check, 50));
+      navLinks.filter((a) => a.getAttribute('href') === '#contact').forEach((a) => a.addEventListener('click', () => setContact(true)));
+      if (location.hash === '#contact') setContact(true); check(); setTimeout(check, 150); setTimeout(check, 600); addEventListener('load', () => setTimeout(check, 50));
+    }
+
     const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
     const menu = document.getElementById('mobile-menu');
     const setMenu = (open: boolean) => {

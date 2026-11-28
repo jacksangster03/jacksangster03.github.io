@@ -79,7 +79,8 @@ const SMOOTH = (() => {
 export interface Handle { index: () => number; dispose: () => void; onChange: (cb: (i: number) => void) => void; onLoss: (cb: (v: number | null) => void) => void }
 export interface Colours { accent: string; mint: string; deep: string; sage: string; pale: string; white: string; slate: string; bg: string; ink: string; dark?: boolean }
 
-export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number }): Handle {
+export interface BrainGL { render: (o: { ry: number; rx: number; bob?: number; scale: number; alpha?: number; palette?: { deep: string; mid: string; light: string; rim: string }; objScale?: number; dpr?: number }) => void; clear: () => void; dispose: () => void }
+export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number; gl?: BrainGL | null; glCanvas?: HTMLCanvasElement | null; brainPalette?: { deep: string; mid: string; light: string; rim: string } }): Handle {
   const ctx = canvas.getContext('2d');
   const noop: Handle = { index: () => 0, dispose() {}, onChange() {}, onLoss() {} };
   if (!ctx) return noop;
@@ -89,7 +90,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   const shapes: Shape[] = [brainPts(N), dnaPts(N, rand), molPts(N, rand), protPts(N, rand), netPts(N, rand), lossPts(N, rand)].map((p) => finalize(p, rand));
   const FORM = 1200, REVEAL = 600, HOLD = opts.hold ?? 6000, FADE = 600;
   let w = 0, h = 0, cx = 0, cy = 0, scale = 1;
-  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5; };
+  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; if (opts.glCanvas) { opts.glCanvas.width = w * dpr; opts.glCanvas.height = h * dpr; } cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5; };
   resize(); const ro = new ResizeObserver(resize); ro.observe(canvas);
 
   let idx = 0, phase: 'form' | 'reveal' | 'hold' | 'fade' = 'reveal', phaseT0 = 0, structAlpha = reduce ? 1 : 0;
@@ -122,7 +123,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     const base = [1.42, 0.35, 0, 0.9, 0, 0.75][idx], bx = [0.08, 0.12, 0, 0.35, 0, 0.62][idx];
     const ry = base + Math.sin(t * 0.25) * 0.35 * spin + (idx === 4 ? Math.sin(t * 0.4) * 0.25 : 0) + px * 0.35;
     const rx = bx + py * 0.18 + Math.sin(t * 0.45) * 0.03;
-    return { cy1: Math.cos(ry), sy1: Math.sin(ry), cx1: Math.cos(rx), sx1: Math.sin(rx), bob: Math.sin(t * 0.9) * 0.02 };
+    return { cy1: Math.cos(ry), sy1: Math.sin(ry), cx1: Math.cos(rx), sx1: Math.sin(rx), bob: Math.sin(t * 0.9) * 0.02, ry, rx };
   }
   type Vw = ReturnType<typeof view>;
   function proj(p: V3 | number[], v: Vw, out?: Float32Array, o = 0): [number, number, number] { const x = p[0] * v.cy1 + p[2] * v.sy1; let z = -p[0] * v.sy1 + p[2] * v.cy1; let y = p[1] * v.cx1 - z * v.sx1; z = p[1] * v.sx1 + z * v.cx1; y += v.bob; const s = 3 / (3 + z); const sx = cx + x * s * scale, sy = cy - y * s * scale; if (out) { out[o] = sx; out[o + 1] = sy; out[o + 2] = z; } return [sx, sy, z]; }
@@ -136,11 +137,11 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   const P = new Float32Array(N * 3); const order = new Uint16Array(N).map((_, i) => i);
 
   function drawParticles(v: Vw) {
-    const R = scale * 0.28, dim = structAlpha;
+    const R = scale * 0.28, dim = structAlpha; const pa = 1 - dim; if (pa <= 0.01) return;
     for (let i = 0; i < N; i++) { proj(cur[i], v, P, i * 3); const dx = P[i * 3] - mx, dy = P[i * 3 + 1] - my, d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 14; P[i * 3] += (dx / d) * f; P[i * 3 + 1] += (dy / d) * f; } }
     order.sort((i, j) => P[j * 3 + 2] - P[i * 3 + 2]);
     const tg = shapes[idx];
-    for (let k = 0; k < N; k++) { const i = order[k], z = P[i * 3 + 2], depth = depthOf(z); const r = Math.max(0.25, (0.55 + depth * 1.1) * curSize[i] * (1 - 0.45 * dim)); ctx!.globalAlpha = (0.3 + depth * 0.65) * (1 - 0.5 * dim); ctx!.fillStyle = tg.tint[i] && dim > 0.5 ? (dark ? C.white : C.accent) : dim > 0.5 ? (dark ? mintRamp[6] : ramp[1]) : ramp[Math.round(depth * 7)]; ctx!.beginPath(); ctx!.arc(P[i * 3], P[i * 3 + 1], r, 0, TAU); ctx!.fill(); }
+    for (let k = 0; k < N; k++) { const i = order[k], z = P[i * 3 + 2], depth = depthOf(z); const r = Math.max(0.25, (0.55 + depth * 1.1) * curSize[i] * (1 - 0.3 * dim)); ctx!.globalAlpha = (0.3 + depth * 0.65) * pa; ctx!.fillStyle = tg.tint[i] ? (dark ? C.white : C.accent) : ramp[Math.round(depth * 7)]; ctx!.beginPath(); ctx!.arc(P[i * 3], P[i * 3 + 1], r, 0, TAU); ctx!.fill(); }
     ctx!.globalAlpha = 1;
   }
   const FV = new Float32Array(MESH.nV * 3); const fz = new Float32Array(MESH.nF); const fidx = new Int32Array(MESH.nF); const VN = new Float32Array(MESH.nV * 3); const VL = new Float32Array(MESH.nV);
@@ -217,7 +218,9 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   function draw(now: number) {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0); ctx!.clearRect(0, 0, w, h);
     const v = view(now);
-    if (structAlpha > 0) { const a = structAlpha; if (idx === 0) drawBrain(v, a); else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
+    const glb = opts.gl;
+    if (glb) { if (idx === 0 && structAlpha > 0) glb.render({ ry: v.ry, rx: v.rx, bob: v.bob, scale, alpha: structAlpha, palette: opts.brainPalette, dpr }); else glb.clear(); }
+    if (structAlpha > 0) { const a = structAlpha; if (idx === 0) { if (!glb) drawBrain(v, a); } else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
     if (idx !== 5) lossListeners.forEach((cb) => cb(null));
     drawParticles(v);
   }

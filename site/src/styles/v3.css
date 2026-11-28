@@ -119,6 +119,13 @@ svg a:focus, svg [tabindex]:focus { outline: 2px solid var(--focus); }
 
 /* Sections */
 section { position: relative; }
+/* One consistent gap before the footer on every page: the last block gives up its own bottom padding and the
+   footer carries the space (desktop 88px, tablet 64px, mobile 48px), so nothing doubles up. */
+:root { --pre-footer: 88px; }
+@media (max-width: 1024px) { :root { --pre-footer: 64px; } }
+@media (max-width: 640px) { :root { --pre-footer: 48px; } }
+main > :last-child, main > .x > :last-child { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+footer.ftr { margin-top: var(--pre-footer) !important; }
 .section { padding-block: clamp(36px, 5vw, 64px); }
 .section.tint { background: var(--surface); }
 .section-head { display: grid; gap: 8px; margin-bottom: clamp(16px, 2.5vw, 28px); }
