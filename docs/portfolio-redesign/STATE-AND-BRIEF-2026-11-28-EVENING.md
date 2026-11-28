@@ -46,7 +46,7 @@ Preview servers: site `cd ~/Github/jacksangster03.github.io-redesign/site && npm
 ### Verification and completion
 - Inventory of all activities, achievements, dates, photos, evidence.
 - Citi and capstone: team or individual; leave unresolved if evidence is insufficient.
-- Verify "240+ students" for RepMint and Amazon Shipping.
+- "240+ students" (RepMint, Amazon Shipping), "300+ competitors" (Sentinel), "24 teams" (SEIL) and "top 9 of 32 teams" (Arcadia): owner-confirmed by Jack on 28 Nov 2026; retained everywhere.
 - Stale project statuses.
 - Evident description against methodology and results.
 - Investigate independent screen recordings of projects.

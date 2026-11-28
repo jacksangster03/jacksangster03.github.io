@@ -14,19 +14,24 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-11-28T20:42:28.441Z",
+    "timestamp": "2026-11-28T21:26:05.178Z",
     "url": "http://localhost:4322/projects/",
     "toolOptions": {
-      "runOnly": {
-        "type": "tag",
-        "values": [
-          "wcag2a",
-          "wcag2aa"
-        ]
-      },
       "reporter": "v1"
     },
     "inapplicable": [
+      {
+        "id": "accesskeys",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "best-practice"
+        ],
+        "description": "Ensure every accesskey attribute value is unique",
+        "help": "accesskey attribute value should be unique",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/accesskeys?application=webdriverjs",
+        "nodes": []
+      },
       {
         "id": "area-alt",
         "impact": null,
@@ -84,6 +89,18 @@
         "description": "Ensure every ARIA button, link and menuitem has an accessible name",
         "help": "ARIA commands must have an accessible name",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-dialog-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure every ARIA dialog and alertdialog node has an accessible name",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name?application=webdriverjs",
         "nodes": []
       },
       {
@@ -161,6 +178,18 @@
         "nodes": []
       },
       {
+        "id": "aria-text",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure role=\"text\" is used on elements with no focusable descendants",
+        "help": "\"role=text\" should have no focusable descendants",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-text?application=webdriverjs",
+        "nodes": []
+      },
+      {
         "id": "aria-toggle-field-name",
         "impact": null,
         "tags": [
@@ -193,6 +222,36 @@
         "description": "Ensure every ARIA tooltip node has an accessible name",
         "help": "ARIA tooltip nodes must have an accessible name",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-tooltip-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-treeitem-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure every ARIA treeitem node has an accessible name",
+        "help": "ARIA treeitem nodes should have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-treeitem-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "autocomplete-valid",
+        "impact": null,
+        "tags": [
+          "cat.forms",
+          "wcag21aa",
+          "wcag135",
+          "EN-301-549",
+          "EN-9.1.3.5",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.13.1"
+        ],
+        "description": "Ensure the autocomplete attribute is correct and suitable for the form field",
+        "help": "autocomplete attribute must be used correctly",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/autocomplete-valid?application=webdriverjs",
         "nodes": []
       },
       {
@@ -251,6 +310,18 @@
         "nodes": []
       },
       {
+        "id": "empty-table-header",
+        "impact": null,
+        "tags": [
+          "cat.name-role-value",
+          "best-practice"
+        ],
+        "description": "Ensure table headers have discernible text",
+        "help": "Table header text should not be empty",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/empty-table-header?application=webdriverjs",
+        "nodes": []
+      },
+      {
         "id": "form-field-multiple-labels",
         "impact": null,
         "tags": [
@@ -286,6 +357,19 @@
         "description": "Ensure <frame> and <iframe> elements with focusable content do not have tabindex=-1",
         "help": "Frames with focusable content must not have tabindex=-1",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-focusable-content?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "frame-tested",
+        "impact": null,
+        "tags": [
+          "cat.structure",
+          "best-practice",
+          "review-item"
+        ],
+        "description": "Ensure <iframe> and <frame> elements contain the axe-core script",
+        "help": "Frames should be tested with axe-core",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-tested?application=webdriverjs",
         "nodes": []
       },
       {
@@ -390,6 +474,18 @@
         "description": "Ensure <input type=\"image\"> elements have alternative text",
         "help": "Image buttons must have alternative text",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/input-image-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "label-title-only",
+        "impact": null,
+        "tags": [
+          "cat.forms",
+          "best-practice"
+        ],
+        "description": "Ensure that every form element has a visible label and is not solely labeled using hidden labels, or the title or aria-describedby attributes",
+        "help": "Form elements should have a visible label",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-title-only?application=webdriverjs",
         "nodes": []
       },
       {
@@ -513,6 +609,18 @@
         "nodes": []
       },
       {
+        "id": "scope-attr-valid",
+        "impact": null,
+        "tags": [
+          "cat.tables",
+          "best-practice"
+        ],
+        "description": "Ensure the scope attribute is used correctly on tables",
+        "help": "scope attribute should be used correctly",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scope-attr-valid?application=webdriverjs",
+        "nodes": []
+      },
+      {
         "id": "select-name",
         "impact": null,
         "tags": [
@@ -594,6 +702,20 @@
         "description": "Ensure <svg> elements with an img, image, graphics-document or graphics-symbol role have accessible text",
         "help": "<svg> elements with an img or image role must have alternative text",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/svg-img-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "table-duplicate-name",
+        "impact": null,
+        "tags": [
+          "cat.tables",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-5.2.1"
+        ],
+        "description": "Ensure the <caption> element does not contain the same text as the summary attribute",
+        "help": "Tables should not have the same summary and caption",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/table-duplicate-name?application=webdriverjs",
         "nodes": []
       },
       {
@@ -1275,6 +1397,415 @@
             "html": "<section class=\"view enter\" id=\"view-selected\" role=\"tabpanel\" aria-labelledby=\"vt-selected\" data-view=\"selected\" data-astro-cid-uatiqni3=\"\">",
             "target": [
               "#view-selected"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aria-allowed-role",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure role attribute has an appropriate value for the element",
+        "help": "ARIA role should be appropriate for the element",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<ul class=\"vlist\" role=\"tablist\" aria-orientation=\"vertical\" aria-label=\"Project views\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              ".vlist"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-selected\" aria-controls=\"view-selected\" aria-selected=\"true\" tabindex=\"0\" class=\"vbtn\" data-view-btn=\"selected\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">Selected work</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">6</span> </button>",
+            "target": [
+              "#vt-selected"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(2)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-ai\" aria-controls=\"view-ai\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"ai\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">AI &amp; Software</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">16</span> </button>",
+            "target": [
+              "#vt-ai"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(3)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-science\" aria-controls=\"view-science\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"science\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#vt-science"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(4)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-finance\" aria-controls=\"view-finance\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"finance\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">Finance &amp; Data</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">9</span> </button>",
+            "target": [
+              "#vt-finance"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(5)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-competitions\" aria-controls=\"view-competitions\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"competitions\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#vt-competitions"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(6)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-all\" aria-controls=\"view-all\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"all\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">All projects</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">27</span> </button>",
+            "target": [
+              "#vt-all"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"view enter\" id=\"view-selected\" role=\"tabpanel\" aria-labelledby=\"vt-selected\" data-view=\"selected\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#view-selected"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"view\" id=\"view-ai\" role=\"tabpanel\" aria-labelledby=\"vt-ai\" data-view=\"ai\" hidden=\"\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#view-ai"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"term\" role=\"img\" aria-label=\"agentpay · fincore: $ pytest -q            # agentpay; 46 passed, 1 warning in 0.60s; $ pytest -q            # fincore; 15 passed, 1 warning in 2.59s\" data-astro-cid-vh5pro65=\"\">",
+            "target": [
+              ".md.pc:nth-child(9) > .pc-link[href$=\"agentpay/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > .term[role=\"img\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"term\" role=\"img\" aria-label=\"insular/launch.sh · ...\" data-astro-cid-vh5pr...=\"\">",
+            "target": [
+              ".pc-link[href$=\"insular/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > .term[role=\"img\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"view\" id=\"view-science\" role=\"tabpanel\" aria-labelledby=\"vt-science\" data-view=\"science\" hidden=\"\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#view-science"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"view\" id=\"view-finance\" role=\"tabpanel\" aria-labelledby=\"vt-finance\" data-view=\"finance\" hidden=\"\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#view-finance"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"term\" role=\"img\" aria-label=\"agentpay · fincore: $ pytest -q            # agentpay; 46 passed, 1 warning in 0.60s; $ pytest -q            # fincore; 15 passed, 1 warning in 2.59s\" data-astro-cid-vh5pro65=\"\">",
+            "target": [
+              ".md.pc:nth-child(4) > .pc-link[href$=\"agentpay/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > .term[role=\"img\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"view\" id=\"view-competitions\" role=\"tabpanel\" aria-labelledby=\"vt-competitions\" data-view=\"competitions\" hidden=\"\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#view-competitions"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-allowed-role",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "ARIA role is allowed for given element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"view\" id=\"view-all\" role=\"tabpanel\" aria-labelledby=\"vt-all\" data-view=\"all\" hidden=\"\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#view-all"
             ]
           }
         ]
@@ -7078,6 +7609,215 @@
         ]
       },
       {
+        "id": "avoid-inline-spacing",
+        "impact": null,
+        "tags": [
+          "cat.structure",
+          "wcag21aa",
+          "wcag1412",
+          "EN-301-549",
+          "EN-9.1.4.12",
+          "ACT"
+        ],
+        "description": "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
+        "help": "Inline text spacing must be adjustable with custom stylesheets",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/avoid-inline-spacing?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "important-letter-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-word-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-line-height",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-memory-lab\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(1)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "important-letter-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-word-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-line-height",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-repmint\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(2)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "important-letter-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-word-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-line-height",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-seil\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(3)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "important-letter-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-word-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-line-height",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-evident\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(4)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "important-letter-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-word-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-line-height",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-argo\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(5)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "important-letter-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-word-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-line-height",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-tierra\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(6)"
+            ]
+          }
+        ]
+      },
+      {
         "id": "button-name",
         "impact": null,
         "tags": [
@@ -7441,6 +8181,31 @@
             "html": "<span data-astro-cid-2hwget37=\"\">Explore my work.</span>",
             "target": [
               "h1 > .mask.in[data-astro-cid-2hwget37=\"\"] > span[data-astro-cid-2hwget37=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"lede in\" data-reveal=\"\" data-astro-cid-2hwget37=\"\">Projects across artificial intelligence, scientific research and quantitative modelling.</p>",
+            "target": [
+              ".lede"
             ]
           },
           {
@@ -8993,6 +9758,161 @@
         ]
       },
       {
+        "id": "empty-heading",
+        "impact": null,
+        "tags": [
+          "cat.name-role-value",
+          "best-practice"
+        ],
+        "description": "Ensure headings have discernible text",
+        "help": "Headings should not be empty",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/empty-heading?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h1 class=\"h-section\" data-astro-cid-2hwget37=\"\"><span class=\"mask in\" data-astro-cid-2hwget37=\"\"><span data-astro-cid-2hwget37=\"\">Explore my work.</span></span></h1>",
+            "target": [
+              "h1"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"xp-h\" class=\"h2\" data-astro-cid-uatiqni3=\"\">Selected work</h2>",
+            "target": [
+              "#xp-h"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+            "target": [
+              ".fh"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heading-order",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the order of headings is semantically correct",
+        "help": "Heading levels should only increase by one",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": {
+                  "headingOrder": [
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > header:nth-child(2) > h1:nth-child(2)"
+                      ],
+                      "level": 1
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > section:nth-child(3) > div > div:nth-child(2) > section:nth-child(2) > header:nth-child(1) > h2:nth-child(1)"
+                      ],
+                      "level": 2
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > footer:nth-child(4) > div:nth-child(1) > div:nth-child(1) > h2:nth-child(2)"
+                      ],
+                      "level": 2
+                    }
+                  ]
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h1 class=\"h-section\" data-astro-cid-2hwget37=\"\"><span class=\"mask in\" data-astro-cid-2hwget37=\"\"><span data-astro-cid-2hwget37=\"\">Explore my work.</span></span></h1>",
+            "target": [
+              "h1"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"xp-h\" class=\"h2\" data-astro-cid-uatiqni3=\"\">Selected work</h2>",
+            "target": [
+              "#xp-h"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+            "target": [
+              ".fh"
+            ]
+          }
+        ]
+      },
+      {
         "id": "html-has-lang",
         "impact": null,
         "tags": [
@@ -9246,6 +10166,511 @@
             "html": "<img src=\"/_astro/tierra-depot...\" srcset=\"/_astro/tierra-depot...\" alt=\"Tierra Atlas depot i...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
             "target": [
               ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[width=\"1440\"][height=\"900\"][loading=\"lazy\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "image-redundant-alt",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "best-practice"
+        ],
+        "description": "Ensure image alternative is not repeated as text",
+        "help": "Alternative text of images should not be repeated as text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-redundant-alt?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/memorylab.Dy...\" srcset=\"/_astro/memorylab.Dy...\" alt=\"AI Memory Lab overvi...\" sizes=\"(max-width: 767px) 1...\" loading=\"eager\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[loading=\"eager\"][width=\"1440\"][height=\"900\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/repmint.CHCh...\" srcset=\"/_astro/repmint.CHCh...\" alt=\"RepMint landing page...\" sizes=\"(max-width: 767px) 1...\" loading=\"eager\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[loading=\"eager\"][width=\"1440\"][height=\"900\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/seil-home.BQ...\" srcset=\"/_astro/seil-home.BQ...\" alt=\"SEIL Scientific Exch...\" sizes=\"(max-width: 767px) 1...\" loading=\"eager\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[loading=\"eager\"][width=\"1440\"][height=\"900\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/evident-f1.B...\" srcset=\"/_astro/evident-f1.B...\" alt=\"Bar chart of growth-...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1000\">",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[width=\"1600\"][height=\"1000\"][loading=\"lazy\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/argo-deal.BB...\" srcset=\"/_astro/argo-deal.BB...\" alt=\"Argo deal view for a...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[width=\"1440\"][height=\"900\"][loading=\"lazy\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/tierra-depot...\" srcset=\"/_astro/tierra-depot...\" alt=\"Tierra Atlas depot i...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[width=\"1440\"][height=\"900\"][loading=\"lazy\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "wcag21a",
+          "wcag253",
+          "EN-301-549",
+          "EN-9.2.5.3",
+          "RGAAv4",
+          "RGAA-6.1.5"
+        ],
+        "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element contains visible text as part of its accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-banner-is-top-level",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the banner landmark is at top level",
+        "help": "Banner landmark should not be contained in another landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-banner-is-top-level?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "landmark-is-top-level",
+                "data": {
+                  "role": "banner"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "The banner landmark is at the top level."
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"hdr\" data-header=\"\">",
+            "target": [
+              ".hdr"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-contentinfo-is-top-level",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the contentinfo landmark is at top level",
+        "help": "Contentinfo landmark should not be contained in another landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-contentinfo-is-top-level?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "landmark-is-top-level",
+                "data": {
+                  "role": "contentinfo"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "The contentinfo landmark is at the top level."
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<footer class=\"ftr\" id=\"contact\">",
+            "target": [
+              "#contact"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-main-is-top-level",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the main landmark is at top level",
+        "help": "Main landmark should not be contained in another landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "landmark-is-top-level",
+                "data": {
+                  "role": "main"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "The main landmark is at the top level."
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<main id=\"main\">",
+            "target": [
+              "#main"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-no-duplicate-banner",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the document has at most one banner landmark",
+        "help": "Document should not have more than one banner landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-banner?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "page-no-duplicate-banner",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Document does not have more than one banner landmark"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"hdr\" data-header=\"\">",
+            "target": [
+              ".hdr"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-no-duplicate-contentinfo",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the document has at most one contentinfo landmark",
+        "help": "Document should not have more than one contentinfo landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-contentinfo?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "page-no-duplicate-contentinfo",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Document does not have more than one contentinfo landmark"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<footer class=\"ftr\" id=\"contact\">",
+            "target": [
+              "#contact"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-no-duplicate-main",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the document has at most one main landmark",
+        "help": "Document should not have more than one main landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "page-no-duplicate-main",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Document does not have more than one main landmark"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<main id=\"main\">",
+            "target": [
+              "#main"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the document has a main landmark",
+        "help": "Document should have one main landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "page-has-main",
+                "data": null,
+                "relatedNodes": [
+                  {
+                    "html": "<main id=\"main\">",
+                    "target": [
+                      "#main"
+                    ]
+                  }
+                ],
+                "impact": "moderate",
+                "message": "Document has at least one main landmark"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<html lang=\"en-GB\" class=\"js\" data-theme=\"light\">",
+            "target": [
+              "html"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-unique",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure landmarks are unique",
+        "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "banner",
+                  "accessibleText": null
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"hdr\" data-header=\"\">",
+            "target": [
+              ".hdr"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "main",
+                  "accessibleText": null
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<main id=\"main\">",
+            "target": [
+              "#main"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "region",
+                  "accessibleText": "selected work"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"xp\" aria-labelledby=\"xp-h\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              ".xp"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "navigation",
+                  "accessibleText": "project views"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<nav class=\"side\" aria-label=\"Project views\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              ".side"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "contentinfo",
+                  "accessibleText": null
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<footer class=\"ftr\" id=\"contact\">",
+            "target": [
+              "#contact"
             ]
           }
         ]
@@ -9783,6 +11208,37 @@
         ]
       },
       {
+        "id": "meta-viewport-large",
+        "impact": null,
+        "tags": [
+          "cat.sensory-and-visual-cues",
+          "best-practice"
+        ],
+        "description": "Ensure <meta name=\"viewport\"> can scale a significant amount",
+        "help": "Users should be able to zoom and scale the text up to 500%",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport-large?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "meta-viewport-large",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "<meta> tag does not prevent significant zooming on mobile devices"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "target": [
+              "meta[name=\"viewport\"]"
+            ]
+          }
+        ]
+      },
+      {
         "id": "meta-viewport",
         "impact": null,
         "tags": [
@@ -10092,6 +11548,2983 @@
         ]
       },
       {
+        "id": "page-has-heading-one",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "help": "Page should contain a level-one heading",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "page-has-heading-one",
+                "data": null,
+                "relatedNodes": [
+                  {
+                    "html": "<h1 class=\"h-section\" data-astro-cid-2hwget37=\"\"><span class=\"mask in\" data-astro-cid-2hwget37=\"\"><span data-astro-cid-2hwget37=\"\">Explore my work.</span></span></h1>",
+                    "target": [
+                      "h1"
+                    ]
+                  }
+                ],
+                "impact": "moderate",
+                "message": "Page has at least one level-one heading"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<html lang=\"en-GB\" class=\"js\" data-theme=\"light\">",
+            "target": [
+              "html"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "presentation-role-conflict",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice",
+          "ACT"
+        ],
+        "description": "Ensure elements marked as presentational do not have global ARIA or tabindex so that all screen readers ignore them",
+        "help": "Elements marked as presentational should be consistently ignored",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/presentation-role-conflict?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "is-element-focusable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element is focusable."
+              },
+              {
+                "id": "has-global-aria-attribute",
+                "data": [],
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has global ARIA attributes: "
+              }
+            ],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "is-element-focusable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element is focusable."
+              },
+              {
+                "id": "has-global-aria-attribute",
+                "data": [],
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has global ARIA attributes: "
+              }
+            ],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(2)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "is-element-focusable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element is focusable."
+              },
+              {
+                "id": "has-global-aria-attribute",
+                "data": [],
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has global ARIA attributes: "
+              }
+            ],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(3)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "is-element-focusable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element is focusable."
+              },
+              {
+                "id": "has-global-aria-attribute",
+                "data": [],
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has global ARIA attributes: "
+              }
+            ],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(4)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "is-element-focusable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element is focusable."
+              },
+              {
+                "id": "has-global-aria-attribute",
+                "data": [],
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has global ARIA attributes: "
+              }
+            ],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(5)"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "is-element-focusable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element is focusable."
+              },
+              {
+                "id": "has-global-aria-attribute",
+                "data": [],
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has global ARIA attributes: "
+              }
+            ],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(6)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "region",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"skip\" href=\"#main\">Skip to content</a>",
+            "target": [
+              ".skip"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"hdr\" data-header=\"\">",
+            "target": [
+              ".hdr"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"wrap bar\">",
+            "target": [
+              ".bar"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"tools\">",
+            "target": [
+              ".tools"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"ib cv\" href=\"/cv/Jack_Sangster_CV.pdf\" download=\"\">",
+            "target": [
+              ".cv"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>CV</span>",
+            "target": [
+              ".cv > span"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib\" type=\"button\" data-theme-toggle=\"\" aria-label=\"Switch colour theme\">",
+            "target": [
+              "button[data-theme-toggle=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" data-menu=\"\" aria-label=\"Menu\">",
+            "target": [
+              ".menu-btn"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<main id=\"main\">",
+            "target": [
+              "#main"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"wrap ph\" data-astro-cid-2hwget37=\"\">",
+            "target": [
+              ".ph"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"kicker mask in\" data-astro-cid-2hwget37=\"\"><span data-astro-cid-2hwget37=\"\">Portfolio</span></p>",
+            "target": [
+              ".kicker.mask.in"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span data-astro-cid-2hwget37=\"\">Portfolio</span>",
+            "target": [
+              ".kicker.mask.in > span[data-astro-cid-2hwget37=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h1 class=\"h-section\" data-astro-cid-2hwget37=\"\"><span class=\"mask in\" data-astro-cid-2hwget37=\"\"><span data-astro-cid-2hwget37=\"\">Explore my work.</span></span></h1>",
+            "target": [
+              "h1"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"mask in\" data-astro-cid-2hwget37=\"\"><span data-astro-cid-2hwget37=\"\">Explore my work.</span></span>",
+            "target": [
+              "h1 > .mask.in[data-astro-cid-2hwget37=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span data-astro-cid-2hwget37=\"\">Explore my work.</span>",
+            "target": [
+              "h1 > .mask.in[data-astro-cid-2hwget37=\"\"] > span[data-astro-cid-2hwget37=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"lede in\" data-reveal=\"\" data-astro-cid-2hwget37=\"\">Projects across artificial intelligence, scientific research and quantitative modelling.</p>",
+            "target": [
+              ".lede"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"xp\" aria-labelledby=\"xp-h\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              ".xp"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"wrap xp-grid\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              ".xp-grid"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<nav class=\"side\" aria-label=\"Project views\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              ".side"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<ul class=\"vlist\" role=\"tablist\" aria-orientation=\"vertical\" aria-label=\"Project views\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              ".vlist"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-selected\" aria-controls=\"view-selected\" aria-selected=\"true\" tabindex=\"0\" class=\"vbtn\" data-view-btn=\"selected\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">Selected work</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">6</span> </button>",
+            "target": [
+              "#vt-selected"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span data-astro-cid-uatiqni3=\"\">Selected work</span>",
+            "target": [
+              "#vt-selected > span[data-astro-cid-uatiqni3=\"\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"vn\" data-astro-cid-uatiqni3=\"\">6</span>",
+            "target": [
+              "#vt-selected > .vn[data-astro-cid-uatiqni3=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(2)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-ai\" aria-controls=\"view-ai\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"ai\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">AI &amp; Software</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">16</span> </button>",
+            "target": [
+              "#vt-ai"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span data-astro-cid-uatiqni3=\"\">AI &amp; Software</span>",
+            "target": [
+              "#vt-ai > span[data-astro-cid-uatiqni3=\"\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"vn\" data-astro-cid-uatiqni3=\"\">16</span>",
+            "target": [
+              "#vt-ai > .vn[data-astro-cid-uatiqni3=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(3)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-science\" aria-controls=\"view-science\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"science\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#vt-science"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span data-astro-cid-uatiqni3=\"\">Science &amp; Research</span>",
+            "target": [
+              "#vt-science > span[data-astro-cid-uatiqni3=\"\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"vn\" data-astro-cid-uatiqni3=\"\">12</span>",
+            "target": [
+              "#vt-science > .vn[data-astro-cid-uatiqni3=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(4)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-finance\" aria-controls=\"view-finance\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"finance\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">Finance &amp; Data</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">9</span> </button>",
+            "target": [
+              "#vt-finance"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span data-astro-cid-uatiqni3=\"\">Finance &amp; Data</span>",
+            "target": [
+              "#vt-finance > span[data-astro-cid-uatiqni3=\"\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"vn\" data-astro-cid-uatiqni3=\"\">9</span>",
+            "target": [
+              "#vt-finance > .vn[data-astro-cid-uatiqni3=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(5)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-competitions\" aria-controls=\"view-competitions\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"competitions\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#vt-competitions"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span data-astro-cid-uatiqni3=\"\">Competitions</span>",
+            "target": [
+              "#vt-competitions > span[data-astro-cid-uatiqni3=\"\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"vn\" data-astro-cid-uatiqni3=\"\">10</span>",
+            "target": [
+              "#vt-competitions > .vn[data-astro-cid-uatiqni3=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li role=\"presentation\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "li[role=\"presentation\"][data-astro-cid-uatiqni3=\"\"]:nth-child(6)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-all\" aria-controls=\"view-all\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"all\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">All projects</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">27</span> </button>",
+            "target": [
+              "#vt-all"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span data-astro-cid-uatiqni3=\"\">All projects</span>",
+            "target": [
+              "#vt-all > span[data-astro-cid-uatiqni3=\"\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"vn\" data-astro-cid-uatiqni3=\"\">27</span>",
+            "target": [
+              "#vt-all > .vn[data-astro-cid-uatiqni3=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"views\" data-views=\"\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              ".views"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"sr-only\" aria-live=\"polite\" data-status=\"\" data-astro-cid-uatiqni3=\"\">Showing Selected work</p>",
+            "target": [
+              "p[aria-live=\"polite\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"view enter\" id=\"view-selected\" role=\"tabpanel\" aria-labelledby=\"vt-selected\" data-view=\"selected\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#view-selected"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"vh\" data-astro-cid-uatiqni3=\"\"> <h2 id=\"xp-h\" class=\"h2\" data-astro-cid-uatiqni3=\"\">Selected work</h2> <p data-astro-cid-uatiqni3=\"\">Six projects that show the range: research, live applications and competition builds.</p> </header>",
+            "target": [
+              "#view-selected > .vh"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"xp-h\" class=\"h2\" data-astro-cid-uatiqni3=\"\">Selected work</h2>",
+            "target": [
+              "#xp-h"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p data-astro-cid-uatiqni3=\"\">Six projects that show the range: research, live applications and competition builds.</p>",
+            "target": [
+              "#view-selected > .vh > p"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<ul class=\"cards\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#view-selected > .cards"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-memory-lab\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"pc-link\" href=\"/work/memory-lab/\" data-astro-cid-xtn6co3x=\"true\">",
+            "target": [
+              ".lg.pc:nth-child(1) > .pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-media\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(1) > .pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<figure class=\"media fit-cover\" data-astro-cid-vh5pro65=\"\">",
+            "target": [
+              ".lg.pc:nth-child(1) > .pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/memorylab.Dy...\" srcset=\"/_astro/memorylab.Dy...\" alt=\"AI Memory Lab overvi...\" sizes=\"(max-width: 767px) 1...\" loading=\"eager\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[loading=\"eager\"][width=\"1440\"][height=\"900\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-body\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(1) > .pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-top\" data-astro-cid-xtn6co3x=\"\"><span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">Science, AI</span><span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Live · Nov 2026</span></span>",
+            "target": [
+              ".lg.pc:nth-child(1) > .pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">Science, AI</span>",
+            "target": [
+              ".lg.pc:nth-child(1) > .pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-kind[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Live · Nov 2026</span>",
+            "target": [
+              ".lg.pc:nth-child(1) > .pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-meta[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-title\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(1) > .pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-title[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-one\" data-astro-cid-xtn6co3x=\"\">Reproducible experiments on catastrophic forgetting, with an interactive results site.</span>",
+            "target": [
+              ".lg.pc:nth-child(1) > .pc-link[href$=\"memory-lab/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-one[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-repmint\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(2)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"pc-link\" href=\"/work/repmint/\" data-astro-cid-xtn6co3x=\"true\">",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-media\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<figure class=\"media fit-cover\" data-astro-cid-vh5pro65=\"\">",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/repmint.CHCh...\" srcset=\"/_astro/repmint.CHCh...\" alt=\"RepMint landing page...\" sizes=\"(max-width: 767px) 1...\" loading=\"eager\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[loading=\"eager\"][width=\"1440\"][height=\"900\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-body\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-top\" data-astro-cid-xtn6co3x=\"\"><span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">AI, Science</span><span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Live · Jun – Sep 2026</span></span>",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">AI, Science</span>",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-kind[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Live · Jun – Sep 2026</span>",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-meta[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-title\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-title[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-one\" data-astro-cid-xtn6co3x=\"\">AI camera coach that counts reps and scores form, entirely in the browser.</span>",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-one[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-rec\" data-astro-cid-xtn6co3x=\"\">1st place · IE AI Module Demo Day</span>",
+            "target": [
+              ".lg.pc:nth-child(2) > .pc-link[href$=\"repmint/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-rec[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-seil\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(3)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"pc-link\" href=\"/work/seil/\" data-astro-cid-xtn6co3x=\"true\">",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-media\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<figure class=\"media fit-cover\" data-astro-cid-vh5pro65=\"\">",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/seil-home.BQ...\" srcset=\"/_astro/seil-home.BQ...\" alt=\"SEIL Scientific Exch...\" sizes=\"(max-width: 767px) 1...\" loading=\"eager\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[loading=\"eager\"][width=\"1440\"][height=\"900\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-body\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-top\" data-astro-cid-xtn6co3x=\"\"><span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">AI, Science</span><span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Live · May – Jun 2026</span></span>",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">AI, Science</span>",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-kind[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Live · May – Jun 2026</span>",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-meta[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-title\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-title[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-one\" data-astro-cid-xtn6co3x=\"\">Compliance-aware scientific exchange for AstraZeneca Spain oncology.</span>",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-one[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-rec\" data-astro-cid-xtn6co3x=\"\">2nd place · AstraZeneca × IE Tech Impact Lab</span>",
+            "target": [
+              ".lg.pc:nth-child(3) > .pc-link[href$=\"seil/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-rec[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-evident\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(4)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"pc-link\" href=\"/work/evident/\" data-astro-cid-xtn6co3x=\"true\">",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-media\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<figure class=\"media fit-cover\" data-astro-cid-vh5pro65=\"\">",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/evident-f1.B...\" srcset=\"/_astro/evident-f1.B...\" alt=\"Bar chart of growth-...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1000\">",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[width=\"1600\"][height=\"1000\"][loading=\"lazy\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-body\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-top\" data-astro-cid-xtn6co3x=\"\"><span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">AI, Finance</span><span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Nov 2026</span></span>",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">AI, Finance</span>",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-kind[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Nov 2026</span>",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-meta[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-title\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-title[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-one\" data-astro-cid-xtn6co3x=\"\">Growth-signal classification for a B2B sales pipeline, evaluated under a frozen protocol on real commercial data.</span>",
+            "target": [
+              ".lg.pc:nth-child(4) > .pc-link[href$=\"evident/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-one[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-argo\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(5)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"pc-link\" href=\"/work/argo/\" data-astro-cid-xtn6co3x=\"true\">",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-media\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<figure class=\"media fit-cover\" data-astro-cid-vh5pro65=\"\">",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/argo-deal.BB...\" srcset=\"/_astro/argo-deal.BB...\" alt=\"Argo deal view for a...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[width=\"1440\"][height=\"900\"][loading=\"lazy\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-body\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-top\" data-astro-cid-xtn6co3x=\"\"><span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">AI, Finance</span><span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Jun – Jul 2026</span></span>",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">AI, Finance</span>",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-kind[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Jun – Jul 2026</span>",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-meta[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-title\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-title[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-one\" data-astro-cid-xtn6co3x=\"\">AI deal desk that turns RFQs, CRM notes and emails into priced, decision-ready opportunities.</span>",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-one[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-rec\" data-astro-cid-xtn6co3x=\"\">1st place · IE × Amazon Shipping Industry Challenge</span>",
+            "target": [
+              ".lg.pc:nth-child(5) > .pc-link[href$=\"argo/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-rec[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-tierra\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(6)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"pc-link\" href=\"/work/tierra/\" data-astro-cid-xtn6co3x=\"true\">",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-media\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<figure class=\"media fit-cover\" data-astro-cid-vh5pro65=\"\">",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/tierra-depot...\" srcset=\"/_astro/tierra-depot...\" alt=\"Tierra Atlas depot i...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-vh5pr...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1440\" height=\"900\">",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-media[data-astro-cid-xtn6co3x=\"\"] > figure > img[width=\"1440\"][height=\"900\"][loading=\"lazy\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-body\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-top\" data-astro-cid-xtn6co3x=\"\"><span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">Science, Finance</span><span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">In progress · Nov 2026</span></span>",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">Science, Finance</span>",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-kind[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">In progress · Nov 2026</span>",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-top[data-astro-cid-xtn6co3x=\"\"] > .pc-meta[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-title\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-title[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-one\" data-astro-cid-xtn6co3x=\"\">Zero-emission fleet planning for Madrid’s EMT bus network.</span>",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-one[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-rec\" data-astro-cid-xtn6co3x=\"\">Kearney × IE Sustainability Datathon</span>",
+            "target": [
+              ".lg.pc:nth-child(6) > .pc-link[href$=\"tierra/\"][data-astro-cid-xtn6co3x=\"true\"] > .pc-body[data-astro-cid-xtn6co3x=\"\"] > .pc-rec[data-astro-cid-xtn6co3x=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<footer class=\"ftr\" id=\"contact\">",
+            "target": [
+              "#contact"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"wrap fgrid\">",
+            "target": [
+              ".fgrid"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"fc\">",
+            "target": [
+              ".fc"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"kicker\">Contact</p>",
+            "target": [
+              ".fc > .kicker"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+            "target": [
+              ".fh"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"mask\"><span>Let's talk.</span></span>",
+            "target": [
+              ".fh > .mask"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>Let's talk.</span>",
+            "target": [
+              ".fh > .mask > span"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"favail\">Open to applied AI, machine learning, scientific computing and software roles. Madrid first, then the UK and remote.</p>",
+            "target": [
+              ".favail"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a href=\"mailto:jacksangster.033@gmail.com\" class=\"email\">jacksangster.033@gmail.com</a>",
+            "target": [
+              ".email"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"flinks\">",
+            "target": [
+              ".flinks"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"https://www.linkedin.com/in/jacksangster/\" rel=\"noopener\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"https://github.com/jacksangster03\" rel=\"noopener\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(2)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"/cv/Jack_Sangster_CV.pdf\" download=\"\">",
+            "target": [
+              ".flinks > .btn[href$=\"Jack_Sangster_CV.pdf\"][download=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"wrap fmeta\"><span>Jack Sangster · Madrid, Spain</span><span>2026</span></div>",
+            "target": [
+              ".fmeta"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>Jack Sangster · Madrid, Spain</span>",
+            "target": [
+              ".fmeta > span:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>2026</span>",
+            "target": [
+              ".fmeta > span:nth-child(2)"
+            ]
+          }
+        ]
+      },
+      {
         "id": "scrollable-region-focusable",
         "impact": null,
         "tags": [
@@ -10127,6 +14560,160 @@
             "html": "<ul class=\"vlist\" role=\"tablist\" aria-orientation=\"vertical\" aria-label=\"Project views\" data-astro-cid-uatiqni3=\"\">",
             "target": [
               ".vlist"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "skip-link",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-12.7.1"
+        ],
+        "description": "Ensure all skip links have a focusable target",
+        "help": "The skip-link target should exist and be focusable",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/skip-link?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "skip-link",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Skip link target exists"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"skip\" href=\"#main\">Skip to content</a>",
+            "target": [
+              ".skip"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tabindex",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "best-practice"
+        ],
+        "description": "Ensure tabindex attribute values are not greater than 0",
+        "help": "Elements should not have tabindex greater than zero",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "tabindex",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have a tabindex greater than 0"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-selected\" aria-controls=\"view-selected\" aria-selected=\"true\" tabindex=\"0\" class=\"vbtn\" data-view-btn=\"selected\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">Selected work</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">6</span> </button>",
+            "target": [
+              "#vt-selected"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "tabindex",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have a tabindex greater than 0"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-ai\" aria-controls=\"view-ai\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"ai\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">AI &amp; Software</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">16</span> </button>",
+            "target": [
+              "#vt-ai"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "tabindex",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have a tabindex greater than 0"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-science\" aria-controls=\"view-science\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"science\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#vt-science"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "tabindex",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have a tabindex greater than 0"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-finance\" aria-controls=\"view-finance\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"finance\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">Finance &amp; Data</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">9</span> </button>",
+            "target": [
+              "#vt-finance"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "tabindex",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have a tabindex greater than 0"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-competitions\" aria-controls=\"view-competitions\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"competitions\" data-astro-cid-uatiqni3=\"\">",
+            "target": [
+              "#vt-competitions"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "tabindex",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have a tabindex greater than 0"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button type=\"button\" role=\"tab\" id=\"vt-all\" aria-controls=\"view-all\" aria-selected=\"false\" tabindex=\"-1\" class=\"vbtn\" data-view-btn=\"all\" data-astro-cid-uatiqni3=\"\"> <span data-astro-cid-uatiqni3=\"\">All projects</span><span class=\"vn\" data-astro-cid-uatiqni3=\"\">27</span> </button>",
+            "target": [
+              "#vt-all"
             ]
           }
         ]
@@ -10239,62 +14826,6 @@
         ]
       }
     ],
-    "violations": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "tags": [
-          "cat.color",
-          "wcag2aa",
-          "wcag143",
-          "TTv5",
-          "TT13.c",
-          "EN-301-549",
-          "EN-9.1.4.3",
-          "ACT",
-          "RGAAv4",
-          "RGAA-3.2.1"
-        ],
-        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
-        "nodes": [
-          {
-            "any": [
-              {
-                "id": "color-contrast",
-                "data": {
-                  "fgColor": "#6e837b",
-                  "bgColor": "#fcfdfb",
-                  "contrastRatio": 3.96,
-                  "fontSize": "12.8pt (17px)",
-                  "fontWeight": "normal",
-                  "messageKey": null,
-                  "expectedContrastRatio": "4.5:1"
-                },
-                "relatedNodes": [
-                  {
-                    "html": "<body>",
-                    "target": [
-                      "body"
-                    ]
-                  }
-                ],
-                "impact": "serious",
-                "message": "Element has insufficient color contrast of 3.96 (foreground color: #6e837b, background color: #fcfdfb, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": "serious",
-            "html": "<p class=\"lede in\" data-reveal=\"\" data-astro-cid-2hwget37=\"\">Projects across artificial intelligence, scientific research and quantitative modelling.</p>",
-            "target": [
-              ".lede"
-            ],
-            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.96 (foreground color: #6e837b, background color: #fcfdfb, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
-          }
-        ]
-      }
-    ]
+    "violations": []
   }
 ]

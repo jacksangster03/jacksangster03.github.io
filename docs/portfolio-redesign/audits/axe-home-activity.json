@@ -14,19 +14,24 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-11-28T20:42:30.885Z",
+    "timestamp": "2026-11-28T21:26:13.361Z",
     "url": "http://localhost:4322/activity/",
     "toolOptions": {
-      "runOnly": {
-        "type": "tag",
-        "values": [
-          "wcag2a",
-          "wcag2aa"
-        ]
-      },
       "reporter": "v1"
     },
     "inapplicable": [
+      {
+        "id": "accesskeys",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "best-practice"
+        ],
+        "description": "Ensure every accesskey attribute value is unique",
+        "help": "accesskey attribute value should be unique",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/accesskeys?application=webdriverjs",
+        "nodes": []
+      },
       {
         "id": "area-alt",
         "impact": null,
@@ -49,6 +54,18 @@
         "description": "Ensure <area> elements of image maps have alternative text",
         "help": "Active <area> elements must have alternative text",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/area-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-allowed-role",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure role attribute has an appropriate value for the element",
+        "help": "ARIA role should be appropriate for the element",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=webdriverjs",
         "nodes": []
       },
       {
@@ -101,6 +118,18 @@
         "description": "Ensure elements do not use deprecated roles",
         "help": "Deprecated ARIA roles must not be used",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-deprecated-role?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-dialog-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure every ARIA dialog and alertdialog node has an accessible name",
+        "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name?application=webdriverjs",
         "nodes": []
       },
       {
@@ -246,6 +275,18 @@
         "nodes": []
       },
       {
+        "id": "aria-text",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure role=\"text\" is used on elements with no focusable descendants",
+        "help": "\"role=text\" should have no focusable descendants",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-text?application=webdriverjs",
+        "nodes": []
+      },
+      {
         "id": "aria-toggle-field-name",
         "impact": null,
         "tags": [
@@ -278,6 +319,52 @@
         "description": "Ensure every ARIA tooltip node has an accessible name",
         "help": "ARIA tooltip nodes must have an accessible name",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-tooltip-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-treeitem-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice"
+        ],
+        "description": "Ensure every ARIA treeitem node has an accessible name",
+        "help": "ARIA treeitem nodes should have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-treeitem-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "autocomplete-valid",
+        "impact": null,
+        "tags": [
+          "cat.forms",
+          "wcag21aa",
+          "wcag135",
+          "EN-301-549",
+          "EN-9.1.3.5",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.13.1"
+        ],
+        "description": "Ensure the autocomplete attribute is correct and suitable for the form field",
+        "help": "autocomplete attribute must be used correctly",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/autocomplete-valid?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "avoid-inline-spacing",
+        "impact": null,
+        "tags": [
+          "cat.structure",
+          "wcag21aa",
+          "wcag1412",
+          "EN-301-549",
+          "EN-9.1.4.12",
+          "ACT"
+        ],
+        "description": "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
+        "help": "Inline text spacing must be adjustable with custom stylesheets",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/avoid-inline-spacing?application=webdriverjs",
         "nodes": []
       },
       {
@@ -336,6 +423,18 @@
         "nodes": []
       },
       {
+        "id": "empty-table-header",
+        "impact": null,
+        "tags": [
+          "cat.name-role-value",
+          "best-practice"
+        ],
+        "description": "Ensure table headers have discernible text",
+        "help": "Table header text should not be empty",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/empty-table-header?application=webdriverjs",
+        "nodes": []
+      },
+      {
         "id": "form-field-multiple-labels",
         "impact": null,
         "tags": [
@@ -371,6 +470,19 @@
         "description": "Ensure <frame> and <iframe> elements with focusable content do not have tabindex=-1",
         "help": "Frames with focusable content must not have tabindex=-1",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-focusable-content?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "frame-tested",
+        "impact": null,
+        "tags": [
+          "cat.structure",
+          "best-practice",
+          "review-item"
+        ],
+        "description": "Ensure <iframe> and <frame> elements contain the axe-core script",
+        "help": "Frames should be tested with axe-core",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-tested?application=webdriverjs",
         "nodes": []
       },
       {
@@ -475,6 +587,18 @@
         "description": "Ensure <input type=\"image\"> elements have alternative text",
         "help": "Image buttons must have alternative text",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/input-image-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "label-title-only",
+        "impact": null,
+        "tags": [
+          "cat.forms",
+          "best-practice"
+        ],
+        "description": "Ensure that every form element has a visible label and is not solely labeled using hidden labels, or the title or aria-describedby attributes",
+        "help": "Form elements should have a visible label",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-title-only?application=webdriverjs",
         "nodes": []
       },
       {
@@ -610,6 +734,19 @@
         "nodes": []
       },
       {
+        "id": "presentation-role-conflict",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "best-practice",
+          "ACT"
+        ],
+        "description": "Ensure elements marked as presentational do not have global ARIA or tabindex so that all screen readers ignore them",
+        "help": "Elements marked as presentational should be consistently ignored",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/presentation-role-conflict?application=webdriverjs",
+        "nodes": []
+      },
+      {
         "id": "role-img-alt",
         "impact": null,
         "tags": [
@@ -629,6 +766,18 @@
         "description": "Ensure [role=\"img\"] and [role=\"image\"] elements have alternative text",
         "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/role-img-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "scope-attr-valid",
+        "impact": null,
+        "tags": [
+          "cat.tables",
+          "best-practice"
+        ],
+        "description": "Ensure the scope attribute is used correctly on tables",
+        "help": "scope attribute should be used correctly",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scope-attr-valid?application=webdriverjs",
         "nodes": []
       },
       {
@@ -734,6 +883,32 @@
         "description": "Ensure <svg> elements with an img, image, graphics-document or graphics-symbol role have accessible text",
         "help": "<svg> elements with an img or image role must have alternative text",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/svg-img-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "tabindex",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "best-practice"
+        ],
+        "description": "Ensure tabindex attribute values are not greater than 0",
+        "help": "Elements should not have tabindex greater than zero",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "table-duplicate-name",
+        "impact": null,
+        "tags": [
+          "cat.tables",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-5.2.1"
+        ],
+        "description": "Ensure the <caption> element does not contain the same text as the summary attribute",
+        "help": "Tables should not have the same summary and caption",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/table-duplicate-name?application=webdriverjs",
         "nodes": []
       },
       {
@@ -2626,6 +2801,31 @@
               {
                 "id": "color-contrast",
                 "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .date.mono > .dn[title=\"dates to confirm\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
                   "fgColor": "#152d26",
                   "bgColor": "#fcfdfb",
                   "contrastRatio": 14.34,
@@ -3476,6 +3676,31 @@
               {
                 "id": "color-contrast",
                 "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#mim-capstone-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
                   "fgColor": "#152d26",
                   "bgColor": "#fcfdfb",
                   "contrastRatio": 14.34,
@@ -3576,6 +3801,31 @@
               {
                 "id": "color-contrast",
                 "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
                   "fgColor": "#152d26",
                   "bgColor": "#fcfdfb",
                   "contrastRatio": 14.34,
@@ -3669,6 +3919,31 @@
             "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2026<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
             "target": [
               "#pld-space-mxt-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
             ]
           },
           {
@@ -3844,6 +4119,31 @@
             "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2025 – 2026<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
             "target": [
               "#gsk-gateway-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .date.mono > .dn[title=\"dates to confirm\"]"
             ]
           },
           {
@@ -4485,6 +4785,833 @@
         ]
       },
       {
+        "id": "empty-heading",
+        "impact": null,
+        "tags": [
+          "cat.name-role-value",
+          "best-practice"
+        ],
+        "description": "Ensure headings have discernible text",
+        "help": "Headings should not be empty",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/empty-heading?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h1 class=\"h-section\" data-astro-cid-r7exuos4=\"\">Competitions, hackathons and events.</h1>",
+            "target": [
+              "h1"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2026\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2026</h2>",
+            "target": [
+              "#y-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Kearney × IE Sustainability Datathon</h3>",
+            "target": [
+              "#kearney-datathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Energy Transformation &amp; Circularity Gateway with Repsol</h3>",
+            "target": [
+              "#repsol-gateway-2027 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Claude Code Hackathon: Close the Books</h3>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Boehringer Ingelheim Hackathon</h3>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Tech Venture Bootcamp</h3>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE × Amazon Shipping Industry Challenge</h3>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE AI Module Demo Day</h3>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">AstraZeneca × IE Tech Impact Lab</h3>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE MiM Capstone Simulation</h3>",
+            "target": [
+              "#mim-capstone-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Citi Corporate Banking Game</h3>",
+            "target": [
+              "#citi-banking-game-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">MXT programme: PLD Space visit</h3>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Google Developer Group TechRoulette</h3>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">GSK × IE Biopharma &amp; AI Gateway</h3>",
+            "target": [
+              "#gsk-gateway-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Cursor AI Hackathon</h3>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2025\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2025</h2>",
+            "target": [
+              "#y-2025"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Accenture GenAI Mavericks</h3>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+            "target": [
+              ".fh"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "heading-order",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the order of headings is semantically correct",
+        "help": "Heading levels should only increase by one",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": {
+                  "headingOrder": [
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > header:nth-child(1) > h1:nth-child(2)"
+                      ],
+                      "level": 1
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > h2:nth-child(1)"
+                      ],
+                      "level": 2
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(1) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(2) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(3) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(4) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(5) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(6) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(7) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(8) > div:nth-child(2) > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(9) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(10) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(11) > div:nth-child(2) > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(12) > div:nth-child(2) > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(13) > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(1) > div:nth-child(2) > article:nth-child(14) > div:nth-child(2) > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(2) > h2:nth-child(1)"
+                      ],
+                      "level": 2
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > main:nth-child(3) > div:nth-child(2) > section:nth-child(2) > div:nth-child(2) > article > div > h3:nth-child(2)"
+                      ],
+                      "level": 3
+                    },
+                    {
+                      "ancestry": [
+                        "html > body > footer:nth-child(4) > div:nth-child(1) > div:nth-child(1) > h2:nth-child(2)"
+                      ],
+                      "level": 2
+                    }
+                  ]
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h1 class=\"h-section\" data-astro-cid-r7exuos4=\"\">Competitions, hackathons and events.</h1>",
+            "target": [
+              "h1"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2026\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2026</h2>",
+            "target": [
+              "#y-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Kearney × IE Sustainability Datathon</h3>",
+            "target": [
+              "#kearney-datathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Energy Transformation &amp; Circularity Gateway with Repsol</h3>",
+            "target": [
+              "#repsol-gateway-2027 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Claude Code Hackathon: Close the Books</h3>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Boehringer Ingelheim Hackathon</h3>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Tech Venture Bootcamp</h3>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE × Amazon Shipping Industry Challenge</h3>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE AI Module Demo Day</h3>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">AstraZeneca × IE Tech Impact Lab</h3>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE MiM Capstone Simulation</h3>",
+            "target": [
+              "#mim-capstone-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Citi Corporate Banking Game</h3>",
+            "target": [
+              "#citi-banking-game-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">MXT programme: PLD Space visit</h3>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Google Developer Group TechRoulette</h3>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">GSK × IE Biopharma &amp; AI Gateway</h3>",
+            "target": [
+              "#gsk-gateway-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Cursor AI Hackathon</h3>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2025\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2025</h2>",
+            "target": [
+              "#y-2025"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Accenture GenAI Mavericks</h3>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "heading-order",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Heading order valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+            "target": [
+              ".fh"
+            ]
+          }
+        ]
+      },
+      {
         "id": "html-has-lang",
         "impact": null,
         "tags": [
@@ -4686,6 +5813,475 @@
             "html": "<img src=\"/_astro/sentinel-sta...\" srcset=\"/_astro/sentinel-sta...\" alt=\"Sentinel team on sta...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
             "target": [
               "#cursor-hackathon-sentinel-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "image-redundant-alt",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "best-practice"
+        ],
+        "description": "Ensure image alternative is not repeated as text",
+        "help": "Alternative text of images should not be repeated as text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-redundant-alt?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/seil-astraze...\" srcset=\"/_astro/seil-astraze...\" alt=\"Team on stage at IE ...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#astrazeneca-til-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/pld-space-mx...\" srcset=\"/_astro/pld-space-mx...\" alt=\"MXT cohort on the st...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1067\" height=\"1600\">",
+            "target": [
+              "img[width=\"1067\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/gdg-techroul...\" srcset=\"/_astro/gdg-techroul...\" alt=\"Team of five at the ...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#gdg-techroulette-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "duplicate-img-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "Element does not duplicate existing text in <img> alt text"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/sentinel-sta...\" srcset=\"/_astro/sentinel-sta...\" alt=\"Sentinel team on sta...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "wcag21a",
+          "wcag253",
+          "EN-301-549",
+          "EN-9.2.5.3",
+          "RGAAv4",
+          "RGAA-6.1.5"
+        ],
+        "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
+        "help": "Elements must have their visible text as part of their accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "label-content-name-mismatch",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element contains visible text as part of its accessible name"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-banner-is-top-level",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the banner landmark is at top level",
+        "help": "Banner landmark should not be contained in another landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-banner-is-top-level?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "landmark-is-top-level",
+                "data": {
+                  "role": "banner"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "The banner landmark is at the top level."
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"hdr\" data-header=\"\">",
+            "target": [
+              ".hdr"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-contentinfo-is-top-level",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the contentinfo landmark is at top level",
+        "help": "Contentinfo landmark should not be contained in another landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-contentinfo-is-top-level?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "landmark-is-top-level",
+                "data": {
+                  "role": "contentinfo"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "The contentinfo landmark is at the top level."
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<footer class=\"ftr\" id=\"contact\">",
+            "target": [
+              "#contact"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-main-is-top-level",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the main landmark is at top level",
+        "help": "Main landmark should not be contained in another landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-main-is-top-level?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "landmark-is-top-level",
+                "data": {
+                  "role": "main"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "The main landmark is at the top level."
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<main id=\"main\">",
+            "target": [
+              "#main"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-no-duplicate-banner",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the document has at most one banner landmark",
+        "help": "Document should not have more than one banner landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-banner?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "page-no-duplicate-banner",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Document does not have more than one banner landmark"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"hdr\" data-header=\"\">",
+            "target": [
+              ".hdr"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-no-duplicate-contentinfo",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the document has at most one contentinfo landmark",
+        "help": "Document should not have more than one contentinfo landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-contentinfo?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "page-no-duplicate-contentinfo",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Document does not have more than one contentinfo landmark"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<footer class=\"ftr\" id=\"contact\">",
+            "target": [
+              "#contact"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-no-duplicate-main",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the document has at most one main landmark",
+        "help": "Document should not have more than one main landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-no-duplicate-main?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "page-no-duplicate-main",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Document does not have more than one main landmark"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<main id=\"main\">",
+            "target": [
+              "#main"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-one-main",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure the document has a main landmark",
+        "help": "Document should have one main landmark",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "page-has-main",
+                "data": null,
+                "relatedNodes": [
+                  {
+                    "html": "<main id=\"main\">",
+                    "target": [
+                      "#main"
+                    ]
+                  }
+                ],
+                "impact": "moderate",
+                "message": "Document has at least one main landmark"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<html lang=\"en-GB\" class=\"js\" data-theme=\"light\">",
+            "target": [
+              "html"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "landmark-unique",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure landmarks are unique",
+        "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-unique?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "banner",
+                  "accessibleText": null
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"hdr\" data-header=\"\">",
+            "target": [
+              ".hdr"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "main",
+                  "accessibleText": null
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<main id=\"main\">",
+            "target": [
+              "#main"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "region",
+                  "accessibleText": "2026"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2026\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2026\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "region",
+                  "accessibleText": "2025"
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2025\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2025\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "landmark-is-unique",
+                "data": {
+                  "role": "contentinfo",
+                  "accessibleText": null
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Landmarks must have a unique role or role/label/title (i.e. accessible name) combination"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<footer class=\"ftr\" id=\"contact\">",
+            "target": [
+              "#contact"
             ]
           }
         ]
@@ -5113,6 +6709,37 @@
         ]
       },
       {
+        "id": "meta-viewport-large",
+        "impact": null,
+        "tags": [
+          "cat.sensory-and-visual-cues",
+          "best-practice"
+        ],
+        "description": "Ensure <meta name=\"viewport\"> can scale a significant amount",
+        "help": "Users should be able to zoom and scale the text up to 500%",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport-large?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "meta-viewport-large",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "minor",
+                "message": "<meta> tag does not prevent significant zooming on mobile devices"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "target": [
+              "meta[name=\"viewport\"]"
+            ]
+          }
+        ]
+      },
+      {
         "id": "meta-viewport",
         "impact": null,
         "tags": [
@@ -5276,6 +6903,3332 @@
             ]
           }
         ]
+      },
+      {
+        "id": "page-has-heading-one",
+        "impact": null,
+        "tags": [
+          "cat.semantics",
+          "best-practice"
+        ],
+        "description": "Ensure that the page, or at least one of its frames contains a level-one heading",
+        "help": "Page should contain a level-one heading",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/page-has-heading-one?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "page-has-heading-one",
+                "data": null,
+                "relatedNodes": [
+                  {
+                    "html": "<h1 class=\"h-section\" data-astro-cid-r7exuos4=\"\">Competitions, hackathons and events.</h1>",
+                    "target": [
+                      "h1"
+                    ]
+                  }
+                ],
+                "impact": "moderate",
+                "message": "Page has at least one level-one heading"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<html lang=\"en-GB\" class=\"js\" data-theme=\"light\">",
+            "target": [
+              "html"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "region",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-9.2.1"
+        ],
+        "description": "Ensure all page content is contained by landmarks",
+        "help": "All page content should be contained by landmarks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"skip\" href=\"#main\">Skip to content</a>",
+            "target": [
+              ".skip"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"hdr\" data-header=\"\">",
+            "target": [
+              ".hdr"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"wrap bar\">",
+            "target": [
+              ".bar"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"tools\">",
+            "target": [
+              ".tools"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"ib cv\" href=\"/cv/Jack_Sangster_CV.pdf\" download=\"\">",
+            "target": [
+              ".cv"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>CV</span>",
+            "target": [
+              ".cv > span"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib\" type=\"button\" data-theme-toggle=\"\" aria-label=\"Switch colour theme\">",
+            "target": [
+              "button[data-theme-toggle=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" data-menu=\"\" aria-label=\"Menu\">",
+            "target": [
+              ".menu-btn"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<main id=\"main\">",
+            "target": [
+              "#main"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<header class=\"wrap ph\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "#main > header"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"kicker\" data-astro-cid-r7exuos4=\"\">Activity</p>",
+            "target": [
+              ".kicker[data-astro-cid-r7exuos4=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h1 class=\"h-section\" data-astro-cid-r7exuos4=\"\">Competitions, hackathons and events.</h1>",
+            "target": [
+              "h1"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"lede\" data-astro-cid-r7exuos4=\"\">Newest first. Results are as announced by the organisers.</p>",
+            "target": [
+              ".lede"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"wrap\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              ".wrap[data-astro-cid-r7exuos4=\"\"]:nth-child(2)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2026\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2026\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2026\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2026</h2>",
+            "target": [
+              "#y-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"list\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2026\"] > .list[data-astro-cid-r7exuos4=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"kearney-datathon-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#kearney-datathon-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#kearney-datathon-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Nov 2026</p>",
+            "target": [
+              "#kearney-datathon-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Kearney × IE Sustainability Datathon</h3>",
+            "target": [
+              "#kearney-datathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">In progress</p>",
+            "target": [
+              "#kearney-datathon-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Team Tierra: zero-emission transition model for EMT Madrid’s 2,210-bus fleet, built from public data only. Every line, every depot, year by year to 2035.</p>",
+            "target": [
+              "#kearney-datathon-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">  <a class=\"tlink\" href=\"/work/tierra/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>  </p>",
+            "target": [
+              "#kearney-datathon-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/tierra/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"tierra/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"repsol-gateway-2027\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#repsol-gateway-2027"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#repsol-gateway-2027 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2026 – 2027<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .date.mono > .dn[title=\"dates to confirm\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Energy Transformation &amp; Circularity Gateway with Repsol</h3>",
+            "target": [
+              "#repsol-gateway-2027 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">In progress</p>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Industry project within the Master in Computer Science &amp; Business Technology, run with Repsol. Started; outcomes to follow.</p>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">    </p>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"talky-anthropic-hackathon-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#talky-anthropic-hackathon-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Nov 2026</p>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Claude Code Hackathon: Close the Books</h3>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Participant · team of 5</p>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">One-day challenge by Talky and the Claude community with Anthropic’s support, at La Nave, Madrid: reconcile bank movements against open invoices for a synthetic industrial group and code the exceptions.</p>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">   <a class=\"tlink\" href=\"/projects/?project=close-the-books\" data-astro-cid-uriw3r4u=\"\">Project summary →</a> </p>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/projects/?project=close-the-books\" data-astro-cid-uriw3r4u=\"\">Project summary →</a>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .links > .tlink"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"boehringer-hackathon-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#boehringer-hackathon-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#boehringer-hackathon-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Nov 2026</p>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Boehringer Ingelheim Hackathon</h3>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Challenge 1</p>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Signal: clinical decision support that rereads each new lab result against the patient’s whole history, with sourced rules and one-click approval.</p>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">  <a class=\"tlink\" href=\"/work/signal/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>  </p>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/signal/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"signal/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"tech-venture-bootcamp-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#tech-venture-bootcamp-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Oct 2026</p>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Tech Venture Bootcamp</h3>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Finalist</p>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Pathout: intelligent evacuation routing for buildings. I built the command dashboard: incident replay, stair loads and plan changes.</p>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">   <a class=\"tlink\" href=\"/projects/?project=pathout\" data-astro-cid-uriw3r4u=\"\">Project summary →</a> </p>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/projects/?project=pathout\" data-astro-cid-uriw3r4u=\"\">Project summary →</a>",
+            "target": [
+              "a[href=\"/projects/?project=pathout\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"amazon-challenge-argo-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#amazon-challenge-argo-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Jul 2026</p>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE × Amazon Shipping Industry Challenge</h3>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">1st place · 240+ students</p>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Argo: an AI deal desk for Amazon Shipping’s enterprise team. Deterministic pricing with finance guardrails and a win-probability model on 360 past deals.</p>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">  <a class=\"tlink\" href=\"/work/argo/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>  </p>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/argo/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"argo/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"demo-day-repmint-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#demo-day-repmint-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#demo-day-repmint-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Jul 2026</p>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE AI Module Demo Day</h3>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">1st place · 240+ students</p>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">RepMint: an AI camera coach that counts reps and scores form in the browser. Extended after Demo Day into a Telegram coach.</p>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">  <a class=\"tlink\" href=\"/work/repmint/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>  </p>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/repmint/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"repmint/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act\" id=\"astrazeneca-til-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#astrazeneca-til-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"ph\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#astrazeneca-til-2026 > .ph"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/seil-astraze...\" srcset=\"/_astro/seil-astraze...\" alt=\"Team on stage at IE ...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#astrazeneca-til-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#astrazeneca-til-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Jun 2026</p>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">AstraZeneca × IE Tech Impact Lab</h3>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Runner-up · 24 teams</p>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">SEIL: compliance-aware scientific exchange for AstraZeneca Spain’s oncology team. Presented to AstraZeneca Spain leadership.</p>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">  <a class=\"tlink\" href=\"/work/seil/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>  </p>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/seil/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"seil/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"mim-capstone-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#mim-capstone-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#mim-capstone-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2026<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#mim-capstone-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#mim-capstone-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE MiM Capstone Simulation</h3>",
+            "target": [
+              "#mim-capstone-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">1st place</p>",
+            "target": [
+              "#mim-capstone-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Cross-functional business management simulation closing the Master in Management.</p>",
+            "target": [
+              "#mim-capstone-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">    </p>",
+            "target": [
+              "#mim-capstone-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"citi-banking-game-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#citi-banking-game-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#citi-banking-game-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2026<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Citi Corporate Banking Game</h3>",
+            "target": [
+              "#citi-banking-game-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">1st place</p>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Corporate lending and client portfolio simulation at IE Business School.</p>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">    </p>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act\" id=\"pld-space-mxt-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#pld-space-mxt-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"ph\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#pld-space-mxt-2026 > .ph"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/pld-space-mx...\" srcset=\"/_astro/pld-space-mx...\" alt=\"MXT cohort on the st...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1067\" height=\"1600\">",
+            "target": [
+              "img[width=\"1067\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#pld-space-mxt-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2026<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">MXT programme: PLD Space visit</h3>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">IE’s Management Xponential Technology programme on 10X thinking, including a visit to PLD Space, the Spanish reusable-launch-vehicle company.</p>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">    </p>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act\" id=\"gdg-techroulette-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#gdg-techroulette-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"ph\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#gdg-techroulette-2026 > .ph"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/gdg-techroul...\" srcset=\"/_astro/gdg-techroul...\" alt=\"Team of five at the ...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#gdg-techroulette-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#gdg-techroulette-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Apr 2026</p>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Google Developer Group TechRoulette</h3>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Finalist · top 9 of 32 teams</p>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Arcadia: a puzzle-gated secret-society platform built in two weeks for the GDG hackathon at IE.</p>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">    </p>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"gsk-gateway-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#gsk-gateway-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#gsk-gateway-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2025 – 2026<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .date.mono > .dn[title=\"dates to confirm\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">GSK × IE Biopharma &amp; AI Gateway</h3>",
+            "target": [
+              "#gsk-gateway-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Team project</p>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Eleven-session industry gateway during the Master in Management: a team project on streamlining regulatory compliance in global clinical research.</p>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">    </p>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act\" id=\"cursor-hackathon-sentinel-2026\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#cursor-hackathon-sentinel-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"ph\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .ph"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/sentinel-sta...\" srcset=\"/_astro/sentinel-sta...\" alt=\"Sentinel team on sta...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Mar 2026</p>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Cursor AI Hackathon</h3>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">2nd place · 300+ competitors</p>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Sentinel: crisis navigation for civilians in conflict zones, built in 24 hours from live ACLED, OpenSky and USGS data.</p>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">  <a class=\"tlink\" href=\"/work/sentinel/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>  </p>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/sentinel/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"sentinel/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2025\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2025\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2025\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2025</h2>",
+            "target": [
+              "#y-2025"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"list\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2025\"] > .list[data-astro-cid-r7exuos4=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<article class=\"act nophoto\" id=\"accenture-genai-mavericks-2025\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#accenture-genai-mavericks-2025"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"body\" data-astro-cid-uriw3r4u=\"\">",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Nov 2025</p>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Accenture GenAI Mavericks</h3>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Finalist</p>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">MatchKey: AI candidate matching with an HR copilot and a multi-agent backend.</p>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"links\" data-astro-cid-uriw3r4u=\"\">    </p>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > .links"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<footer class=\"ftr\" id=\"contact\">",
+            "target": [
+              "#contact"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"wrap fgrid\">",
+            "target": [
+              ".fgrid"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"fc\">",
+            "target": [
+              ".fc"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"kicker\">Contact</p>",
+            "target": [
+              ".fc > .kicker"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+            "target": [
+              ".fh"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"mask\"><span>Let's talk.</span></span>",
+            "target": [
+              ".mask"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>Let's talk.</span>",
+            "target": [
+              ".mask > span"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"favail\">Open to applied AI, machine learning, scientific computing and software roles. Madrid first, then the UK and remote.</p>",
+            "target": [
+              ".favail"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a href=\"mailto:jacksangster.033@gmail.com\" class=\"email\">jacksangster.033@gmail.com</a>",
+            "target": [
+              ".email"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"flinks\">",
+            "target": [
+              ".flinks"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"https://www.linkedin.com/in/jacksangster/\" rel=\"noopener\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"https://github.com/jacksangster03\" rel=\"noopener\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(2)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"/cv/Jack_Sangster_CV.pdf\" download=\"\">",
+            "target": [
+              ".flinks > .btn[href$=\"Jack_Sangster_CV.pdf\"][download=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"wrap fmeta\"><span>Jack Sangster · Madrid, Spain</span><span>2026</span></div>",
+            "target": [
+              ".fmeta"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>Jack Sangster · Madrid, Spain</span>",
+            "target": [
+              ".fmeta > span:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "region",
+                "data": {
+                  "isIframe": false
+                },
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "All page content is contained by landmarks"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>2026</span>",
+            "target": [
+              ".fmeta > span:nth-child(2)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "skip-link",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "best-practice",
+          "RGAAv4",
+          "RGAA-12.7.1"
+        ],
+        "description": "Ensure all skip links have a focusable target",
+        "help": "The skip-link target should exist and be focusable",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/skip-link?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "skip-link",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "Skip link target exists"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"skip\" href=\"#main\">Skip to content</a>",
+            "target": [
+              ".skip"
+            ]
+          }
+        ]
       }
     ],
     "incomplete": [
@@ -5326,198 +10279,6 @@
         ]
       }
     ],
-    "violations": [
-      {
-        "id": "color-contrast",
-        "impact": "serious",
-        "tags": [
-          "cat.color",
-          "wcag2aa",
-          "wcag143",
-          "TTv5",
-          "TT13.c",
-          "EN-301-549",
-          "EN-9.1.4.3",
-          "ACT",
-          "RGAAv4",
-          "RGAA-3.2.1"
-        ],
-        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
-        "help": "Elements must meet minimum color contrast ratio thresholds",
-        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
-        "nodes": [
-          {
-            "any": [
-              {
-                "id": "color-contrast",
-                "data": {
-                  "fgColor": "#8ea197",
-                  "bgColor": "#fcfdfb",
-                  "contrastRatio": 2.67,
-                  "fontSize": "9.0pt (12px)",
-                  "fontWeight": "normal",
-                  "messageKey": null,
-                  "expectedContrastRatio": "4.5:1"
-                },
-                "relatedNodes": [
-                  {
-                    "html": "<body>",
-                    "target": [
-                      "body"
-                    ]
-                  }
-                ],
-                "impact": "serious",
-                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": "serious",
-            "html": "<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
-            "target": [
-              "#repsol-gateway-2027 > .body > .date.mono > .dn[title=\"dates to confirm\"]"
-            ],
-            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-          },
-          {
-            "any": [
-              {
-                "id": "color-contrast",
-                "data": {
-                  "fgColor": "#8ea197",
-                  "bgColor": "#fcfdfb",
-                  "contrastRatio": 2.67,
-                  "fontSize": "9.0pt (12px)",
-                  "fontWeight": "normal",
-                  "messageKey": null,
-                  "expectedContrastRatio": "4.5:1"
-                },
-                "relatedNodes": [
-                  {
-                    "html": "<body>",
-                    "target": [
-                      "body"
-                    ]
-                  }
-                ],
-                "impact": "serious",
-                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": "serious",
-            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
-            "target": [
-              "#mim-capstone-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
-            ],
-            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-          },
-          {
-            "any": [
-              {
-                "id": "color-contrast",
-                "data": {
-                  "fgColor": "#8ea197",
-                  "bgColor": "#fcfdfb",
-                  "contrastRatio": 2.67,
-                  "fontSize": "9.0pt (12px)",
-                  "fontWeight": "normal",
-                  "messageKey": null,
-                  "expectedContrastRatio": "4.5:1"
-                },
-                "relatedNodes": [
-                  {
-                    "html": "<body>",
-                    "target": [
-                      "body"
-                    ]
-                  }
-                ],
-                "impact": "serious",
-                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": "serious",
-            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
-            "target": [
-              "#citi-banking-game-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
-            ],
-            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-          },
-          {
-            "any": [
-              {
-                "id": "color-contrast",
-                "data": {
-                  "fgColor": "#8ea197",
-                  "bgColor": "#fcfdfb",
-                  "contrastRatio": 2.67,
-                  "fontSize": "9.0pt (12px)",
-                  "fontWeight": "normal",
-                  "messageKey": null,
-                  "expectedContrastRatio": "4.5:1"
-                },
-                "relatedNodes": [
-                  {
-                    "html": "<body>",
-                    "target": [
-                      "body"
-                    ]
-                  }
-                ],
-                "impact": "serious",
-                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": "serious",
-            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
-            "target": [
-              "#pld-space-mxt-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
-            ],
-            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-          },
-          {
-            "any": [
-              {
-                "id": "color-contrast",
-                "data": {
-                  "fgColor": "#8ea197",
-                  "bgColor": "#fcfdfb",
-                  "contrastRatio": 2.67,
-                  "fontSize": "9.0pt (12px)",
-                  "fontWeight": "normal",
-                  "messageKey": null,
-                  "expectedContrastRatio": "4.5:1"
-                },
-                "relatedNodes": [
-                  {
-                    "html": "<body>",
-                    "target": [
-                      "body"
-                    ]
-                  }
-                ],
-                "impact": "serious",
-                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": "serious",
-            "html": "<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
-            "target": [
-              "#gsk-gateway-2026 > .body > .date.mono > .dn[title=\"dates to confirm\"]"
-            ],
-            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-          }
-        ]
-      }
-    ]
+    "violations": []
   }
 ]

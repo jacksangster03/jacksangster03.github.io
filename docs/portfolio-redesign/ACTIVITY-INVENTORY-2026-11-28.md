@@ -1,5 +1,7 @@
 # Activity and achievement inventory (28 Nov 2026)
 
+Competition denominators (240+ students, 300+ competitors, 24 teams, top 9 of 32 teams) are owner-confirmed facts stated by Jack on 28 Nov 2026 and are retained everywhere they appeared; absence of a primary document on disk is not grounds for removal.
+
 Every entry on `/activity/` and in the CV's achievements, with the evidence I could find on this machine. "Attribution" says whether the result is a team or individual one and how that is known. Nothing in this table is on the site unless its source column has something in it.
 
 | Entry | Date | Result | Attribution | Photo | Source on disk | Status |
@@ -9,15 +11,15 @@ Every entry on `/activity/` and in the CV's achievements, with the evidence I co
 | Claude Code Hackathon: Close the Books (Talky × Anthropic) | 7 Nov 2026 | Participant; no ranking recorded | Team of 5 | none | `~/IE/MCSBT/External/Done/Talky x Anthropic/talky-hackathon-docs/PLAN.md` (date, venue, ~70 people, team size); `cv-builder/data/master.yaml` `talky_close_the_books` | Verified |
 | Boehringer Ingelheim Hackathon (Signal) | Nov 2026 | "Challenge 1" (the track entered); no placing recorded | Team | none; Signal screenshots used | `~/IE/MCSBT/External/Boehringer Hackathon/` (day 1 and day 3 decks, SIGNAL final pitch) | Placing unknown |
 | IE Tech Venture Bootcamp (Pathout) | Oct 2026 | Finalist | Team; you built the command dashboard | none | `~/IE/MCSBT/Competitions/Tech Venture Bootcamp/pathout-command` (9 commits yours); `master.yaml` | Verified |
-| IE × Amazon Shipping Industry Challenge (Argo) | Jun–Jul 2026 | 1st place | Team of 5 | none; Argo screenshots used | `master.yaml` `argo`; `~/.claude/context/ie-ai-module-2026.md` | Placing verified by your CV baseline; **"240+ students" has no primary document on disk** |
-| IE AI Module Demo Day (RepMint) | Jul 2026 | 1st place | Team build, extended solo | none; RepMint screenshot | `master.yaml` `repmint` | As above: **"240+ students" unverified** |
-| AstraZeneca × IE Tech Impact Lab (SEIL) | Jun 2026 | Runner-up of 24 teams | Team (TIL Section 3 Group 8) | yes, award stage | `~/IE/MCSBT/External/Student Story/` photo (slide: "Runner Up … MIM September 2025" = cohort label); `master.yaml` `seil` | Verified; date June 2026 from the TIL module end |
+| IE × Amazon Shipping Industry Challenge (Argo) | Jun–Jul 2026 | 1st place | Team of 5 | none; Argo screenshots used | `master.yaml` `argo`; `~/.claude/context/ie-ai-module-2026.md` | Placing verified by your CV baseline; "240+ students" owner-confirmed (Jack, 28 Nov 2026); individual participants, not teams |
+| IE AI Module Demo Day (RepMint) | Jul 2026 | 1st place | Team build, extended solo | none; RepMint screenshot | `master.yaml` `repmint` | Placing from CV baseline; "240+ students" owner-confirmed (Jack, 28 Nov 2026); individual participants |
+| AstraZeneca × IE Tech Impact Lab (SEIL) | Jun 2026 | Runner-up of 24 teams | Team (TIL Section 3 Group 8) | yes, award stage | `~/IE/MCSBT/External/Student Story/` photo (slide: "Runner Up … MIM September 2025" = cohort label); `master.yaml` `seil` | Verified; "24 teams" owner-confirmed (competing teams, not individuals); date June 2026 from the TIL module end |
 | IE MiM Capstone Simulation | 2026 | 1st place | **Team (Group 6, Section 1)** | none | `~/IE/MiM/Capstone/CAPSTONE_MASTER.md` ("Group 6, Section 1", team prep, tribunal group presentation); result from your LinkedIn summary | Attribution verified as team; month to confirm |
 | Citi Corporate Banking Game | 2026 | 1st place | **Unresolved** | none | No document on disk; result from your LinkedIn summary and CV baseline | Attribution and month unresolved |
 | MXT programme: PLD Space visit | 2026 | Participation | n/a | yes, group photo | `~/IE/MCSBT/External/MXT/` (application CV, script, video; info session deck) | Month to confirm |
-| Google Developer Group TechRoulette (Arcadia) | Apr 2026 | Finalist, top 9 of 32 teams | Team | yes | photo in Student Story; `master.yaml` `further_awards` | Verified |
+| Google Developer Group TechRoulette (Arcadia) | Apr 2026 | Finalist, top 9 of 32 teams | Team | yes | photo in Student Story; `master.yaml` `further_awards` | Verified; "top 9 of 32 teams" owner-confirmed (competing teams) |
 | GSK × IE Biopharma & AI Gateway | 2025–26 | Team project | Team | none | `master_cv.yaml` education note; `~/.claude/context/background.md` (11 sessions) | Dates to confirm |
-| IE Cursor AI Hackathon (Sentinel) | Mar 2026 | 2nd place | Team | yes, stage and team photos | `master.yaml` `sentinel`; photos in Student Story | "300+ competitors" from CV baseline only |
+| IE Cursor AI Hackathon (Sentinel) | Mar 2026 | 2nd place | Team | yes, stage and team photos | `master.yaml` `sentinel`; photos in Student Story | "300+ competitors" owner-confirmed (Jack, 28 Nov 2026); individual participants |
 | Accenture GenAI Mavericks (MatchKey) | Nov 2025 | Finalist | Team | none | `master.yaml` `matchkey`; `~/Github/MatchKey-GenAI-Maverick` | Verified |
 
 Checked and not added: IndesIAhack (no file, note or CV line mentions it), Visa Consulting & Analytics (application preparation, not an event), "You AI + X" (a course), GIW info session (an info session).

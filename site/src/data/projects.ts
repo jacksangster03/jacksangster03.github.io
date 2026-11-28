@@ -466,10 +466,10 @@ export const range = byRank.filter((p) => p.tier === 'range');
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug)!;
 
 export const proof = [
-  { text: '1st · IE × Amazon Shipping Industry Challenge', slug: 'argo' },
-  { text: '1st · IE AI Module Demo Day', slug: 'repmint' },
-  { text: '2nd · AstraZeneca × IE Tech Impact Lab', slug: 'seil' },
-  { text: '2nd · IE Cursor AI Hackathon', slug: 'sentinel' },
+  { text: '1st · IE × Amazon Shipping Industry Challenge (240+ students)', slug: 'argo' },
+  { text: '1st · IE AI Module Demo Day (240+ students)', slug: 'repmint' },
+  { text: '2nd · AstraZeneca × IE Tech Impact Lab (24 teams)', slug: 'seil' },
+  { text: '2nd · IE Cursor AI Hackathon (300+ competitors)', slug: 'sentinel' },
 ];
 
 export { profile } from './profile';
