@@ -1,33 +1,32 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import HeroHC from '../components/HeroHC.astro';
+import FeaturedGrid from '../components/FeaturedGrid.astro';
+import ActivityCard from '../components/ActivityCard.astro';
+import { recent } from '../data/activity';
+import { profile } from '../data/profile';
+
+const latest = recent.filter((a) => a.photo || a.result).slice(0, 4);
 ---
-<Layout title="Portfolio prototypes" variant="index">
-  <section class="wrap choose">
-    <p class="label">Local prototypes · not deployed</p>
-    <h1>Two hero layouts, same content</h1>
-    <p class="lead">Everything below the hero is shared, so the comparison is only about the first screen.</p>
-    <div class="opts">
-      <a href="/ha/" class="opt">
-        <span class="mono">H-A</span>
-        <strong>Split with constellation</strong>
-        <span>Facts on the left; an interactive project map with a live preview on the right. Mobile switches to a swipeable project rail.</span>
-      </a>
-      <a href="/hc/" class="opt">
-        <span class="mono">H-C</span>
-        <strong>Editorial index sheet</strong>
-        <span>A FOCUS / EDUCATION / WORK / BASED spec table beside a large media frame with the three lead projects.</span>
-      </a>
+<Layout title="Jack Sangster: applied AI, machine learning and scientific computing" description={profile.intro} path="/" variant="home">
+  <HeroHC />
+  <FeaturedGrid />
+  <section class="section recent" aria-labelledby="recent-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="recent-h">Recent activity</h2>
+        <a class="tlink" href="/activity/">All achievements and events →</a>
+      </div>
+      <div class="rgrid">
+        {latest.map((a) => <ActivityCard item={a} compact />)}
+      </div>
     </div>
   </section>
-  <style>
-    .choose { padding-block: clamp(48px, 10vw, 120px); display: grid; gap: 16px; }
-    h1 { font-family: var(--f-display); font-size: clamp(40px, 6vw, 76px); letter-spacing: -.02em; line-height: 1; }
-    .lead { color: var(--muted); font-size: 18px; max-width: 52ch; }
-    .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
-    .opt { display: grid; gap: 8px; padding: 28px; border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--raised); text-decoration: none; transition: transform var(--dur-small) var(--ease-out), box-shadow var(--dur-small); }
-    .opt:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
-    .opt strong { font-family: var(--f-display); font-size: 30px; font-weight: 500; }
-    .opt span:last-child { color: var(--muted); }
-    @media (max-width: 767px) { .opts { grid-template-columns: 1fr; } }
-  </style>
 </Layout>
+
+<style>
+  .recent { padding-block: clamp(40px, 6vw, 80px) 0; }
+  .rgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); align-items: stretch; }
+  @media (max-width: 1099px) { .rgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) { .rgrid { grid-template-columns: 1fr; } }
+</style>

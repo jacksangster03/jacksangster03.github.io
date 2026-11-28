@@ -1,5 +1,6 @@
 ---
-import { profile, showcase } from '../data/projects';
+import { showcase } from '../data/projects';
+import { profile } from '../data/profile';
 import Media from './Media.astro';
 import ProofStrip from './ProofStrip.astro';
 ---
@@ -10,6 +11,8 @@ import ProofStrip from './ProofStrip.astro';
 
     <div class="hc-grid">
       <div class="sheet-col">
+        <p class="tagline">{profile.tagline}</p>
+        <p class="intro">{profile.intro}</p>
         <dl class="spec">
           <div class="row">
             <dt>Focus</dt>
@@ -17,11 +20,11 @@ import ProofStrip from './ProofStrip.astro';
           </div>
           <div class="row">
             <dt>Education</dt>
-            <dd>{profile.education.map((e) => <p><span class="deg">{e.degree}</span><br /><span class="school">{e.school}</span></p>)}</dd>
-          </div>
-          <div class="row">
-            <dt>Work</dt>
-            <dd>{profile.work.join(' · ')}</dd>
+            <dd>
+              <p><span class="deg">MSc Computer Science & Business Technology</span><br /><span class="school">IE University, 2026 – 2027</span></p>
+              <p><span class="deg">Master in Management</span><br /><span class="school">IE Business School, 2025 – 2026</span></p>
+              <p><span class="deg">BSc Biochemistry</span><br /><span class="school">Imperial College London, 2022 – 2025</span></p>
+            </dd>
           </div>
           <div class="row">
             <dt>Based</dt>
@@ -29,18 +32,19 @@ import ProofStrip from './ProofStrip.astro';
           </div>
         </dl>
         <div class="actions">
-          <a class="btn primary" href="#work">View projects <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn primary" href="/work/">All projects <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn" href={`mailto:${profile.email}`}>Email</a>
           <span class="links">
             <a class="tlink" href={profile.github} rel="noopener">GitHub</a>
             <a class="tlink" href={profile.linkedin} rel="noopener">LinkedIn</a>
-            <a class="tlink" href={profile.cv}>CV</a>
+            {profile.cv && <a class="tlink" href={profile.cv} download>CV</a>}
           </span>
         </div>
       </div>
 
       <div class="frame" data-frame>
-        <div class="tabs" role="tablist" aria-label="Featured projects">
+        <p class="label frame-label">Selected work</p>
+        <div class="tabs" role="tablist" aria-label="Selected projects">
           {showcase.map((p, i) => (
             <button type="button" role="tab" id={`tab-${p.slug}`} aria-controls={`panel-${p.slug}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="tab">
               <span class="num mono">{String(i + 1).padStart(2, '0')}</span>
@@ -53,14 +57,11 @@ import ProofStrip from './ProofStrip.astro';
           <div role="tabpanel" id={`panel-${p.slug}`} aria-labelledby={`tab-${p.slug}`} class="panel" hidden={i !== 0} tabindex="0">
             <a class="pmedia" href={`/work/${p.slug}/`} aria-label={`${p.title} case study`}>
               <Media project={p} sizes="(max-width: 1099px) 100vw, 640px" widths={[640, 960, 1280]} eager={i === 0} />
-              {p.shots && p.shots.length > 1 && (
-                <span class="pthumb" aria-hidden="true"><Media project={p} index={1} sizes="200px" widths={[320]} label={false} /></span>
-              )}
             </a>
             <div class="pcap">
               <div>
                 <p class="pone">{p.oneLiner}</p>
-                <p class="pmeta mono">{[p.recognition, p.team].filter(Boolean).join(' · ')}</p>
+                <p class="pmeta mono">{[p.recognition, p.team, p.status].filter(Boolean).join(' · ')}</p>
               </div>
               <div class="pact">
                 <a class="btn primary sm" href={`/work/${p.slug}/`}>Case study <span class="arrow" aria-hidden="true">→</span></a>
@@ -69,7 +70,6 @@ import ProofStrip from './ProofStrip.astro';
             </div>
           </div>
         ))}
-        <a class="tlink all" href="#explore">All projects, by domain →</a>
       </div>
     </div>
 
@@ -127,23 +127,25 @@ import ProofStrip from './ProofStrip.astro';
   @keyframes grow { from { transform: scaleX(0); } }
 
   .hc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
-  .spec { margin: 0; display: grid; gap: 0; }
-  .row { display: grid; grid-template-columns: 112px 1fr; gap: var(--s4); padding: 14px 0; border-bottom: 1px solid var(--rule); }
-  .row:first-child { padding-top: 0; }
+  .tagline { font-family: var(--f-display); font-size: clamp(22px, 2.2vw, 28px); line-height: 1.2; letter-spacing: -.01em; }
+  .intro { margin: var(--s3) 0 var(--s5); color: var(--muted); font-size: 16px; max-width: 52ch; }
+  .spec { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+  .row { display: grid; grid-template-columns: 96px 1fr; gap: var(--s4); padding: 14px 0; border-bottom: 1px solid var(--rule); }
   .js .row { animation: fadeup 520ms var(--ease-out) both; }
-  .js .row:nth-child(2) { animation-delay: 60ms; } .js .row:nth-child(3) { animation-delay: 120ms; } .js .row:nth-child(4) { animation-delay: 180ms; }
+  .js .row:nth-child(2) { animation-delay: 60ms; } .js .row:nth-child(3) { animation-delay: 120ms; }
   @keyframes fadeup { from { opacity: 0; transform: translateY(8px); } }
   dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
-  dd { margin: 0; font-size: 16.5px; }
+  dd { margin: 0; font-size: 15.5px; }
   dd ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
   dd li { display: flex; align-items: center; gap: 10px; }
   dd p + p { margin-top: 8px; }
-  .deg { color: var(--ink); } .school { color: var(--muted); }
-  .actions { margin-top: var(--s6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+  .deg { color: var(--ink); } .school { color: var(--muted); font-size: 14px; }
+  .actions { margin-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
   .actions .links { display: inline-flex; gap: var(--s4); margin-left: var(--s2); }
 
   .frame { display: grid; gap: var(--s3); }
   .js .frame { animation: fadeup 620ms 160ms var(--ease-out) both; }
+  .frame-label { margin-bottom: -4px; }
   .tabs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--rule); }
   .tab { display: flex; align-items: baseline; gap: 10px; padding: 10px 4px 12px; border: 0; background: none; cursor: pointer; text-align: left; color: var(--muted); transition: color var(--dur-small); }
   .tab .num { font-size: 11px; }
@@ -159,25 +161,21 @@ import ProofStrip from './ProofStrip.astro';
   .pmedia { position: relative; display: block; border-radius: var(--radius-lg); }
   .pmedia :global(.media) { aspect-ratio: 16 / 10; border-radius: var(--radius-lg); box-shadow: var(--shadow); transition: box-shadow var(--dur-medium), transform var(--dur-medium) var(--ease-out); }
   .pmedia:hover :global(.media) { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
-  .pthumb { position: absolute; left: -18px; bottom: -18px; width: 30%; z-index: 3; }
-  .pthumb :global(.media) { aspect-ratio: 16 / 10; border-radius: var(--radius); box-shadow: var(--shadow-lift); }
   .pcap { display: flex; justify-content: space-between; gap: var(--s5); align-items: start; padding-top: var(--s3); }
   .pone { font-size: 16.5px; max-width: 46ch; }
   .pmeta { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
   .pact { display: flex; gap: 8px; flex: none; }
-  .all { justify-self: start; margin-top: var(--s2); font-size: 14.5px; }
   .proof-row { margin-top: clamp(28px, 4vw, 48px); }
 
   @media (max-width: 1099px) {
     .hc-grid { grid-template-columns: 1fr; }
-    .pthumb { left: auto; right: 12px; bottom: 12px; width: 26%; }
   }
   @media (max-width: 767px) {
     .row { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
-    dd { font-size: 15.5px; }
+    dd { font-size: 15px; }
     .tab { flex-direction: column; gap: 0; padding: 8px 2px 10px; }
-    .tab .tname { font-size: 18px; }
-    .pthumb { display: none; }
+    .tab .tname { font-size: 15px; line-height: 1.15; }
+    .tab .num { display: none; }
     .pcap { flex-direction: column; gap: var(--s3); }
     .actions .btn { flex: 1 1 140px; justify-content: center; height: 48px; }
     .actions .links { width: 100%; margin: var(--s2) 0 0; }

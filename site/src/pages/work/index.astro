@@ -1,0 +1,22 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Explore from '../../components/Explore.astro';
+import ProjectData from '../../components/ProjectData.astro';
+import DetailSheet from '../../components/DetailSheet.astro';
+import { byRank, prominent } from '../../data/projects';
+---
+<Layout title="Work: projects, hackathon builds and research by Jack Sangster" description={`${byRank.length} projects across applied AI, scientific computing and quantitative modelling, with ${prominent.length} written-up case studies.`} path="/work/">
+  <ProjectData />
+  <header class="wrap ph">
+    <h1>Work</h1>
+    <p class="lede">{byRank.length} projects across AI and software, science and research, and finance and decision systems. Team projects say so; prototypes are labelled as prototypes. {prominent.length} have full case studies; the rest open a short summary.</p>
+  </header>
+  <Explore />
+  <DetailSheet />
+</Layout>
+
+<style>
+  .ph { padding-top: clamp(24px, 4vw, 48px); display: grid; gap: var(--s4); }
+  h1 { font-family: var(--f-display); font-size: clamp(48px, 7vw, 96px); line-height: .95; letter-spacing: -.025em; }
+  .lede { font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); max-width: 64ch; }
+</style>

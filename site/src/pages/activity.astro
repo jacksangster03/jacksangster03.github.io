@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ActivityCard from '../components/ActivityCard.astro';
+import { recent } from '../data/activity';
+
+const years = [...new Set(recent.map((a) => a.sort.slice(0, 4)))];
+---
+<Layout title="Activity: competitions, hackathons and events" description="Competition results, hackathon builds and programme events, with photographs and links to the original posts where available." path="/activity/">
+  <header class="wrap ph">
+    <h1>Activity</h1>
+    <p class="lede">Competitions, hackathons and programme events, newest first. Results are as announced by the organisers; photos are from the events. Links to the original LinkedIn posts appear where they have been verified.</p>
+  </header>
+  <div class="wrap">
+    {years.map((y) => (
+      <section class="year" aria-labelledby={`y-${y}`}>
+        <h2 id={`y-${y}`} class="y mono">{y}</h2>
+        <div class="list">
+          {recent.filter((a) => a.sort.startsWith(y)).map((a, i) => <ActivityCard item={a} eager={i === 0 && y === years[0]} />)}
+        </div>
+      </section>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .ph { padding-top: clamp(24px, 4vw, 48px); display: grid; gap: var(--s4); }
+  h1 { font-family: var(--f-display); font-size: clamp(48px, 7vw, 96px); line-height: .95; letter-spacing: -.025em; }
+  .lede { font-size: clamp(16px, 1.5vw, 19px); color: var(--muted); max-width: 64ch; }
+  .year { padding-top: clamp(32px, 5vw, 56px); display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  .y { font-size: 13px; color: var(--muted); position: sticky; top: 72px; padding-top: var(--s6); }
+  .list { display: grid; }
+  @media (max-width: 767px) { .year { grid-template-columns: 1fr; gap: 0; } .y { position: static; padding-top: 0; } }
+</style>

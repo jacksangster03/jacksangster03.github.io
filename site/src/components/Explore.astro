@@ -6,11 +6,11 @@ const cats: (Category | 'all')[] = ['all', 'ai', 'science', 'finance'];
 const count = (c: Category | 'all') => (c === 'all' ? byRank.length : byRank.filter((p) => p.categories.includes(c)).length);
 const comp = byRank.filter((p) => p.competition).length;
 ---
-<section id="explore" class="section explore" aria-labelledby="explore-h">
+<section id="explore" class="section explore" aria-labelledby="explore-h" style="padding-top: var(--s6)">
   <div class="wrap">
     <div class="section-head">
-      <h2 id="explore-h">Explore all work</h2>
-      <p>Every project carries one or more domain tags. Filter by domain, or show only competition builds.</p>
+      <h2 id="explore-h" class="sr-only">All projects</h2>
+      <p>Filter by domain, or show only competition builds. Shareable: the filter is in the URL.</p>
     </div>
 
     <div class="controls" data-controls>
@@ -77,7 +77,7 @@ const comp = byRank.filter((p) => p.competition).length;
     const h = new URLSearchParams();
     if (cat !== 'all') h.set('domain', cat);
     if (comp) h.set('competition', '1');
-    history.replaceState(null, '', h.toString() ? `#explore?${h}` : location.pathname + (location.hash.startsWith('#explore') ? '#explore' : location.hash));
+    history.replaceState(null, '', h.toString() ? `${location.pathname}?${h}` : location.pathname);
   }
   function update(fn: () => void) {
     const d = document as Document & { startViewTransition?: (cb: () => void) => unknown };
@@ -87,9 +87,12 @@ const comp = byRank.filter((p) => p.competition).length;
   segs.forEach((s) => s.addEventListener('click', () => update(() => { cat = s.dataset.cat!; })));
   compBtn?.addEventListener('click', () => update(() => { comp = !comp; }));
 
-  // Restore state from the URL (e.g. a shared filtered link).
-  const m = location.hash.match(/^#explore\?(.*)$/);
-  if (m) { const p = new URLSearchParams(m[1]); cat = p.get('domain') ?? 'all'; comp = p.get('competition') === '1'; apply(); document.getElementById('explore')?.scrollIntoView(); }
+  // Restore state from the URL (e.g. a shared filtered link or the breadcrumb on a case study).
+  const q = new URLSearchParams(location.search);
+  if (q.has('domain') || q.has('competition')) { cat = ['ai', 'science', 'finance'].includes(q.get('domain') ?? '') ? q.get('domain')! : 'all'; comp = q.get('competition') === '1'; apply(); }
+  // ?project=<slug> opens that project's summary sheet (used for archive-tier projects without a case study).
+  const want = q.get('project');
+  if (want) { const b = document.querySelector<HTMLElement>(`[data-details="${CSS.escape(want)}"]`); if (b) setTimeout(() => { b.scrollIntoView({ block: 'center' }); b.click(); }, 0); }
 </script>
 
 <style>
