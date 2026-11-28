@@ -65,7 +65,8 @@ const MESH = (() => {
     for (const [a, b, d] of hm.f) { const A = hm.v[a], B = hm.v[b], D = hm.v[d]; const nx = (B[1] - A[1]) * (D[2] - A[2]) - (B[2] - A[2]) * (D[1] - A[1]), ny = (B[2] - A[2]) * (D[0] - A[0]) - (B[0] - A[0]) * (D[2] - A[2]), nz = (B[0] - A[0]) * (D[1] - A[1]) - (B[1] - A[1]) * (D[0] - A[0]); vote += Math.sign(nx * ((A[0] + B[0] + D[0]) / 3 - cen[0]) + ny * ((A[1] + B[1] + D[1]) / 3 - cen[1]) + nz * ((A[2] + B[2] + D[2]) / 3 - cen[2])); }
     for (const [a, b, d] of hm.f) { if (vote < 0) F.push(base + a, base + d, base + b); else F.push(base + a, base + b, base + d); SU.push((hm.sulc[a] + hm.sulc[b] + hm.sulc[d]) / 3); }
   }
-  return { V: Float32Array.from(V), F: Uint16Array.from(F), SU: Float32Array.from(SU), nF: F.length / 3, nV: V.length / 3 };
+  // fsaverage4 as shipped (10.7k faces): one subdivision level looked smoother but halved the frame rate to 15 fps
+  return { V: Float32Array.from(V), F: Uint32Array.from(F), SU: Float32Array.from(SU), nF: F.length / 3, nV: V.length / 3 };
 })();
 const SMOOTH = (() => {
   const out: ({ p: V3; ss: string; res: number; k: number } | null)[] = [];
@@ -152,7 +153,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     VN.fill(0);
     for (let f = 0; f < MESH.nF; f++) { const a0 = MESH.F[f * 3] * 3, b0 = MESH.F[f * 3 + 1] * 3, d0 = MESH.F[f * 3 + 2] * 3; const ux = FV[b0] - FV[a0], uy = FV[b0 + 1] - FV[a0 + 1], uz = FV[b0 + 2] - FV[a0 + 2], vx = FV[d0] - FV[a0], vy = FV[d0 + 1] - FV[a0 + 1], vz = FV[d0 + 2] - FV[a0 + 2]; const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; for (const i of [a0, b0, d0]) { VN[i] += nx; VN[i + 1] += ny; VN[i + 2] += nz; } }
     for (let i = 0; i < MESH.nV; i++) { let nx = VN[i * 3], ny = VN[i * 3 + 1], nz = VN[i * 3 + 2]; const L = Math.hypot(nx, ny, nz) || 1; nx /= L; ny /= L; nz /= L; if (nz > 0) { nx = -nx; ny = -ny; nz = -nz; } VL[i] = Math.max(0, Math.min(1, 0.3 + 0.7 * (nx * -0.3 + ny * 0.42 + nz * -0.75))); }
-    ctx!.globalAlpha = a; ctx!.lineWidth = 0.8; ctx!.lineJoin = 'round';
+    ctx!.globalAlpha = a; ctx!.lineWidth = 0.6; ctx!.lineJoin = 'round';
     for (const f of vis) {
       const a0 = MESH.F[f * 3] * 3, b0 = MESH.F[f * 3 + 1] * 3, d0 = MESH.F[f * 3 + 2] * 3;
       const lit = (VL[a0 / 3] + VL[b0 / 3] + VL[d0 / 3]) / 3; const sul = Math.max(0, Math.min(1, (MESH.SU[f] + 0.5) / 1.5));
