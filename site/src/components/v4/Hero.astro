@@ -10,7 +10,7 @@ import { SHAPES } from '../../scripts/hero-visual';
 
 interface Props { layout?: 'split' | 'canvas' | 'figure'; kicker?: string }
 const { layout = 'split', kicker = 'Science · AI · Finance' } = Astro.props;
-const lines = ['Reproducing papers until the numbers agree.', 'Teaching a camera to count reps.', 'Pricing deals a language model is not allowed to touch.', 'Finding molecules in their mass spectra.'];
+const lines = ['Connecting science, computation and finance.', 'Exploring intelligence, from biology to machines.', 'Building and evaluating intelligent systems.', 'Building at the intersection of science and technology.'];
 ---
 <section class:list={['hero', layout]} data-hero aria-labelledby="hero-h">
   <div class="wrap hgrid">
@@ -52,11 +52,13 @@ const lines = ['Reproducing papers until the numbers agree.', 'Teaching a camera
 
 <style>
   .hero { position: relative; display: grid; align-content: center; overflow: hidden; }
-  .hero.split { min-height: 78svh; padding-block: clamp(8px, 2vw, 24px) 56px; }
+  .hero.split { min-height: 0; padding-block: clamp(16px, 3vw, 40px) clamp(28px, 4vw, 48px); }
   .hero.canvas { min-height: 85svh; padding-block: 0 56px; }
   .hero.figure { min-height: 62svh; padding-block: clamp(24px, 4vw, 48px) 40px; }
   .hgrid { display: grid; align-items: center; gap: clamp(16px, 3vw, 48px); }
-  .split .hgrid { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); }
+  .split .hgrid { align-items: start; }
+  .split .hcopy { padding-top: clamp(24px, 8vh, 96px); }
+  .split .hgrid { grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); }
   .figure .hgrid { grid-template-columns: minmax(0, 7fr) minmax(0, 9fr); }
   .figure .hvis { order: -1; }
   .canvas .hgrid { grid-template-columns: 1fr; justify-items: center; text-align: center; position: relative; }
@@ -66,11 +68,11 @@ const lines = ['Reproducing papers until the numbers agree.', 'Teaching a camera
   .canvas .hvis .vcap { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); }
   .hcopy { display: grid; gap: var(--s4); max-width: 640px; }
   .hk { margin-bottom: var(--s2); }
-  .h-display { font-size: clamp(48px, 6.6vw, 92px); }
+  .h-display { font-size: clamp(56px, 7.8vw, 112px); }
   .canvas .h-display { font-size: clamp(56px, 8.4vw, 124px); }
   .figure .h-display { font-size: clamp(40px, 5vw, 68px); }
-  .h-display .mask { line-height: 1; padding-bottom: .06em; margin-bottom: -.06em; }
-  .typed { font-family: var(--f-display); font-weight: 500; font-size: clamp(19px, 1.9vw, 25px); letter-spacing: -.02em; color: var(--muted); min-height: 1.4em; line-height: 1.4; }
+  .h-display .mask { line-height: 1.02; padding-bottom: .2em; margin-bottom: -.2em; padding-right: .1em; }
+  .typed { font-family: var(--f-display); font-weight: 500; font-size: clamp(19px, 1.9vw, 25px); letter-spacing: -.02em; color: var(--muted); min-height: 1.5em; line-height: 1.4; padding-bottom: .25em; margin-bottom: -.25em; }
   .typed > span { display: inline-flex; align-items: baseline; }
   .caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; background: var(--accent); transform: translateY(.12em); animation: blink 1s steps(2, start) infinite; }
   @keyframes blink { to { visibility: hidden; } }
@@ -79,14 +81,14 @@ const lines = ['Reproducing papers until the numbers agree.', 'Teaching a camera
   .canvas .hacts > span { justify-content: center; }
   .btn.ghost { border-color: transparent; color: var(--muted); } .btn.ghost:hover { color: var(--ink); background: var(--surface); }
   .hvis { margin: 0; position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; }
-  .hvis canvas { width: min(100%, 68vh); aspect-ratio: 1; display: block; }
+  .hvis canvas { width: min(100%, 66vh); aspect-ratio: 1; display: block; }
   .figure .hvis { border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); padding: var(--s3) var(--s4); gap: 2px; }
   .figure .hvis canvas { width: min(100%, 52vh); }
   .vcap { font-size: 13px; color: var(--muted); display: flex; gap: 10px; align-items: baseline; min-height: 1.4em; }
   .vcap .fig { font-family: var(--f-mono); font-size: 11.5px; color: var(--accent-ink); } .vcap .fig:empty { display: none; }
   .vcap [data-caption].swap { animation: fadeup 500ms var(--ease-expo); }
   .loss { font-size: 12px; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
-  .scroll { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: grid; justify-items: center; }
+  .scroll { display: none; position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: grid; justify-items: center; }
   .sline { width: 1px; height: 32px; background: linear-gradient(var(--accent), transparent); position: relative; overflow: hidden; }
   .sline::after { content: ''; position: absolute; inset: 0; background: var(--bg); animation: wipe 2.2s var(--ease-io) infinite; }
   @keyframes wipe { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
@@ -95,7 +97,7 @@ const lines = ['Reproducing papers until the numbers agree.', 'Teaching a camera
     .split .hgrid, .figure .hgrid { grid-template-columns: 1fr; gap: var(--s3); }
     .split .hvis, .figure .hvis { order: -1; } .hvis canvas, .figure .hvis canvas { width: min(100%, 300px); }
     .canvas .hcopy { padding: 12vh 0 6vh; } .canvas .hvis { opacity: .35; }
-    .hcopy { max-width: none; } .hacts > span .btn.primary { flex: 1 1 100%; justify-content: center; } .scroll { display: none; }
+    .hcopy { max-width: none; } .hacts > span .btn.primary { flex: 1 1 100%; justify-content: center; } .typed { min-height: 2.9em; }
   }
   @media (prefers-reduced-motion: reduce) { .caret, .sline::after { animation: none; } }
 </style>

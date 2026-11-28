@@ -12,9 +12,9 @@ const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'n
 <section class="section now" id="now" aria-labelledby="now-h">
   <div class="wrap ngrid">
     <div class="ncopy">
-      <p class="kicker mask"><span>Currently exploring</span></p>
-      <h2 id="now-h" class="h-section"><span class="mask"><span>Open notebooks.</span></span></h2>
-      <p class="lede" data-reveal>What is on the desk this month, and where the commits are going.</p>
+      <p class="kicker mask"><span>Now</span></p>
+      <h2 id="now-h" class="h-section"><span class="mask"><span>Current work.</span></span></h2>
+      <p class="lede" data-reveal>In progress this month.</p>
     </div>
     <ol class="entries" data-stagger>
       {inProgress.map((p) => (
@@ -29,7 +29,7 @@ const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'n
       ))}
       <li class="gh">
         <span class="when mono">GitHub</span>
-        <span class="what">Recent public activity: {own.map((e, i) => <><a href={`https://github.com/${e.repo}`} rel="noopener">{e.repo.split('/')[1]}</a> <span class="d">{fmt(e.last)}</span>{i < own.length - 1 ? ' · ' : ''}</>)}</span>
+        <span class="what repos">{own.map((e) => <a class="repo" href={`https://github.com/${e.repo}`} rel="noopener">{e.repo.split('/')[1]}<span class="d">{fmt(e.last)}</span></a>)}</span>
       </li>
     </ol>
   </div>
@@ -40,12 +40,14 @@ const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'n
   .ncopy { display: grid; gap: var(--s3); }
   .entries { border-top: 1px solid var(--rule); }
   .entries li { border-bottom: 1px solid var(--rule); }
-  .entries a, .entries .gh { display: grid; grid-template-columns: 9ch minmax(0, 1fr) auto 16px; gap: var(--s4); align-items: baseline; padding: 14px 0; text-decoration: none; }
+  .entries a, .entries .gh { display: grid; grid-template-columns: 9ch minmax(0, 1fr) auto 16px; gap: var(--s4); align-items: baseline; padding: 10px 0; text-decoration: none; }
   .entries .gh { grid-template-columns: 9ch minmax(0, 1fr); }
   .entries a:hover .arrow { transform: translateX(4px); color: var(--accent-ink); }
   .when { font-size: 12px; color: var(--muted); }
   .what { font-size: 15px; color: var(--muted); } .what b { color: var(--ink); font-weight: 600; margin-right: 6px; }
-  .what a { color: var(--accent-ink); text-decoration: none; font-weight: 500; } .what a:hover { text-decoration: underline; }
+  .repos { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+  .repo { display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap; color: var(--accent-ink); text-decoration: none; font-weight: 500; font-size: 14px; padding: 2px 10px; border: 1px solid var(--rule); border-radius: 999px; }
+  .repo:hover { border-color: var(--accent); }
   .d { font-family: var(--f-mono); font-size: 11px; color: var(--faint); }
   .num { font-size: 13px; color: var(--muted); white-space: nowrap; } .num b { font-family: var(--f-display); font-weight: 700; color: var(--ink); }
   .arrow { color: var(--muted); transition: transform var(--dur-small) var(--ease-out), color var(--dur-small); }

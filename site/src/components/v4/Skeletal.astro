@@ -3,7 +3,7 @@
 // Pure CSS animation (one keyframe set, GPU transforms), no JS loop. Hidden under reduced motion.
 import skel from '../../data/skeletal.json';
 interface Props { names?: (keyof typeof skel)[]; side?: 'left' | 'right'; opacity?: number; class?: string }
-const { names = ['glycine', 'tryptophan', 'tyrosine', 'cysteine'], side = 'right', opacity = 0.09, class: cls = '' } = Astro.props;
+const { names = ['glycine', 'tryptophan', 'tyrosine', 'cysteine'], side = 'right', opacity = 0.14, class: cls = '' } = Astro.props;
 const S = 22; // px per bond length
 function draw(name: keyof typeof skel) {
   const m = skel[name] as { atoms: { el: string; x: number; y: number }[]; bonds: number[][] };

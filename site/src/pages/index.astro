@@ -1,19 +1,125 @@
 ---
+// Home: exploration A as the foundation, with B's photograph, research strip and knowledge map,
+// and C's scientific illustrations. Copy kept plain.
 import LayoutV3 from '../layouts/LayoutV3.astro';
-import Hero from '../components/v3/Hero.astro';
-import About from '../components/v3/About.astro';
-import Selected from '../components/v3/Selected.astro';
-import Journey from '../components/v3/Journey.astro';
-import Milestones from '../components/v3/Milestones.astro';
+import Hero from '../components/v4/Hero.astro';
+import Showcase from '../components/v4/Showcase.astro';
+import Filmstrip from '../components/v4/Filmstrip.astro';
+import Now from '../components/v4/Now.astro';
+import Skeletal from '../components/v4/Skeletal.astro';
+import Krebs from '../components/v4/Krebs.astro';
+import Protein from '../components/v4/Protein.astro';
 import Map from '../components/v3/Map.astro';
-import { profile } from '../data/profile';
+import Icon from '../components/v2/Icon.astro';
+import ProjectData from '../components/ProjectData.astro';
+import DetailSheet from '../components/DetailSheet.astro';
+import { Image } from 'astro:assets';
+import portrait from '../assets/photos/jack-bryce-canyon.jpg';
+import { getProject, byRank } from '../data/projects';
+import { education, profile } from '../data/profile';
+import { recent } from '../data/activity';
 
+const show = ['memory-lab', 'evident', 'repmint', 'argo', 'tierra', 'seil', 'sentinel'].map(getProject);
+// Homepage strip: entries with a photograph or a linked project screenshot; the full archive is on /activity/.
+const strip = recent.filter((a) => a.photo || (a.project && getProject(a.project)?.shots?.length)).slice(0, 12);
+const steps = [...education].reverse();
+const areas = [
+  { key: 'science', title: 'Science', text: 'Molecules, neurons and experiments.' },
+  { key: 'ai', title: 'AI', text: 'Models, evaluated before they are believed.' },
+  { key: 'finance', title: 'Finance', text: 'Pricing, risk and decisions.' },
+].map((a) => ({ ...a, n: byRank.filter((p) => p.categories.includes(a.key as 'ai')).length }));
 ---
-<LayoutV3 title="Jack Sangster: science, computation and AI" description={profile.intro} path="/">
-  <Hero />
-  <About />
-  <Selected />
-  <Milestones />
-  <Journey />
-  <Map />
+<LayoutV3 title="Jack Sangster: science, AI and finance" description={profile.intro} path="/">
+  <ProjectData />
+  <div class="x">
+    <Hero layout="split" />
+
+    <section class="section areas" aria-label="Areas">
+      <div class="wrap">
+        <ul class="agrid" data-stagger>
+          {areas.map((a) => <li><a href={`/projects/?view=${a.key}`}><span class="at">{a.title}</span><span class="ax">{a.text}</span><span class="an mono">{a.n} projects <Icon name="arrow" size={14} class="arrow" /></span></a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section sw" id="projects-home" aria-labelledby="sw-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker mask"><span>Selected work</span></p>
+          <div class="row"><h2 id="sw-h" class="h-section"><span class="mask"><span>Things I've built.</span></span></h2><a class="tlink" href="/projects/" data-reveal>All {byRank.length} projects <Icon name="arrow" size={16} class="arrow" /></a></div>
+        </div>
+        <div data-reveal><Showcase projects={show} /></div>
+      </div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="ab-h">
+      <Skeletal side="right" opacity={0.13} />
+      <div class="wrap abgrid">
+        <div class="abcopy">
+          <p class="kicker mask"><span>About</span></p>
+          <h2 id="ab-h" class="h-section"><span class="mask"><span>From molecules</span></span><span class="mask"><span>to machines.</span></span></h2>
+          <p class="atext" data-reveal>Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. The common thread is machine learning applied to science, health and finance.</p>
+          <a class="tlink" href="/about/" data-reveal data-delay="1">Full background <Icon name="arrow" size={16} class="arrow" /></a>
+          <ol class="tl" data-stagger>
+            {steps.map((e, i) => <li><span class="tw mono">{e.when}</span><span class="td">{e.degree}</span><span class="ts">{e.faculty ?? e.school}{i === steps.length - 1 ? ' · in progress' : ''}</span></li>)}
+          </ol>
+        </div>
+        <figure class="photo" data-reveal><Image src={portrait} alt="Jack Sangster at Bryce Canyon" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 40vw" format="webp" quality={78} loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <section class="section act" id="milestones" aria-labelledby="ms-h">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker mask"><span>Activity and milestones</span></p>
+          <div class="row"><h2 id="ms-h" class="h-section"><span class="mask"><span>Competitions, hackathons, programmes.</span></span></h2><a class="tlink" href="/activity/" data-reveal>Full archive <Icon name="arrow" size={16} class="arrow" /></a></div>
+        </div>
+      </div>
+      <div class="wrap" data-reveal><Filmstrip items={strip} /></div>
+    </section>
+
+    <Now />
+
+    <section class="section tint research" id="research-strip" aria-labelledby="rs-h">
+      <Skeletal side="left" opacity={0.12} names={['tryptophan', 'cysteine']} />
+      <div class="wrap rsgrid">
+        <div class="rscopy">
+          <p class="kicker mask"><span>Research</span></p>
+          <h2 id="rs-h" class="h-section"><span class="mask"><span>Before the keyboard.</span></span></h2>
+          <p class="lede" data-reveal>Three years of wet-lab biochemistry before any of this. The enzyme on the right is the one I characterised in my final year.</p>
+          <a class="tlink" href="/research/" data-reveal>Research <Icon name="arrow" size={16} class="arrow" /></a>
+          <div data-reveal data-delay="1"><Krebs>The citric acid cycle, eight intermediates in order.</Krebs></div>
+        </div>
+        <div data-reveal><Protein>Human choline kinase beta, Cα trace from PDB 3FEG.</Protein></div>
+      </div>
+    </section>
+
+    <Map />
+  </div>
+  <DetailSheet />
 </LayoutV3>
+
+<style is:global>
+  .x .areas { padding-block: 0 clamp(36px, 4vw, 56px); }
+  .x .agrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .x .agrid li + li { border-left: 1px solid var(--rule); }
+  .x .agrid a { display: grid; gap: 4px; padding: var(--s4) var(--s4); text-decoration: none; transition: background-color var(--dur-small); }
+  .x .agrid a:hover { background: var(--surface); }
+  .x .at { font-family: var(--f-display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+  .x .ax { color: var(--muted); font-size: 14px; }
+  .x .an { font-size: 12px; color: var(--accent-ink); display: inline-flex; gap: 6px; align-items: center; margin-top: 2px; }
+  .x .about, .x .research { position: relative; }
+  .x .abgrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .x .abcopy { display: grid; gap: var(--s3); }
+  .x .atext { color: var(--muted); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.6; max-width: 52ch; }
+  .x .tl { margin-top: var(--s3); border-top: 1px solid var(--rule); }
+  .x .tl li { display: grid; grid-template-columns: 10ch minmax(0, 1fr); gap: 2px var(--s4); padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .x .tw { font-size: 12px; color: var(--muted); grid-row: 1 / span 2; padding-top: 3px; }
+  .x .td { font-family: var(--f-display); font-weight: 700; font-size: 16px; letter-spacing: -.015em; }
+  .x .ts { font-size: 13.5px; color: var(--muted); }
+  .x .photo { margin: 0; overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 5; max-width: 420px; justify-self: end; }
+  .x .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .x .rsgrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .x .rscopy { display: grid; gap: var(--s3); }
+  @media (max-width: 860px) { .x .agrid { grid-template-columns: 1fr; } .x .agrid li + li { border-left: 0; border-top: 1px solid var(--rule); } .x .abgrid, .x .rsgrid { grid-template-columns: 1fr; } .x .photo { justify-self: start; } }
+</style>

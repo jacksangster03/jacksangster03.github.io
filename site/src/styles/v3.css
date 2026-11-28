@@ -117,9 +117,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* Sections */
 section { position: relative; }
-.section { padding-block: clamp(72px, 10vw, 140px); }
+.section { padding-block: clamp(44px, 6vw, 80px); }
 .section.tint { background: var(--surface); }
-.section-head { display: grid; gap: 10px; margin-bottom: clamp(32px, 4vw, 56px); }
+.section-head { display: grid; gap: 8px; margin-bottom: clamp(20px, 3vw, 36px); }
 .section-head .row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s5); flex-wrap: wrap; }
 .section-head p.lede { max-width: 52ch; }
 
@@ -131,8 +131,8 @@ section { position: relative; }
 .js [data-reveal][data-delay='3'] { transition-delay: 240ms; }
 .js [data-reveal][data-delay='4'] { transition-delay: 320ms; }
 /* Masked text reveal */
-.mask { display: block; overflow: hidden; }
-.mask > span { display: block; transform: translateY(110%); transition: transform 900ms var(--ease-expo); }
+.mask { display: block; overflow: hidden; padding-bottom: .18em; margin-bottom: -.18em; }
+.mask > span { display: block; transform: translateY(115%); transition: transform 900ms var(--ease-expo); }
 .js .in > .mask > span, .js .mask.in > span { transform: none; }
 .js [data-reveal].mask { opacity: 1; transform: none; }
 /* Staggered children */

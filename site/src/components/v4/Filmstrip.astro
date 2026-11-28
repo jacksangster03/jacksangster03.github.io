@@ -73,7 +73,7 @@ const rows = items.map((a) => { const shot = !a.photo ? shotFor(a.project) : und
 <style>
   .fs { position: relative; overflow: hidden; margin-inline: calc(-1 * var(--margin)); padding-inline: var(--margin); }
   .strip { display: flex; gap: var(--s4); align-items: start; transition: transform 700ms var(--ease-expo); will-change: transform; padding-left: 50%; }
-  .frame { flex: 0 0 min(620px, 86vw); opacity: .5; transform: scale(.96); transition: opacity 500ms, transform 600ms var(--ease-expo); }
+  .frame { flex: 0 0 min(620px, 86vw); opacity: .62; transform: scale(.96); transition: opacity 500ms, transform 600ms var(--ease-expo); }
   .frame.on { opacity: 1; transform: none; }
   .frame a { display: grid; gap: var(--s3); text-decoration: none; }
   .ph { display: block; overflow: hidden; border-radius: var(--radius-lg); background: var(--media-bg); aspect-ratio: 3 / 2; }

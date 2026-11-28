@@ -30,19 +30,32 @@ function finalize(pts: V3[], size: Float32Array, tint: Uint8Array, lines: [numbe
 }
 
 function brainShape(n: number, rand: () => number): Shape {
-  const pts: V3[] = []; const cerebellum = Math.floor(n * 0.12);
-  while (pts.length < n - cerebellum) {
-    const side = pts.length % 2 === 0 ? 1 : -1;
+  // Lateral anatomy: cerebrum longer front to back than it is wide, temporal lobes bulging low and
+  // lateral, frontal pole sloping down, occipital taper, flat underside, a narrow longitudinal fissure,
+  // gyri running roughly front to back, cerebellum tucked behind and below, a short brainstem.
+  const pts: V3[] = [];
+  const cerebellum = Math.floor(n * 0.11), stem = Math.floor(n * 0.025);
+  while (pts.length < n - cerebellum - stem) {
     const u = rand() * 2 - 1, phi = rand() * TAU, r = Math.sqrt(1 - u * u);
-    let x = r * Math.cos(phi), y = u, z = r * Math.sin(phi);
-    const g = Math.sin(9 * phi + 3 * u * Math.PI) * Math.cos(5 * u * Math.PI + 0.6 * phi) + 0.35 * Math.sin(17 * phi + 2 * u);
-    if (g < -0.45 && rand() > 0.2) continue;
-    const w = 1 + 0.05 * g; x *= 0.5 * w; y *= 0.64 * w; z *= 0.86 * w;
-    if (y < -0.12) y = -0.12 + (y + 0.12) * 0.68; if (z < -0.3) y -= (-(z + 0.3)) * 0.22; if (z > 0.45) y += (z - 0.45) * 0.1;
-    if (side * x < 0.08) x = side * (0.08 + Math.abs(x) * 0.3);
-    pts.push([x + side * 0.25, y, z]);
+    let x = r * Math.cos(phi) * 0.56, y = u * 0.62, z = r * Math.sin(phi) * 0.92;
+    const side = x >= 0 ? 1 : -1, ax = Math.abs(x);
+    if (y < -0.05 && z > -0.35 && z < 0.45) { x *= 1 + 0.28 * -y; y -= 0.1 * -y; }
+    if (z > 0.5) y -= (z - 0.5) * 0.18;
+    if (z < -0.45) { y -= (-z - 0.45) * 0.45; x *= 0.85; }
+    if (y < -0.3) y = -0.3 + (y + 0.3) * 0.45;
+    if (y < -0.1 && z < -0.15) continue;
+    if (ax < 0.06) { x = side * (0.06 + ax * 0.2); if (y > 0.15) y -= 0.06; }
+    const g = Math.sin(11 * z + 2 * Math.sin(3 * y) + side * 0.7) * Math.cos(6 * y + 1.5 * z) + 0.3 * Math.sin(19 * z - 4 * y);
+    if (g < -0.5 && rand() > 0.22) continue;
+    pts.push([x, y, z]);
   }
-  for (let i = 0; i < cerebellum; i++) { const u = rand() * 2 - 1, phi = rand() * TAU, r = Math.sqrt(1 - u * u), w = 1 + 0.06 * Math.sin(14 * phi); pts.push([r * Math.cos(phi) * 0.34 * w, u * 0.19 - 0.42, r * Math.sin(phi) * 0.24 * w - 0.5]); }
+  for (let i = 0; i < cerebellum; i++) {
+    const u = rand() * 2 - 1, phi = rand() * TAU, r = Math.sqrt(1 - u * u);
+    const y = u * 0.2;
+    if (Math.sin(34 * y) < -0.55 && rand() > 0.3) { i--; continue; }
+    pts.push([r * Math.cos(phi) * 0.38, y - 0.44, r * Math.sin(phi) * 0.27 - 0.5]);
+  }
+  for (let i = 0; i < stem; i++) { const t = rand(), a = rand() * TAU, rr = 0.075 * Math.sqrt(rand()); pts.push([Math.cos(a) * rr, -0.3 - t * 0.42, -0.12 - t * 0.12 + Math.sin(a) * rr]); }
   const lines: [number, number][] = [];
   for (let s = 0; s < 420; s++) { const i = Math.floor((s / 420) * n); let best = -1, bd = 1e9; for (let j = 0; j < n; j += 2) { if (j === i) continue; const d = (pts[i][0] - pts[j][0]) ** 2 + (pts[i][1] - pts[j][1]) ** 2 + (pts[i][2] - pts[j][2]) ** 2; if (d < bd) { bd = d; best = j; } } if (best >= 0 && bd < 0.02) lines.push([i, best]); }
   return finalize(pts, new Float32Array(n).fill(1), new Uint8Array(n), lines);
@@ -128,7 +141,7 @@ export function mount(canvas: HTMLCanvasElement, opts: { accent: string; mint: s
   const delay = new Float32Array(N).map((_, i) => (((i * 2654435761) >>> 0) % 1000) / 1000);
 
   let w = 0, h = 0, cx = 0, cy = 0, scale = 1;
-  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.42; };
+  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5; };
   resize();
   const ro = new ResizeObserver(() => { resize(); if (reduce) drawStatic(); }); ro.observe(canvas);
 
@@ -161,8 +174,8 @@ export function mount(canvas: HTMLCanvasElement, opts: { accent: string; mint: s
   }
   function view(now: number) {
     const t = now / 1000; const spin = idx === 5 ? 0.3 : idx === 4 ? 0 : idx === 3 ? 0.6 : 1;
-    const ry = t * 0.13 * spin + (idx === 4 ? Math.sin(t * 0.4) * 0.5 : 0) + px * 0.4 + (idx === 5 ? 0.7 : 0);
-    const rx = (idx === 5 ? 0.62 : 0.2) + py * 0.2 + Math.sin(t * 0.45) * 0.04;
+    const ry = t * 0.11 * spin + (idx === 4 ? Math.sin(t * 0.4) * 0.5 : 0) + px * 0.4 + (idx === 5 ? 0.7 : 0) + (idx === 0 ? 1.1 : 0);
+    const rx = (idx === 5 ? 0.62 : idx === 0 ? 0.12 : 0.2) + py * 0.2 + Math.sin(t * 0.45) * 0.04;
     return { cy1: Math.cos(ry), sy1: Math.sin(ry), cx1: Math.cos(rx), sx1: Math.sin(rx), bob: Math.sin(t * 0.9) * 0.025 };
   }
   function projPt(p: V3, v: ReturnType<typeof view>): [number, number, number] {
