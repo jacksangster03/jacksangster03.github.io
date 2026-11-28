@@ -14,7 +14,7 @@
       "orientationAngle": 0,
       "orientationType": "landscape-primary"
     },
-    "timestamp": "2026-11-28T21:26:17.465Z",
+    "timestamp": "2026-11-28T23:10:27.895Z",
     "url": "http://localhost:4322/research/",
     "toolOptions": {
       "reporter": "v1"
@@ -349,22 +349,6 @@
         "description": "Ensure the autocomplete attribute is correct and suitable for the form field",
         "help": "autocomplete attribute must be used correctly",
         "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/autocomplete-valid?application=webdriverjs",
-        "nodes": []
-      },
-      {
-        "id": "avoid-inline-spacing",
-        "impact": null,
-        "tags": [
-          "cat.structure",
-          "wcag21aa",
-          "wcag1412",
-          "EN-301-549",
-          "EN-9.1.4.12",
-          "ACT"
-        ],
-        "description": "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
-        "help": "Inline text spacing must be adjustable with custom stylesheets",
-        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/avoid-inline-spacing?application=webdriverjs",
         "nodes": []
       },
       {
@@ -2813,6 +2797,55 @@
         ]
       },
       {
+        "id": "avoid-inline-spacing",
+        "impact": null,
+        "tags": [
+          "cat.structure",
+          "wcag21aa",
+          "wcag1412",
+          "EN-301-549",
+          "EN-9.1.4.12",
+          "ACT"
+        ],
+        "description": "Ensure that text spacing set through style attributes can be adjusted with custom stylesheets",
+        "help": "Inline text spacing must be adjustable with custom stylesheets",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/avoid-inline-spacing?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "important-letter-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-word-spacing",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+              },
+              {
+                "id": "important-line-height",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<li class=\"pc lg\" style=\"view-transition-name: p-memory-lab\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".pc"
+            ]
+          }
+        ]
+      },
+      {
         "id": "button-name",
         "impact": null,
         "tags": [
@@ -3013,7 +3046,7 @@
                 "data": null,
                 "relatedNodes": [
                   {
-                    "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Questions I keep coming back to.</span></span></h1>",
+                    "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Research</span></span></h1>",
                     "target": [
                       "h1"
                     ]
@@ -3043,7 +3076,7 @@
                     ]
                   },
                   {
-                    "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Before the keyboard</h2>",
+                    "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Scientific research</h2>",
                     "target": [
                       "#r-lab"
                     ]
@@ -3055,7 +3088,7 @@
                     ]
                   },
                   {
-                    "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+                    "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Contact</span></span></h2>",
                     "target": [
                       ".fh"
                     ]
@@ -3163,31 +3196,6 @@
               {
                 "id": "color-contrast",
                 "data": {
-                  "fgColor": "#0f6a48",
-                  "bgColor": "#fcfdfb",
-                  "contrastRatio": 6.48,
-                  "fontSize": "9.4pt (12.5px)",
-                  "fontWeight": "bold",
-                  "expectedContrastRatio": "4.5:1"
-                },
-                "relatedNodes": [],
-                "impact": "serious",
-                "message": "Element has sufficient color contrast of 6.48"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": null,
-            "html": "<span data-astro-cid-odi5jzfj=\"\">Research</span>",
-            "target": [
-              ".mask.in.kicker > span[data-astro-cid-odi5jzfj=\"\"]"
-            ]
-          },
-          {
-            "any": [
-              {
-                "id": "color-contrast",
-                "data": {
                   "fgColor": "#152d26",
                   "bgColor": "#fcfdfb",
                   "contrastRatio": 14.34,
@@ -3203,9 +3211,9 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<span data-astro-cid-odi5jzfj=\"\">Questions I keep coming back to.</span>",
+            "html": "<span data-astro-cid-odi5jzfj=\"\">Research</span>",
             "target": [
-              "h1 > .mask.in[data-astro-cid-odi5jzfj=\"\"] > span[data-astro-cid-odi5jzfj=\"\"]"
+              ".mask.in[data-astro-cid-odi5jzfj=\"\"] > span[data-astro-cid-odi5jzfj=\"\"]"
             ]
           },
           {
@@ -3263,24 +3271,174 @@
               {
                 "id": "color-contrast",
                 "data": {
-                  "fgColor": "#7fd8b0",
-                  "bgColor": "#0e2a22",
-                  "contrastRatio": 8.99,
+                  "fgColor": "#587067",
+                  "bgColor": "#ffffff",
+                  "contrastRatio": 5.34,
                   "fontSize": "9.4pt (12.5px)",
-                  "fontWeight": "bold",
+                  "fontWeight": "normal",
                   "expectedContrastRatio": "4.5:1"
                 },
                 "relatedNodes": [],
                 "impact": "serious",
-                "message": "Element has sufficient color contrast of 8.99"
+                "message": "Element has sufficient color contrast of 5.34"
               }
             ],
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<p class=\"kicker\">Contact</p>",
+            "html": "<span class=\"pc-kind\" data-astro-cid-xtn6co3x=\"\">Science, AI</span>",
             "target": [
-              ".fc > .kicker"
+              ".pc-kind"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#ffffff",
+                  "contrastRatio": 5.34,
+                  "fontSize": "9.4pt (12.5px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-meta\" data-astro-cid-xtn6co3x=\"\">Live · Nov 2026</span>",
+            "target": [
+              ".pc-meta"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#ffffff",
+                  "contrastRatio": 14.63,
+                  "fontSize": "14.3pt (19px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.63"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-title\" data-astro-cid-xtn6co3x=\"\">",
+            "target": [
+              ".pc-title"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#ffffff",
+                  "contrastRatio": 5.34,
+                  "fontSize": "10.5pt (14px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"pc-one\" data-astro-cid-xtn6co3x=\"\">Reproducible experiments on catastrophic forgetting, with an interactive results site.</span>",
+            "target": [
+              ".pc-one"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "16.5pt (22px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-odi5jzfj=\"\">Catastrophic forgetting, reproduced</h3>",
+            "target": [
+              ".aside > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p data-astro-cid-odi5jzfj=\"\">AI Memory Lab reruns the class-incremental split-MNIST experiments from van de Ven et al. across twenty seeds, stores every run and lets you compare fine-tuning, experience replay and joint training. The numbers land within 0.1 percentage points of the paper.</p>",
+            "target": [
+              ".aside > p"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/memory-lab/\" data-astro-cid-odi5jzfj=\"\">",
+            "target": [
+              ".tlink[href$=\"memory-lab/\"][data-astro-cid-odi5jzfj=\"\"]"
             ]
           },
           {
@@ -3575,7 +3733,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Before the keyboard</h2>",
+            "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Scientific research</h2>",
             "target": [
               "#r-lab"
             ]
@@ -3624,7 +3782,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Questions I keep coming back to.</span></span></h1>",
+            "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Research</span></span></h1>",
             "target": [
               "h1"
             ]
@@ -3714,7 +3872,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Before the keyboard</h2>",
+            "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Scientific research</h2>",
             "target": [
               "#r-lab"
             ]
@@ -3750,7 +3908,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Contact</span></span></h2>",
             "target": [
               ".fh"
             ]
@@ -3776,7 +3934,7 @@
                   "headingOrder": [
                     {
                       "ancestry": [
-                        "html > body > main:nth-child(3) > header:nth-child(2) > h1:nth-child(2)"
+                        "html > body > main:nth-child(3) > header:nth-child(2) > h1:nth-child(1)"
                       ],
                       "level": 1
                     },
@@ -3818,7 +3976,7 @@
                     },
                     {
                       "ancestry": [
-                        "html > body > footer:nth-child(4) > div:nth-child(1) > div:nth-child(1) > h2:nth-child(2)"
+                        "html > body > footer:nth-child(4) > div:nth-child(1) > div:nth-child(1) > h2:nth-child(1)"
                       ],
                       "level": 2
                     }
@@ -3832,7 +3990,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Questions I keep coming back to.</span></span></h1>",
+            "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Research</span></span></h1>",
             "target": [
               "h1"
             ]
@@ -3922,7 +4080,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Before the keyboard</h2>",
+            "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Scientific research</h2>",
             "target": [
               "#r-lab"
             ]
@@ -3958,7 +4116,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Contact</span></span></h2>",
             "target": [
               ".fh"
             ]
@@ -4512,7 +4670,7 @@
                 "id": "landmark-is-unique",
                 "data": {
                   "role": "region",
-                  "accessibleText": "before the keyboard"
+                  "accessibleText": "scientific research"
                 },
                 "relatedNodes": [],
                 "impact": "moderate",
@@ -4871,7 +5029,7 @@
               }
             ],
             "impact": null,
-            "html": "<ul class=\"lead\" data-stagger=\"\" data-astro-cid-odi5jzfj=\"\">",
+            "html": "<ul class=\"lead in\" data-stagger=\"\" data-astro-cid-odi5jzfj=\"\">",
             "target": [
               ".lead"
             ]
@@ -5345,7 +5503,7 @@
                 "data": null,
                 "relatedNodes": [
                   {
-                    "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Questions I keep coming back to.</span></span></h1>",
+                    "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Research</span></span></h1>",
                     "target": [
                       "h1"
                     ]
@@ -5612,47 +5770,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<p class=\"kicker mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Research</span></p>",
-            "target": [
-              ".mask.in.kicker"
-            ]
-          },
-          {
-            "any": [
-              {
-                "id": "region",
-                "data": {
-                  "isIframe": false
-                },
-                "relatedNodes": [],
-                "impact": "moderate",
-                "message": "All page content is contained by landmarks"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": null,
-            "html": "<span data-astro-cid-odi5jzfj=\"\">Research</span>",
-            "target": [
-              ".mask.in.kicker > span[data-astro-cid-odi5jzfj=\"\"]"
-            ]
-          },
-          {
-            "any": [
-              {
-                "id": "region",
-                "data": {
-                  "isIframe": false
-                },
-                "relatedNodes": [],
-                "impact": "moderate",
-                "message": "All page content is contained by landmarks"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": null,
-            "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Questions I keep coming back to.</span></span></h1>",
+            "html": "<h1 class=\"h-section\" data-astro-cid-odi5jzfj=\"\"><span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Research</span></span></h1>",
             "target": [
               "h1"
             ]
@@ -5672,9 +5790,9 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Questions I keep coming back to.</span></span>",
+            "html": "<span class=\"mask in\" data-astro-cid-odi5jzfj=\"\"><span data-astro-cid-odi5jzfj=\"\">Research</span></span>",
             "target": [
-              "h1 > .mask.in[data-astro-cid-odi5jzfj=\"\"]"
+              ".mask.in[data-astro-cid-odi5jzfj=\"\"]"
             ]
           },
           {
@@ -5692,9 +5810,9 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<span data-astro-cid-odi5jzfj=\"\">Questions I keep coming back to.</span>",
+            "html": "<span data-astro-cid-odi5jzfj=\"\">Research</span>",
             "target": [
-              "h1 > .mask.in[data-astro-cid-odi5jzfj=\"\"] > span[data-astro-cid-odi5jzfj=\"\"]"
+              ".mask.in[data-astro-cid-odi5jzfj=\"\"] > span[data-astro-cid-odi5jzfj=\"\"]"
             ]
           },
           {
@@ -5772,7 +5890,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<ul class=\"lead\" data-stagger=\"\" data-astro-cid-odi5jzfj=\"\">",
+            "html": "<ul class=\"lead in\" data-stagger=\"\" data-astro-cid-odi5jzfj=\"\">",
             "target": [
               ".lead"
             ]
@@ -7072,7 +7190,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Before the keyboard</h2>",
+            "html": "<h2 id=\"r-lab\" class=\"kicker\" data-reveal=\"\" data-astro-cid-odi5jzfj=\"\">Scientific research</h2>",
             "target": [
               "#r-lab"
             ]
@@ -7212,7 +7330,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<div class=\"fc\">",
+            "html": "<div class=\"fc\"> <h2 class=\"fh\"><span class=\"mask\"><span>Contact</span></span></h2> <p class=\"favail\">Open to applied AI, machine learning, scientific computing and software roles.</p> <a href=\"mailto:jacksangster.033@gmail.com\" class=\"email\">jacksangster.033@gmail.com</a> </div>",
             "target": [
               ".fc"
             ]
@@ -7232,27 +7350,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<p class=\"kicker\">Contact</p>",
-            "target": [
-              ".fc > .kicker"
-            ]
-          },
-          {
-            "any": [
-              {
-                "id": "region",
-                "data": {
-                  "isIframe": false
-                },
-                "relatedNodes": [],
-                "impact": "moderate",
-                "message": "All page content is contained by landmarks"
-              }
-            ],
-            "all": [],
-            "none": [],
-            "impact": null,
-            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+            "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Contact</span></span></h2>",
             "target": [
               ".fh"
             ]
@@ -7272,7 +7370,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<span class=\"mask\"><span>Let's talk.</span></span>",
+            "html": "<span class=\"mask\"><span>Contact</span></span>",
             "target": [
               ".fh > .mask"
             ]
@@ -7292,7 +7390,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<span>Let's talk.</span>",
+            "html": "<span>Contact</span>",
             "target": [
               ".fh > .mask > span"
             ]
@@ -7312,7 +7410,7 @@
             "all": [],
             "none": [],
             "impact": null,
-            "html": "<p class=\"favail\">Open to applied AI, machine learning, scientific computing and software roles. Madrid first, then the UK and remote.</p>",
+            "html": "<p class=\"favail\">Open to applied AI, machine learning, scientific computing and software roles.</p>",
             "target": [
               ".favail"
             ]
@@ -7552,7 +7650,7 @@
             "all": [],
             "none": [],
             "impact": "serious",
-            "html": "<span>Let's talk.</span>",
+            "html": "<span>Contact</span>",
             "target": [
               ".fh > .mask > span"
             ],
@@ -7577,7 +7675,7 @@
             "all": [],
             "none": [],
             "impact": "serious",
-            "html": "<p class=\"favail\">Open to applied AI, machine learning, scientific computing and software roles. Madrid first, then the UK and remote.</p>",
+            "html": "<p class=\"favail\">Open to applied AI, machine learning, scientific computing and software roles.</p>",
             "target": [
               ".favail"
             ],

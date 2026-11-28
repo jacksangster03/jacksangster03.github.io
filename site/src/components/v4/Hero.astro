@@ -25,9 +25,9 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
         <a class="btn ghost" href="#contact">Contact</a>
       </span></div>
     </div>
-    <figure class="hvis">
+    <figure class="hvis" data-hvis tabindex="0" role="img" aria-label={`Scientific object: ${SHAPES[0].caption}. Hover, tap or focus for details.`} aria-describedby="hero-tip">
       <canvas data-canvas aria-hidden="true"></canvas>
-      <figcaption class="vcap"><span class="fig">{layout === 'figure' ? 'Fig. 1' : ''}</span> <span data-caption aria-live="polite">{SHAPES[0].caption}</span><span class="loss mono" data-loss hidden></span></figcaption>
+      <div class="tip" id="hero-tip" role="tooltip" data-tip hidden><b data-tip-title>{SHAPES[0].caption}</b><span data-tip-detail>{SHAPES[0].detail}</span><span class="loss mono" data-loss hidden></span></div>
     </figure>
   </div>
   <a class="scroll" href="#next" aria-label="Scroll"><span class="sline"></span></a>
@@ -37,10 +37,12 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   import { mount, SHAPES } from '../../scripts/hero-visual';
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const canvas = hero?.querySelector<HTMLCanvasElement>('[data-canvas]');
-  const cap = hero?.querySelector<HTMLElement>('[data-caption]'), lossEl = hero?.querySelector<HTMLElement>('[data-loss]');
-  const colours = () => { const cs = getComputedStyle(document.documentElement); const dark = document.documentElement.dataset.theme === 'dark'; return { accent: cs.getPropertyValue('--accent').trim(), mint: cs.getPropertyValue('--mint').trim(), deep: dark ? '#1f5a44' : '#0e2a22', dark }; };
+  const fig = hero?.querySelector<HTMLElement>('[data-hvis]'), tip = hero?.querySelector<HTMLElement>('[data-tip]'), tipT = hero?.querySelector<HTMLElement>('[data-tip-title]'), tipD = hero?.querySelector<HTMLElement>('[data-tip-detail]'), lossEl = hero?.querySelector<HTMLElement>('[data-loss]');
+  const colours = () => { const cs = getComputedStyle(document.documentElement); const g = (k: string) => cs.getPropertyValue(k).trim(); const dark = document.documentElement.dataset.theme === 'dark'; return { accent: g('--accent'), mint: dark ? '#d7f5e6' : '#cfe9da', deep: dark ? '#2f7d5f' : '#0f5c40', sage: dark ? '#7fa894' : '#9bbfae', pale: dark ? '#1d4a3c' : '#e4efe8', white: dark ? '#f2f7f4' : '#ffffff', slate: dark ? '#9fb3bb' : '#5c6f78', bg: g('--bg'), ink: g('--ink'), dark }; };
   let handle = canvas ? mount(canvas, colours()) : null;
-  const wire = () => { handle?.onChange((i) => { if (cap) { cap.classList.remove('swap'); void cap.offsetWidth; cap.textContent = SHAPES[i].caption; cap.classList.add('swap'); } if (lossEl) lossEl.hidden = i !== 5; }); handle?.onLoss((v) => { if (!lossEl) return; if (v === null) { lossEl.hidden = true; return; } lossEl.hidden = false; lossEl.textContent = `loss ${(v + 0.5).toFixed(3)}`; }); };
+  const wire = () => { handle?.onChange((i) => { if (tipT) tipT.textContent = SHAPES[i].caption; if (tipD) tipD.textContent = SHAPES[i].detail; fig?.setAttribute('aria-label', `Scientific object: ${SHAPES[i].caption}. Hover, tap or focus for details.`); if (lossEl) lossEl.hidden = i !== 5; }); handle?.onLoss((v) => { if (lossEl && v !== null) lossEl.textContent = `loss ${v.toFixed(3)}`; }); };
+  // details on demand: hover, keyboard focus, or a tap on touch screens; Escape closes
+  if (fig && tip) { const show = (on: boolean) => { tip.hidden = !on; }; let pinned = false; fig.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(true); }); fig.addEventListener('pointerleave', () => { if (!pinned) show(false); }); fig.addEventListener('focus', () => show(true)); fig.addEventListener('blur', () => { pinned = false; show(false); }); fig.addEventListener('click', (e) => { if ((e as PointerEvent).pointerType === 'touch' || matchMedia('(hover: none)').matches) { pinned = !pinned; show(pinned); } }); fig.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = false; show(false); } }); }
   wire();
   addEventListener('themechange', () => { if (!canvas || !handle) return; handle.dispose(); handle = mount(canvas, colours()); wire(); });
   const el = document.querySelector<HTMLElement>('[data-typed]'); const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -65,7 +67,6 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   .canvas .hvis { position: absolute; inset: -6% 0 0; width: 100%; height: 112%; z-index: 0; opacity: .55; pointer-events: none; }
   .canvas .hvis canvas { width: 100%; height: 100%; aspect-ratio: auto; }
   .canvas .hcopy { position: relative; z-index: 1; justify-items: center; padding: 22vh 0 10vh; }
-  .canvas .hvis .vcap { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); }
   .hcopy { display: grid; gap: var(--s4); max-width: 640px; }
   .hk { margin-bottom: var(--s2); }
   .h-display { font-size: clamp(56px, 7.8vw, 112px); }
@@ -84,11 +85,10 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   .hvis canvas { width: min(100%, 74vh); aspect-ratio: 1; display: block; }
   .figure .hvis { border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); padding: var(--s3) var(--s4); gap: 2px; }
   .figure .hvis canvas { width: min(100%, 52vh); }
-  .vcap { position: absolute; left: 8%; bottom: 10%; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); display: flex; gap: 10px; align-items: center; min-height: 1.4em; padding-left: 22px; }
-  .vcap::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; height: 1px; background: var(--accent); }
-  .split .hvis { padding-bottom: 28px; }
-  .vcap .fig { font-family: var(--f-mono); font-size: 11.5px; color: var(--accent-ink); } .vcap .fig:empty { display: none; }
-  .vcap [data-caption].swap { animation: fadeup 500ms var(--ease-expo); }
+  .hvis:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; border-radius: 12px; }
+  .tip { position: absolute; left: 8%; bottom: 8%; max-width: 34ch; display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 10px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); font-size: 13px; line-height: 1.45; color: var(--muted); box-shadow: 0 6px 24px -12px rgba(0,0,0,.25); animation: fadeup 220ms var(--ease-expo); pointer-events: none; }
+  .tip b { font-family: var(--f-display); font-size: 13.5px; color: var(--ink); }
+  .tip .loss { font-size: 11.5px; color: var(--accent-ink); }
   .loss { font-size: 12px; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
   .scroll { display: none; position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); display: grid; justify-items: center; }
   .sline { width: 1px; height: 32px; background: linear-gradient(var(--accent), transparent); position: relative; overflow: hidden; }

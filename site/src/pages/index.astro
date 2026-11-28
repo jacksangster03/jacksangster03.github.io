@@ -84,13 +84,13 @@ const areas = [
           <h2 id="rs-h" class="h-section"><span class="mask"><span>Scientific research</span></span></h2>
           <p class="rsorg mono" data-reveal>Imperial College London · final-year project</p>
           <p class="lede" data-reveal>Functional characterisation of the human choline kinase β Q328R variant: site-directed mutagenesis, protein purification and coupled enzyme kinetics.</p>
-          <p class="atext" data-reveal data-delay="1">The same structural and kinetic thinking now goes into molecular machine learning: structure identification from mass spectra, toxicity prediction and chemical language models.</p>
+          <p class="atext" data-reveal data-delay="1">My current research interests include molecular structure identification, toxicity prediction and chemical language models.</p>
           <a class="tlink" href="/research/" data-reveal data-delay="1">Research details <Icon name="arrow" size={16} class="arrow" /></a>
         </div>
-        <figure class="chkb" data-reveal>
-          <Image class="theme-light-only" src={chkbLight} alt="Cartoon representation of human choline kinase beta, PDB 3FEG: alpha helices, beta sheets and loops" widths={[520, 900]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={80} loading="lazy" />
+        <figure class="chkb" data-reveal data-chkb tabindex="0" aria-describedby="chkb-tip">
+          <Image class="theme-light-only" src={chkbLight} alt="Cartoon of human choline kinase beta, PDB 3FEG chain A: alpha helices, beta strands and loops" widths={[520, 900]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={80} loading="lazy" />
           <Image class="theme-dark-only" src={chkbDark} alt="" widths={[520, 900]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={80} loading="lazy" />
-          <figcaption>Human choline kinase β, PDB 3FEG, chain A. Cartoon rendered with PyMOL: helices, sheets and loops.</figcaption>
+          <div class="tip" id="chkb-tip" role="tooltip" hidden><b>Choline kinase β</b><span>Human CHKB, PDB 3FEG, chain A, 1.96 Å crystal structure. Cartoon: helices, strands and loops, rendered with PyMOL.</span></div>
         </figure>
       </div>
     </section>
@@ -99,6 +99,11 @@ const areas = [
   </div>
   <DetailSheet />
 </LayoutV3>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('[data-chkb]'), tip = fig?.querySelector<HTMLElement>('.tip');
+  if (fig && tip) { let pinned = false; const show = (on: boolean) => { tip.hidden = !on; }; fig.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(true); }); fig.addEventListener('pointerleave', () => { if (!pinned) show(false); }); fig.addEventListener('focus', () => show(true)); fig.addEventListener('blur', () => { pinned = false; show(false); }); fig.addEventListener('click', () => { if (matchMedia('(hover: none)').matches) { pinned = !pinned; show(pinned); } }); fig.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = false; show(false); } }); }
+</script>
 
 <style is:global>
   .x .areas { padding-block: 0 clamp(36px, 4vw, 56px); }
@@ -123,8 +128,10 @@ const areas = [
   .x .rsgrid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
   .x .rscopy { display: grid; gap: var(--s3); }
   .x .rsorg { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-ink); }
-  .x .chkb { margin: 0; display: grid; gap: 8px; justify-items: center; }
+  .x .chkb { margin: 0; position: relative; display: grid; justify-items: center; border-radius: 12px; }
+  .x .chkb:focus-visible { outline: 2px solid var(--focus); outline-offset: 6px; }
   .x .chkb img { width: 100%; max-width: 560px; height: auto; }
-  .x .chkb figcaption { font-size: 13px; color: var(--muted); text-align: center; max-width: 48ch; }
+  .x .tip { position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); max-width: 40ch; display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 10px; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(6px); font-size: 13px; line-height: 1.45; color: var(--muted); box-shadow: 0 6px 24px -12px rgba(0,0,0,.25); pointer-events: none; }
+  .x .tip b { font-family: var(--f-display); font-size: 13.5px; color: var(--ink); }
   @media (max-width: 860px) { .x .agrid { grid-template-columns: 1fr; } .x .agrid li + li { border-left: 0; border-top: 1px solid var(--rule); } .x .abgrid, .x .rsgrid { grid-template-columns: 1fr; } .x .photo { justify-self: start; } }
 </style>
