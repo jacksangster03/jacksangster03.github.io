@@ -345,9 +345,9 @@ export const projects: Project[] = [
     period: 'Nov 2026', status: 'In progress',
     stack: ['Python', 'SciPy', 'pandas', 'MapLibre'],
     metrics: [
-      { value: 'MILP', label: 'capacitated depot allocation' },
-      { value: '71', label: 'brief rules checked' },
-      { value: '5', label: 'depots modelled' },
+      { value: '2,210', label: 'buses on 232 lines, 2026–2035' },
+      { value: '71', label: 'brief rules mapped to outputs' },
+      { value: 'MILP', label: 'capacitated depot allocation, 5 depots' },
     ],
     highlights: [
       'Cohort stock-flow model of the fleet with a fleet-size invariant checked every year.',
