@@ -1,0 +1,5523 @@
+[
+  {
+    "testEngine": {
+      "name": "axe-core",
+      "version": "4.14.1"
+    },
+    "testRunner": {
+      "name": "axe"
+    },
+    "testEnvironment": {
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "windowWidth": 756,
+      "windowHeight": 413,
+      "orientationAngle": 0,
+      "orientationType": "landscape-primary"
+    },
+    "timestamp": "2026-11-28T20:42:30.885Z",
+    "url": "http://localhost:4322/activity/",
+    "toolOptions": {
+      "runOnly": {
+        "type": "tag",
+        "values": [
+          "wcag2a",
+          "wcag2aa"
+        ]
+      },
+      "reporter": "v1"
+    },
+    "inapplicable": [
+      {
+        "id": "area-alt",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag244",
+          "wcag412",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.2.4.4",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-1.1.2"
+        ],
+        "description": "Ensure <area> elements of image maps have alternative text",
+        "help": "Active <area> elements must have alternative text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/area-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-braille-equivalent",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2"
+        ],
+        "description": "Ensure aria-braillelabel and aria-brailleroledescription have a non-braille equivalent",
+        "help": "aria-braille attributes must have a non-braille equivalent",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-braille-equivalent?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-command-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.9.1"
+        ],
+        "description": "Ensure every ARIA button, link and menuitem has an accessible name",
+        "help": "ARIA commands must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-command-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-deprecated-role",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure elements do not use deprecated roles",
+        "help": "Deprecated ARIA roles must not be used",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-deprecated-role?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-input-field-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.1.1"
+        ],
+        "description": "Ensure every ARIA input field has an accessible name",
+        "help": "ARIA input fields must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-input-field-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-meter-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag111",
+          "EN-301-549",
+          "EN-9.1.1.1",
+          "RGAAv4",
+          "RGAA-11.1.1"
+        ],
+        "description": "Ensure every ARIA meter node has an accessible name",
+        "help": "ARIA meter nodes must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-meter-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-progressbar-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag111",
+          "EN-301-549",
+          "EN-9.1.1.1",
+          "RGAAv4",
+          "RGAA-11.1.1"
+        ],
+        "description": "Ensure every ARIA progressbar node has an accessible name",
+        "help": "ARIA progressbar nodes must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-progressbar-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-required-attr",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure elements with ARIA roles have all required ARIA attributes",
+        "help": "Required ARIA attributes must be provided",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-attr?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-required-children",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag131",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-9.3.1"
+        ],
+        "description": "Ensure elements with an ARIA role that require child roles contain them",
+        "help": "Certain ARIA roles must contain particular children",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-children?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-required-parent",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag131",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-9.3.1"
+        ],
+        "description": "Ensure elements with an ARIA role that require parent roles are contained by them",
+        "help": "Certain ARIA roles must be contained by particular parents",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-required-parent?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-roles",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure all elements with a role attribute use a valid value",
+        "help": "ARIA roles used must conform to valid values",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-roles?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-tab-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure every ARIA tab node has an accessible name",
+        "help": "ARIA tab nodes must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-tab-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-toggle-field-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure every ARIA toggle field has an accessible name",
+        "help": "ARIA toggle fields must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-toggle-field-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "aria-tooltip-name",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2"
+        ],
+        "description": "Ensure every ARIA tooltip node has an accessible name",
+        "help": "ARIA tooltip nodes must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-tooltip-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "blink",
+        "impact": null,
+        "tags": [
+          "cat.time-and-media",
+          "wcag2a",
+          "wcag222",
+          "section508",
+          "section508.22.j",
+          "TTv5",
+          "TT2.b",
+          "EN-301-549",
+          "EN-9.2.2.2",
+          "RGAAv4",
+          "RGAA-13.8.1"
+        ],
+        "description": "Ensure <blink> elements are not used",
+        "help": "<blink> elements are deprecated and must not be used",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/blink?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "definition-list",
+        "impact": null,
+        "tags": [
+          "cat.structure",
+          "wcag2a",
+          "wcag131",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-9.3.3"
+        ],
+        "description": "Ensure <dl> elements are structured correctly",
+        "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/definition-list?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "dlitem",
+        "impact": null,
+        "tags": [
+          "cat.structure",
+          "wcag2a",
+          "wcag131",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-9.3.3"
+        ],
+        "description": "Ensure <dt> and <dd> elements are contained by a <dl>",
+        "help": "<dt> and <dd> elements must be contained by a <dl>",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/dlitem?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "form-field-multiple-labels",
+        "impact": null,
+        "tags": [
+          "cat.forms",
+          "wcag2a",
+          "wcag332",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.3.3.2",
+          "RGAAv4",
+          "RGAA-11.2.1"
+        ],
+        "description": "Ensure form field does not have multiple label elements",
+        "help": "Form field must not have multiple label elements",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "frame-focusable-content",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "wcag2a",
+          "wcag211",
+          "TTv5",
+          "TT4.a",
+          "EN-301-549",
+          "EN-9.2.1.1",
+          "RGAAv4",
+          "RGAA-7.3.2"
+        ],
+        "description": "Ensure <frame> and <iframe> elements with focusable content do not have tabindex=-1",
+        "help": "Frames with focusable content must not have tabindex=-1",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-focusable-content?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "frame-title-unique",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT12.d",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-2.2.1"
+        ],
+        "description": "Ensure <iframe> and <frame> elements contain a unique title attribute",
+        "help": "Frames must have a unique title attribute",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title-unique?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "frame-title",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag412",
+          "section508",
+          "section508.22.i",
+          "TTv5",
+          "TT12.d",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-2.1.1"
+        ],
+        "description": "Ensure <iframe> and <frame> elements have an accessible name",
+        "help": "Frames must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/frame-title?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "html-xml-lang-mismatch",
+        "impact": null,
+        "tags": [
+          "cat.language",
+          "wcag2a",
+          "wcag311",
+          "EN-301-549",
+          "EN-9.3.1.1",
+          "ACT",
+          "RGAAv4",
+          "RGAA-8.3.1"
+        ],
+        "description": "Ensure that HTML elements with both valid lang and xml:lang attributes agree on the base language of the page",
+        "help": "HTML elements with lang and xml:lang must have the same base language",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-xml-lang-mismatch?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "input-button-name",
+        "impact": null,
+        "tags": [
+          "cat.name-role-value",
+          "wcag2a",
+          "wcag412",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.9.1"
+        ],
+        "description": "Ensure input buttons have discernible text",
+        "help": "Input buttons must have discernible text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/input-button-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "input-image-alt",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag111",
+          "wcag412",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT7.a",
+          "EN-301-549",
+          "EN-9.1.1.1",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-1.1.3"
+        ],
+        "description": "Ensure <input type=\"image\"> elements have alternative text",
+        "help": "Image buttons must have alternative text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/input-image-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "label",
+        "impact": null,
+        "tags": [
+          "cat.forms",
+          "wcag2a",
+          "wcag412",
+          "section508",
+          "section508.22.n",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.1.1"
+        ],
+        "description": "Ensure every form element has a label",
+        "help": "Form elements must have labels",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "link-in-text-block",
+        "impact": null,
+        "tags": [
+          "cat.color",
+          "wcag2a",
+          "wcag141",
+          "TTv5",
+          "TT13.a",
+          "EN-301-549",
+          "EN-9.1.4.1",
+          "RGAAv4",
+          "RGAA-10.6.1"
+        ],
+        "description": "Ensure links are distinguished from surrounding text in a way that does not rely on color",
+        "help": "Links must be distinguishable without relying on color",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-in-text-block?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "list",
+        "impact": null,
+        "tags": [
+          "cat.structure",
+          "wcag2a",
+          "wcag131",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-9.3.1"
+        ],
+        "description": "Ensure that lists are structured correctly",
+        "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/list?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "listitem",
+        "impact": null,
+        "tags": [
+          "cat.structure",
+          "wcag2a",
+          "wcag131",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-9.3.1"
+        ],
+        "description": "Ensure <li> elements are used semantically",
+        "help": "<li> elements must be contained in a <ul> or <ol>",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/listitem?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "marquee",
+        "impact": null,
+        "tags": [
+          "cat.parsing",
+          "wcag2a",
+          "wcag222",
+          "TTv5",
+          "TT2.b",
+          "EN-301-549",
+          "EN-9.2.2.2",
+          "RGAAv4",
+          "RGAA-13.8.1"
+        ],
+        "description": "Ensure <marquee> elements are not used",
+        "help": "<marquee> elements are deprecated and must not be used",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/marquee?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "meta-refresh",
+        "impact": null,
+        "tags": [
+          "cat.time-and-media",
+          "wcag2a",
+          "wcag221",
+          "TTv5",
+          "TT8.a",
+          "EN-301-549",
+          "EN-9.2.2.1",
+          "RGAAv4",
+          "RGAA-13.1.2"
+        ],
+        "description": "Ensure <meta http-equiv=\"refresh\"> is not used for delayed refresh",
+        "help": "Delayed refresh under 20 hours must not be used",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-refresh?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "object-alt",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag111",
+          "section508",
+          "section508.22.a",
+          "EN-301-549",
+          "EN-9.1.1.1",
+          "RGAAv4",
+          "RGAA-1.1.6"
+        ],
+        "description": "Ensure <object> elements have alternative text",
+        "help": "<object> elements must have alternative text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/object-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "role-img-alt",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag111",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT7.a",
+          "EN-301-549",
+          "EN-9.1.1.1",
+          "ACT",
+          "RGAAv4",
+          "RGAA-1.1.1"
+        ],
+        "description": "Ensure [role=\"img\"] and [role=\"image\"] elements have alternative text",
+        "help": "[role=\"img\"] and [role=\"image\"] elements must have alternative text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/role-img-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "wcag2a",
+          "wcag211",
+          "wcag213",
+          "TTv5",
+          "TT4.a",
+          "EN-301-549",
+          "EN-9.2.1.1",
+          "EN-9.2.1.3",
+          "RGAAv4",
+          "RGAA-7.3.2"
+        ],
+        "description": "Ensure elements that have scrollable content are accessible by keyboard in Safari",
+        "help": "Scrollable region must have keyboard access",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/scrollable-region-focusable?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "select-name",
+        "impact": null,
+        "tags": [
+          "cat.forms",
+          "wcag2a",
+          "wcag412",
+          "section508",
+          "section508.22.n",
+          "TTv5",
+          "TT5.c",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.1.1"
+        ],
+        "description": "Ensure select element has an accessible name",
+        "help": "Select element must have an accessible name",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/select-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "server-side-image-map",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag211",
+          "section508",
+          "section508.22.f",
+          "TTv5",
+          "TT4.a",
+          "EN-301-549",
+          "EN-9.2.1.1",
+          "RGAAv4",
+          "RGAA-1.1.4"
+        ],
+        "description": "Ensure that server-side image maps are not used",
+        "help": "Server-side image maps must not be used",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/server-side-image-map?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "summary-name",
+        "impact": null,
+        "tags": [
+          "cat.name-role-value",
+          "wcag2a",
+          "wcag412",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.4.1.2"
+        ],
+        "description": "Ensure summary elements have discernible text",
+        "help": "Summary elements must have discernible text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/summary-name?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "svg-img-alt",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag111",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT7.a",
+          "EN-301-549",
+          "EN-9.1.1.1",
+          "ACT",
+          "RGAAv4",
+          "RGAA-1.1.5"
+        ],
+        "description": "Ensure <svg> elements with an img, image, graphics-document or graphics-symbol role have accessible text",
+        "help": "<svg> elements with an img or image role must have alternative text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/svg-img-alt?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "td-headers-attr",
+        "impact": null,
+        "tags": [
+          "cat.tables",
+          "wcag2a",
+          "wcag131",
+          "section508",
+          "section508.22.g",
+          "TTv5",
+          "TT14.b",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-5.7.4"
+        ],
+        "description": "Ensure that each cell in a table that uses the headers attribute refers only to other <th> elements in that table",
+        "help": "Table cell headers attributes must refer to other <th> elements in the same table",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/td-headers-attr?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "th-has-data-cells",
+        "impact": null,
+        "tags": [
+          "cat.tables",
+          "wcag2a",
+          "wcag131",
+          "section508",
+          "section508.22.g",
+          "TTv5",
+          "TT14.b",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "RGAAv4",
+          "RGAA-5.7.1"
+        ],
+        "description": "Ensure that <th> elements and elements with role=columnheader/rowheader have data cells they describe",
+        "help": "Table headers in a data table must refer to data cells",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/th-has-data-cells?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "valid-lang",
+        "impact": null,
+        "tags": [
+          "cat.language",
+          "wcag2aa",
+          "wcag312",
+          "TTv5",
+          "TT11.b",
+          "EN-301-549",
+          "EN-9.3.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-8.8.1"
+        ],
+        "description": "Ensure lang attributes have valid values",
+        "help": "lang attribute must have a valid value",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/valid-lang?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "video-caption",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag122",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT17.a",
+          "EN-301-549",
+          "EN-9.1.2.2",
+          "RGAAv4",
+          "RGAA-4.3.1"
+        ],
+        "description": "Ensure <video> elements have captions",
+        "help": "<video> elements must have captions",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/video-caption?application=webdriverjs",
+        "nodes": []
+      },
+      {
+        "id": "no-autoplay-audio",
+        "impact": null,
+        "tags": [
+          "cat.time-and-media",
+          "wcag2a",
+          "wcag142",
+          "TTv5",
+          "TT2.a",
+          "EN-301-549",
+          "EN-9.1.4.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-4.10.1"
+        ],
+        "description": "Ensure <video> or <audio> elements do not autoplay audio for more than 3 seconds without a control mechanism to stop or mute the audio",
+        "help": "<video> or <audio> elements must not play automatically",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/no-autoplay-audio?application=webdriverjs",
+        "nodes": []
+      }
+    ],
+    "passes": [
+      {
+        "id": "aria-allowed-attr",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure an element's role supports its ARIA attributes",
+        "help": "Elements must only use supported ARIA attributes",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-allowed-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attributes are used correctly for the defined role"
+              },
+              {
+                "id": "aria-allowed-attr-elm",
+                "data": null,
+                "relatedNodes": [],
+                "message": "ARIA attributes are allowed for this element",
+                "impact": "critical"
+              },
+              {
+                "id": "aria-no-deprecated-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "No deprecated ARIA attributes are used"
+              }
+            ],
+            "none": [
+              {
+                "id": "aria-unsupported-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute is supported"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-allowed-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attributes are used correctly for the defined role"
+              },
+              {
+                "id": "aria-allowed-attr-elm",
+                "data": null,
+                "relatedNodes": [],
+                "message": "ARIA attributes are allowed for this element",
+                "impact": "critical"
+              },
+              {
+                "id": "aria-no-deprecated-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "No deprecated ARIA attributes are used"
+              }
+            ],
+            "none": [
+              {
+                "id": "aria-unsupported-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute is supported"
+              }
+            ],
+            "impact": null,
+            "html": "<button class=\"ib\" type=\"button\" data-theme-toggle=\"\" aria-label=\"Switch colour theme\">",
+            "target": [
+              "button[data-theme-toggle=\"\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-allowed-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attributes are used correctly for the defined role"
+              },
+              {
+                "id": "aria-allowed-attr-elm",
+                "data": null,
+                "relatedNodes": [],
+                "message": "ARIA attributes are allowed for this element",
+                "impact": "critical"
+              },
+              {
+                "id": "aria-no-deprecated-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "No deprecated ARIA attributes are used"
+              }
+            ],
+            "none": [
+              {
+                "id": "aria-unsupported-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute is supported"
+              }
+            ],
+            "impact": null,
+            "html": "<button class=\"ib menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" data-menu=\"\" aria-label=\"Menu\">",
+            "target": [
+              ".menu-btn"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-allowed-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attributes are used correctly for the defined role"
+              },
+              {
+                "id": "aria-allowed-attr-elm",
+                "data": null,
+                "relatedNodes": [],
+                "message": "ARIA attributes are allowed for this element",
+                "impact": "critical"
+              },
+              {
+                "id": "aria-no-deprecated-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "No deprecated ARIA attributes are used"
+              }
+            ],
+            "none": [
+              {
+                "id": "aria-unsupported-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute is supported"
+              }
+            ],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2026\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2026\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-allowed-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attributes are used correctly for the defined role"
+              },
+              {
+                "id": "aria-allowed-attr-elm",
+                "data": null,
+                "relatedNodes": [],
+                "message": "ARIA attributes are allowed for this element",
+                "impact": "critical"
+              },
+              {
+                "id": "aria-no-deprecated-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "No deprecated ARIA attributes are used"
+              }
+            ],
+            "none": [
+              {
+                "id": "aria-unsupported-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute is supported"
+              }
+            ],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2025\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2025\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aria-conditional-attr",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure ARIA attributes are used as described in the specification of the element's role",
+        "help": "ARIA attributes must be used as specified for the element's role",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-conditional-attr?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-conditional-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-conditional-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib\" type=\"button\" data-theme-toggle=\"\" aria-label=\"Switch colour theme\">",
+            "target": [
+              "button[data-theme-toggle=\"\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-conditional-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" data-menu=\"\" aria-label=\"Menu\">",
+            "target": [
+              ".menu-btn"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-conditional-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2026\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2026\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-conditional-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2025\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2025\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aria-hidden-body",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag131",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.1.3.1",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-10.8.1"
+        ],
+        "description": "Ensure aria-hidden=\"true\" is not present on the document body.",
+        "help": "aria-hidden=\"true\" must not be present on the document body",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-body?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "aria-hidden-body",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "No aria-hidden attribute is present on document body"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<body>",
+            "target": [
+              "body"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aria-hidden-focus",
+        "impact": null,
+        "tags": [
+          "cat.name-role-value",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-10.8.1"
+        ],
+        "description": "Ensure aria-hidden elements are not focusable nor contain focusable elements",
+        "help": "ARIA hidden element must not be focusable or contain focusable elements",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-hidden-focus?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<span class=\"mark-dot\" aria-hidden=\"true\"></span>",
+            "target": [
+              ".mark-dot"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              "a[aria-label=\"GitHub\"] > svg[width=\"17\"][height=\"17\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              "a[aria-label=\"LinkedIn\"] > svg[width=\"16\"][height=\"16\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              "svg[width=\"15\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              "button[data-theme-toggle=\"\"] > svg[width=\"17\"][height=\"17\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" class=\"i-open\" focusable=\"false\">         <g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 8h16M4 16h16\"></path></g>   </svg>",
+            "target": [
+              ".i-open"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" aria-hidden=\"true\" class=\"i-close\" focusable=\"false\">          <g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 6l12 12M18 6 6 18\"></path></g>  </svg>",
+            "target": [
+              ".i-close"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              ".sm.btn[rel=\"noopener\"]:nth-child(1) > svg[width=\"16\"][height=\"16\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              ".sm.btn[rel=\"noopener\"]:nth-child(2) > svg[width=\"16\"][height=\"16\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              ".sm.btn:nth-child(3) > svg[width=\"16\"][height=\"16\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              ".sm[href$=\"Jack_Sangster_CV.pdf\"][download=\"\"] > svg[width=\"16\"][height=\"16\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(1) > svg[width=\"16\"][height=\"16\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(2) > svg[width=\"16\"][height=\"16\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "focusable-modal-open",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements while a modal is open"
+              },
+              {
+                "id": "focusable-disabled",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              },
+              {
+                "id": "focusable-not-tabbable",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "No focusable elements contained within element"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" class=\"\" focusable=\"false\">",
+            "target": [
+              ".flinks > .btn[href$=\"Jack_Sangster_CV.pdf\"][download=\"\"] > svg[width=\"16\"][height=\"16\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aria-prohibited-attr",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure ARIA attributes are not prohibited for an element's role",
+        "help": "Elements must only use permitted ARIA attributes",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "aria-prohibited-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "aria-prohibited-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "impact": null,
+            "html": "<button class=\"ib\" type=\"button\" data-theme-toggle=\"\" aria-label=\"Switch colour theme\">",
+            "target": [
+              "button[data-theme-toggle=\"\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "aria-prohibited-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "impact": null,
+            "html": "<button class=\"ib menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" data-menu=\"\" aria-label=\"Menu\">",
+            "target": [
+              ".menu-btn"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "aria-prohibited-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2026\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2026\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "aria-prohibited-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "ARIA attribute is allowed"
+              }
+            ],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2025\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2025\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aria-valid-attr-value",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure all ARIA attributes have valid values",
+        "help": "ARIA attributes must conform to valid values",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr-value?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-valid-attr-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute values are valid"
+              },
+              {
+                "id": "aria-errormessage",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+              },
+              {
+                "id": "aria-level",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-level values are valid"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-valid-attr-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute values are valid"
+              },
+              {
+                "id": "aria-errormessage",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+              },
+              {
+                "id": "aria-level",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-level values are valid"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib\" type=\"button\" data-theme-toggle=\"\" aria-label=\"Switch colour theme\">",
+            "target": [
+              "button[data-theme-toggle=\"\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-valid-attr-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute values are valid"
+              },
+              {
+                "id": "aria-errormessage",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+              },
+              {
+                "id": "aria-level",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-level values are valid"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" data-menu=\"\" aria-label=\"Menu\">",
+            "target": [
+              ".menu-btn"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-valid-attr-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute values are valid"
+              },
+              {
+                "id": "aria-errormessage",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+              },
+              {
+                "id": "aria-level",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-level values are valid"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2026\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2026\"]"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-valid-attr-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute values are valid"
+              },
+              {
+                "id": "aria-errormessage",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+              },
+              {
+                "id": "aria-level",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-level values are valid"
+              }
+            ],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2025\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2025\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "aria-valid-attr",
+        "impact": null,
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure attributes that begin with aria- are valid ARIA attributes",
+        "help": "ARIA attributes must conform to valid names",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "aria-valid-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute name is valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-valid-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute name is valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib\" type=\"button\" data-theme-toggle=\"\" aria-label=\"Switch colour theme\">",
+            "target": [
+              "button[data-theme-toggle=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-valid-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute name is valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" data-menu=\"\" aria-label=\"Menu\">",
+            "target": [
+              ".menu-btn"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-valid-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute name is valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2026\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2026\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-valid-attr",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "ARIA attribute name is valid"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<section class=\"year\" aria-labelledby=\"y-2025\" data-astro-cid-r7exuos4=\"\">",
+            "target": [
+              "section[aria-labelledby=\"y-2025\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "button-name",
+        "impact": null,
+        "tags": [
+          "cat.name-role-value",
+          "wcag2a",
+          "wcag412",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-11.9.1"
+        ],
+        "description": "Ensure buttons have discernible text",
+        "help": "Buttons must have discernible text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "aria-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-label attribute exists and is not empty"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib\" type=\"button\" data-theme-toggle=\"\" aria-label=\"Switch colour theme\">",
+            "target": [
+              "button[data-theme-toggle=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "aria-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "aria-label attribute exists and is not empty"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" data-menu=\"\" aria-label=\"Menu\">",
+            "target": [
+              ".menu-btn"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bypass",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "wcag2a",
+          "wcag241",
+          "section508",
+          "section508.22.o",
+          "TTv5",
+          "TT9.a",
+          "EN-301-549",
+          "EN-9.2.4.1",
+          "RGAAv4",
+          "RGAA-12.7.1"
+        ],
+        "description": "Ensure each page has at least one mechanism for a user to bypass navigation and jump straight to the content",
+        "help": "Page must have means to bypass repeated blocks",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/bypass?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "internal-link-present",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Valid skip link found"
+              },
+              {
+                "id": "header-present",
+                "data": null,
+                "relatedNodes": [
+                  {
+                    "html": "<h1 class=\"h-section\" data-astro-cid-r7exuos4=\"\">Competitions, hackathons and events.</h1>",
+                    "target": [
+                      "h1"
+                    ]
+                  },
+                  {
+                    "html": "<h2 id=\"y-2026\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2026</h2>",
+                    "target": [
+                      "#y-2026"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">Kearney × IE Sustainability Datathon</h3>",
+                    "target": [
+                      "#kearney-datathon-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">Energy Transformation &amp; Circularity Gateway with Repsol</h3>",
+                    "target": [
+                      "#repsol-gateway-2027 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">Claude Code Hackathon: Close the Books</h3>",
+                    "target": [
+                      "#talky-anthropic-hackathon-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">Boehringer Ingelheim Hackathon</h3>",
+                    "target": [
+                      "#boehringer-hackathon-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Tech Venture Bootcamp</h3>",
+                    "target": [
+                      "#tech-venture-bootcamp-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE × Amazon Shipping Industry Challenge</h3>",
+                    "target": [
+                      "#amazon-challenge-argo-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE AI Module Demo Day</h3>",
+                    "target": [
+                      "#demo-day-repmint-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">AstraZeneca × IE Tech Impact Lab</h3>",
+                    "target": [
+                      "#astrazeneca-til-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE MiM Capstone Simulation</h3>",
+                    "target": [
+                      "#mim-capstone-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">Citi Corporate Banking Game</h3>",
+                    "target": [
+                      "#citi-banking-game-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">MXT programme: PLD Space visit</h3>",
+                    "target": [
+                      "#pld-space-mxt-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">Google Developer Group TechRoulette</h3>",
+                    "target": [
+                      "#gdg-techroulette-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">GSK × IE Biopharma &amp; AI Gateway</h3>",
+                    "target": [
+                      "#gsk-gateway-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Cursor AI Hackathon</h3>",
+                    "target": [
+                      "#cursor-hackathon-sentinel-2026 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h2 id=\"y-2025\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2025</h2>",
+                    "target": [
+                      "#y-2025"
+                    ]
+                  },
+                  {
+                    "html": "<h3 data-astro-cid-uriw3r4u=\"\">Accenture GenAI Mavericks</h3>",
+                    "target": [
+                      "#accenture-genai-mavericks-2025 > .body > h3"
+                    ]
+                  },
+                  {
+                    "html": "<h2 class=\"fh\"><span class=\"mask\"><span>Let's talk.</span></span></h2>",
+                    "target": [
+                      ".fh"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Page has a heading"
+              },
+              {
+                "id": "landmark",
+                "data": null,
+                "relatedNodes": [
+                  {
+                    "html": "<main id=\"main\">",
+                    "target": [
+                      "#main"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Page has a landmark region"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<html lang=\"en-GB\" class=\"js\" data-theme=\"light\">",
+            "target": [
+              "html"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "12.0pt (16px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "10.1pt (13.5px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>CV</span>",
+            "target": [
+              ".cv > span"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "9.4pt (12.5px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"kicker\" data-astro-cid-r7exuos4=\"\">Activity</p>",
+            "target": [
+              ".kicker[data-astro-cid-r7exuos4=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "22.5pt (30px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h1 class=\"h-section\" data-astro-cid-r7exuos4=\"\">Competitions, hackathons and events.</h1>",
+            "target": [
+              "h1"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"lede\" data-astro-cid-r7exuos4=\"\">Newest first. Results are as announced by the organisers.</p>",
+            "target": [
+              ".lede"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2026\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2026</h2>",
+            "target": [
+              "#y-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Nov 2026</p>",
+            "target": [
+              "#kearney-datathon-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Kearney × IE Sustainability Datathon</h3>",
+            "target": [
+              "#kearney-datathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">In progress</p>",
+            "target": [
+              "#kearney-datathon-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Team Tierra: zero-emission transition model for EMT Madrid’s 2,210-bus fleet, built from public data only. Every line, every depot, year by year to 2035.</p>",
+            "target": [
+              "#kearney-datathon-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/tierra/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"tierra/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2026 – 2027<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Energy Transformation &amp; Circularity Gateway with Repsol</h3>",
+            "target": [
+              "#repsol-gateway-2027 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">In progress</p>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Industry project within the Master in Computer Science &amp; Business Technology, run with Repsol. Started; outcomes to follow.</p>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Nov 2026</p>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Claude Code Hackathon: Close the Books</h3>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Participant · team of 5</p>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">One-day challenge by Talky and the Claude community with Anthropic’s support, at La Nave, Madrid: reconcile bank movements against open invoices for a synthetic industrial group and code the exceptions.</p>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/projects/?project=close-the-books\" data-astro-cid-uriw3r4u=\"\">Project summary →</a>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .links > .tlink"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Nov 2026</p>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Boehringer Ingelheim Hackathon</h3>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Challenge 1</p>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Signal: clinical decision support that rereads each new lab result against the patient’s whole history, with sourced rules and one-click approval.</p>",
+            "target": [
+              "#boehringer-hackathon-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/signal/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"signal/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Oct 2026</p>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Tech Venture Bootcamp</h3>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Finalist</p>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Pathout: intelligent evacuation routing for buildings. I built the command dashboard: incident replay, stair loads and plan changes.</p>",
+            "target": [
+              "#tech-venture-bootcamp-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/projects/?project=pathout\" data-astro-cid-uriw3r4u=\"\">Project summary →</a>",
+            "target": [
+              "a[href=\"/projects/?project=pathout\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Jul 2026</p>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE × Amazon Shipping Industry Challenge</h3>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">1st place · 240+ students</p>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Argo: an AI deal desk for Amazon Shipping’s enterprise team. Deterministic pricing with finance guardrails and a win-probability model on 360 past deals.</p>",
+            "target": [
+              "#amazon-challenge-argo-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/argo/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"argo/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Jul 2026</p>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE AI Module Demo Day</h3>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">1st place · 240+ students</p>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">RepMint: an AI camera coach that counts reps and scores form in the browser. Extended after Demo Day into a Telegram coach.</p>",
+            "target": [
+              "#demo-day-repmint-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/repmint/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"repmint/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Jun 2026</p>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">AstraZeneca × IE Tech Impact Lab</h3>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Runner-up · 24 teams</p>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">SEIL: compliance-aware scientific exchange for AstraZeneca Spain’s oncology team. Presented to AstraZeneca Spain leadership.</p>",
+            "target": [
+              "#astrazeneca-til-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/seil/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"seil/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2026<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#mim-capstone-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE MiM Capstone Simulation</h3>",
+            "target": [
+              "#mim-capstone-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">1st place</p>",
+            "target": [
+              "#mim-capstone-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Cross-functional business management simulation closing the Master in Management.</p>",
+            "target": [
+              "#mim-capstone-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2026<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Citi Corporate Banking Game</h3>",
+            "target": [
+              "#citi-banking-game-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">1st place</p>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Corporate lending and client portfolio simulation at IE Business School.</p>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2026<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">MXT programme: PLD Space visit</h3>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">IE’s Management Xponential Technology programme on 10X thinking, including a visit to PLD Space, the Spanish reusable-launch-vehicle company.</p>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Apr 2026</p>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Google Developer Group TechRoulette</h3>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Finalist · top 9 of 32 teams</p>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Arcadia: a puzzle-gated secret-society platform built in two weeks for the GDG hackathon at IE.</p>",
+            "target": [
+              "#gdg-techroulette-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">2025 – 2026<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span></p>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">GSK × IE Biopharma &amp; AI Gateway</h3>",
+            "target": [
+              "#gsk-gateway-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Team project</p>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Eleven-session industry gateway during the Master in Management: a team project on streamlining regulatory compliance in global clinical research.</p>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Mar 2026</p>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">IE Cursor AI Hackathon</h3>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">2nd place · 300+ competitors</p>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">Sentinel: crisis navigation for civilians in conflict zones, built in 24 hours from live ACLED, OpenSky and USGS data.</p>",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#0f6a48",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 6.48,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 6.48"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/sentinel/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"sentinel/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.8pt (13px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2025\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2025</h2>",
+            "target": [
+              "#y-2025"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"date mono\" data-astro-cid-uriw3r4u=\"\">Nov 2025</p>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > .date.mono"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "18.0pt (24px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h3 data-astro-cid-uriw3r4u=\"\">Accenture GenAI Mavericks</h3>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > h3"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#152d26",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 14.34,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 14.34"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"result\" data-astro-cid-uriw3r4u=\"\">Finalist</p>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > .result"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#587067",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 5.23,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 5.23"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"text\" data-astro-cid-uriw3r4u=\"\">MatchKey: AI candidate matching with an HR copilot and a multi-agent backend.</p>",
+            "target": [
+              "#accenture-genai-mavericks-2025 > .body > .text"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7fd8b0",
+                  "bgColor": "#0e2a22",
+                  "contrastRatio": 8.99,
+                  "fontSize": "9.4pt (12.5px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 8.99"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"kicker\">Contact</p>",
+            "target": [
+              ".fc > .kicker"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#a9c0b5",
+                  "bgColor": "#0e2a22",
+                  "contrastRatio": 7.93,
+                  "fontSize": "12.8pt (17px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 7.93"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<p class=\"favail\">Open to applied AI, machine learning, scientific computing and software roles. Madrid first, then the UK and remote.</p>",
+            "target": [
+              ".favail"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#ffffff",
+                  "bgColor": "#0e2a22",
+                  "contrastRatio": 15.29,
+                  "fontSize": "13.5pt (18px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 15.29"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a href=\"mailto:jacksangster.033@gmail.com\" class=\"email\">jacksangster.033@gmail.com</a>",
+            "target": [
+              ".email"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#ffffff",
+                  "bgColor": "#0e2a22",
+                  "contrastRatio": 15.29,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 15.29"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"https://www.linkedin.com/in/jacksangster/\" rel=\"noopener\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#ffffff",
+                  "bgColor": "#0e2a22",
+                  "contrastRatio": 15.29,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 15.29"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"https://github.com/jacksangster03\" rel=\"noopener\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(2)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#ffffff",
+                  "bgColor": "#0e2a22",
+                  "contrastRatio": 15.29,
+                  "fontSize": "11.3pt (15px)",
+                  "fontWeight": "bold",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 15.29"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"/cv/Jack_Sangster_CV.pdf\" download=\"\">",
+            "target": [
+              ".flinks > .btn[href$=\"Jack_Sangster_CV.pdf\"][download=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7f988d",
+                  "bgColor": "#0e2a22",
+                  "contrastRatio": 4.93,
+                  "fontSize": "10.1pt (13.5px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 4.93"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>Jack Sangster · Madrid, Spain</span>",
+            "target": [
+              ".fmeta > span:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#7f988d",
+                  "bgColor": "#0e2a22",
+                  "contrastRatio": 4.93,
+                  "fontSize": "10.1pt (13.5px)",
+                  "fontWeight": "normal",
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has sufficient color contrast of 4.93"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<span>2026</span>",
+            "target": [
+              ".fmeta > span:nth-child(2)"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "document-title",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag242",
+          "TTv5",
+          "TT12.a",
+          "EN-301-549",
+          "EN-9.2.4.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-8.5.1"
+        ],
+        "description": "Ensure each HTML document contains a non-empty <title> element",
+        "help": "Documents must have <title> element to aid in navigation",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/document-title?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "doc-has-title",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Document has a non-empty <title> element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<html lang=\"en-GB\" class=\"js\" data-theme=\"light\">",
+            "target": [
+              "html"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "duplicate-id-aria",
+        "impact": null,
+        "tags": [
+          "cat.parsing",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-8.2.1"
+        ],
+        "description": "Ensure every id attribute value used in ARIA and in labels is unique",
+        "help": "IDs used in ARIA and labels must be unique",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/duplicate-id-aria?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "duplicate-id-aria",
+                "data": "mobile-menu",
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<div class=\"mobile-menu\" id=\"mobile-menu\" hidden=\"\">",
+            "target": [
+              "#mobile-menu"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "duplicate-id-aria",
+                "data": "y-2026",
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2026\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2026</h2>",
+            "target": [
+              "#y-2026"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "duplicate-id-aria",
+                "data": "y-2025",
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<h2 id=\"y-2025\" class=\"y mono\" data-astro-cid-r7exuos4=\"\">2025</h2>",
+            "target": [
+              "#y-2025"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "html-has-lang",
+        "impact": null,
+        "tags": [
+          "cat.language",
+          "wcag2a",
+          "wcag311",
+          "TTv5",
+          "TT11.a",
+          "EN-301-549",
+          "EN-9.3.1.1",
+          "ACT",
+          "RGAAv4",
+          "RGAA-8.3.1"
+        ],
+        "description": "Ensure every HTML document has a lang attribute",
+        "help": "<html> element must have a lang attribute",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "has-lang",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "The <html> element has a lang attribute"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<html lang=\"en-GB\" class=\"js\" data-theme=\"light\">",
+            "target": [
+              "html"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "html-lang-valid",
+        "impact": null,
+        "tags": [
+          "cat.language",
+          "wcag2a",
+          "wcag311",
+          "TTv5",
+          "TT11.a",
+          "EN-301-549",
+          "EN-9.3.1.1",
+          "ACT",
+          "RGAAv4",
+          "RGAA-8.4.1"
+        ],
+        "description": "Ensure the lang attribute of the <html> element has a valid value",
+        "help": "<html> element must have a valid value for the lang attribute",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/html-lang-valid?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [],
+            "all": [],
+            "none": [
+              {
+                "id": "valid-lang",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Value of lang attribute is included in the list of valid languages"
+              }
+            ],
+            "impact": null,
+            "html": "<html lang=\"en-GB\" class=\"js\" data-theme=\"light\">",
+            "target": [
+              "html"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "image-alt",
+        "impact": null,
+        "tags": [
+          "cat.text-alternatives",
+          "wcag2a",
+          "wcag111",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT7.a",
+          "TT7.b",
+          "EN-301-549",
+          "EN-9.1.1.1",
+          "ACT",
+          "RGAAv4",
+          "RGAA-1.1.1"
+        ],
+        "description": "Ensure <img> elements have alternative text or a role of none or presentation",
+        "help": "Images must have alternative text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "has-alt",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Element has an alt attribute"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "alt-space-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Element has a valid alt attribute value"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/seil-astraze...\" srcset=\"/_astro/seil-astraze...\" alt=\"Team on stage at IE ...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#astrazeneca-til-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-alt",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Element has an alt attribute"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "alt-space-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Element has a valid alt attribute value"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/pld-space-mx...\" srcset=\"/_astro/pld-space-mx...\" alt=\"MXT cohort on the st...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1067\" height=\"1600\">",
+            "target": [
+              "img[width=\"1067\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-alt",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Element has an alt attribute"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "alt-space-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Element has a valid alt attribute value"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/gdg-techroul...\" srcset=\"/_astro/gdg-techroul...\" alt=\"Team of five at the ...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#gdg-techroulette-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-alt",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Element has an alt attribute"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "alt-space-value",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Element has a valid alt attribute value"
+              }
+            ],
+            "impact": null,
+            "html": "<img src=\"/_astro/sentinel-sta...\" srcset=\"/_astro/sentinel-sta...\" alt=\"Sentinel team on sta...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "link-name",
+        "impact": null,
+        "tags": [
+          "cat.name-role-value",
+          "wcag2a",
+          "wcag244",
+          "wcag412",
+          "section508",
+          "section508.22.a",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.2.4.4",
+          "EN-9.4.1.2",
+          "ACT",
+          "RGAAv4",
+          "RGAA-6.2.1"
+        ],
+        "description": "Ensure links have discernible text",
+        "help": "Links must have discernible text",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"skip\" href=\"#main\">Skip to content</a>",
+            "target": [
+              ".skip"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              },
+              {
+                "id": "aria-label",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "aria-label attribute exists and is not empty"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"mark\" href=\"/\" aria-label=\"Jack Sangster, home\"><span class=\"mark-dot\" aria-hidden=\"true\"></span>Jack Sangster</a>",
+            "target": [
+              ".mark"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"ib cv\" href=\"/cv/Jack_Sangster_CV.pdf\" download=\"\">",
+            "target": [
+              ".cv"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/tierra/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"tierra/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/projects/?project=close-the-books\" data-astro-cid-uriw3r4u=\"\">Project summary →</a>",
+            "target": [
+              "#talky-anthropic-hackathon-2026 > .body > .links > .tlink"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/signal/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"signal/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/projects/?project=pathout\" data-astro-cid-uriw3r4u=\"\">Project summary →</a>",
+            "target": [
+              "a[href=\"/projects/?project=pathout\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/argo/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"argo/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/repmint/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"repmint/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/seil/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"seil/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"tlink\" href=\"/work/sentinel/\" data-astro-cid-uriw3r4u=\"\">Case study →</a>",
+            "target": [
+              "a[href$=\"sentinel/\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a href=\"mailto:jacksangster.033@gmail.com\" class=\"email\">jacksangster.033@gmail.com</a>",
+            "target": [
+              ".email"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"https://www.linkedin.com/in/jacksangster/\" rel=\"noopener\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(1)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"https://github.com/jacksangster03\" rel=\"noopener\">",
+            "target": [
+              ".flinks > .btn[rel=\"noopener\"]:nth-child(2)"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "has-visible-text",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element has text that is visible to screen readers"
+              }
+            ],
+            "all": [],
+            "none": [
+              {
+                "id": "focusable-no-name",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element is not in tab order or has accessible text"
+              }
+            ],
+            "impact": null,
+            "html": "<a class=\"btn\" href=\"/cv/Jack_Sangster_CV.pdf\" download=\"\">",
+            "target": [
+              ".flinks > .btn[href$=\"Jack_Sangster_CV.pdf\"][download=\"\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "meta-viewport",
+        "impact": null,
+        "tags": [
+          "cat.sensory-and-visual-cues",
+          "wcag2aa",
+          "wcag144",
+          "EN-301-549",
+          "EN-9.1.4.4",
+          "ACT",
+          "RGAAv4",
+          "RGAA-10.4.2"
+        ],
+        "description": "Ensure <meta name=\"viewport\"> does not disable text scaling and zooming",
+        "help": "Zooming and scaling must not be disabled",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "meta-viewport",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "moderate",
+                "message": "<meta> tag does not disable zooming on mobile devices"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+            "target": [
+              "meta[name=\"viewport\"]"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "nested-interactive",
+        "impact": null,
+        "tags": [
+          "cat.keyboard",
+          "wcag2a",
+          "wcag412",
+          "TTv5",
+          "TT6.a",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure interactive controls are not nested as they are not always announced by screen readers or can cause focus problems for assistive technologies",
+        "help": "Interactive controls must not be nested",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/nested-interactive?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "no-focusable-content",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have focusable descendants"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib\" type=\"button\" data-theme-toggle=\"\" aria-label=\"Switch colour theme\">",
+            "target": [
+              "button[data-theme-toggle=\"\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "no-focusable-content",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have focusable descendants"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<button class=\"ib menu-btn\" type=\"button\" aria-expanded=\"false\" aria-controls=\"mobile-menu\" data-menu=\"\" aria-label=\"Menu\">",
+            "target": [
+              ".menu-btn"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "no-focusable-content",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have focusable descendants"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/seil-astraze...\" srcset=\"/_astro/seil-astraze...\" alt=\"Team on stage at IE ...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#astrazeneca-til-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "no-focusable-content",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have focusable descendants"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/pld-space-mx...\" srcset=\"/_astro/pld-space-mx...\" alt=\"MXT cohort on the st...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1067\" height=\"1600\">",
+            "target": [
+              "img[width=\"1067\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "no-focusable-content",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have focusable descendants"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/gdg-techroul...\" srcset=\"/_astro/gdg-techroul...\" alt=\"Team of five at the ...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#gdg-techroulette-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          },
+          {
+            "any": [
+              {
+                "id": "no-focusable-content",
+                "data": null,
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element does not have focusable descendants"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": null,
+            "html": "<img src=\"/_astro/sentinel-sta...\" srcset=\"/_astro/sentinel-sta...\" alt=\"Sentinel team on sta...\" sizes=\"(max-width: 767px) 1...\" loading=\"lazy\" data-astro-cid-uriw3...=\"true\" decoding=\"async\" fetchpriority=\"auto\" width=\"1600\" height=\"1200\">",
+            "target": [
+              "#cursor-hackathon-sentinel-2026 > .ph > img[width=\"1600\"][height=\"1200\"]"
+            ]
+          }
+        ]
+      }
+    ],
+    "incomplete": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "contrastRatio": 0,
+                  "fontSize": "31.2pt (41.58px)",
+                  "fontWeight": "bold",
+                  "messageKey": "bgOverlap",
+                  "expectedContrastRatio": "3:1"
+                },
+                "relatedNodes": [],
+                "impact": "serious",
+                "message": "Element's background color could not be determined because it is overlapped by another element"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span>Let's talk.</span>",
+            "target": [
+              ".mask > span"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+          }
+        ]
+      }
+    ],
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "tags": [
+          "cat.color",
+          "wcag2aa",
+          "wcag143",
+          "TTv5",
+          "TT13.c",
+          "EN-301-549",
+          "EN-9.1.4.3",
+          "ACT",
+          "RGAAv4",
+          "RGAA-3.2.1"
+        ],
+        "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=webdriverjs",
+        "nodes": [
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#8ea197",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 2.67,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<body>",
+                    "target": [
+                      "body"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#repsol-gateway-2027 > .body > .date.mono > .dn[title=\"dates to confirm\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#8ea197",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 2.67,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<body>",
+                    "target": [
+                      "body"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#mim-capstone-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#8ea197",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 2.67,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<body>",
+                    "target": [
+                      "body"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#citi-banking-game-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#8ea197",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 2.67,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<body>",
+                    "target": [
+                      "body"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span class=\"dn\" title=\"month to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#pld-space-mxt-2026 > .body > .date.mono > .dn[title=\"month to confirm\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "any": [
+              {
+                "id": "color-contrast",
+                "data": {
+                  "fgColor": "#8ea197",
+                  "bgColor": "#fcfdfb",
+                  "contrastRatio": 2.67,
+                  "fontSize": "9.0pt (12px)",
+                  "fontWeight": "normal",
+                  "messageKey": null,
+                  "expectedContrastRatio": "4.5:1"
+                },
+                "relatedNodes": [
+                  {
+                    "html": "<body>",
+                    "target": [
+                      "body"
+                    ]
+                  }
+                ],
+                "impact": "serious",
+                "message": "Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+              }
+            ],
+            "all": [],
+            "none": [],
+            "impact": "serious",
+            "html": "<span class=\"dn\" title=\"dates to confirm\" data-astro-cid-uriw3r4u=\"\"> ·&nbsp;approx.</span>",
+            "target": [
+              "#gsk-gateway-2026 > .body > .date.mono > .dn[title=\"dates to confirm\"]"
+            ],
+            "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.67 (foreground color: #8ea197, background color: #fcfdfb, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ]
+  }
+]
