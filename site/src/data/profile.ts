@@ -130,7 +130,7 @@ export interface SkillGroup {
 }
 
 export const skills: SkillGroup[] = [
-  { name: 'Machine learning', items: ['PyTorch', 'scikit-learn', 'LightGBM', 'DeepChem'], evidence: 'AI Memory Lab, Argo, Tox21, SMILES ↔ IUPAC' },
+  { name: 'Machine learning', items: ['PyTorch', 'scikit-learn', 'DeepChem'], evidence: 'AI Memory Lab, Argo, Tox21, SMILES ↔ IUPAC, EEG decoding' },
   { name: 'Programming', items: ['Python', 'TypeScript', 'SQL', 'R', 'Swift'], evidence: 'Most projects; R from Imperial coursework' },
   { name: 'Scientific computing', items: ['RDKit', 'MNE', 'NumPy / pandas', 'PyMOL, cryo-EM and NMR tools'], evidence: 'EEG decoding, CASMI, SMILES ↔ IUPAC, Imperial final-year project' },
   { name: 'Software engineering', items: ['Next.js / React', 'FastAPI', 'Supabase / Postgres', 'DuckDB', 'Docker', 'pytest'], evidence: 'RepMint, Argo, Signal, Today, AgentPay' },
