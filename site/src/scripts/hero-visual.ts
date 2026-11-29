@@ -4,13 +4,15 @@
 // descent on a loss surface. Timeline per object: particles gather (1.2 s), structure reveals over them
 // (0.6 s), holds (6 s) with the particles hidden, dissolves (0.6 s) while the particles drift to the next
 // object. Motion while held: the brain floats and tilts, DNA and dopamine turn about their axes, the
-// protein is a 90-frame PyMOL turntable (sprite sheet, lazy loaded), signals cross the network as it
-// sways in depth, the descent is traced on a slowly turning surface. Pointer: nudges the rotation.
+// protein is a WebGL cartoon (NGL, lazy loaded, static PyMOL frame until then), signals cross the
+// network as it sways in depth, the descent is traced on a slowly turning surface. Pointer: nudges the
+// rotation. The first object is chosen by the host (random per page load); the cycle then runs in order.
 // Reduced motion: first object, fully formed, static. No captions; the host shows details on demand.
 
 import dopamine from '../data/dopamine.json';
 import brainAnchors from '../data/brain-anchors.json';
 import proteinAnchors from '../data/protein-anchors.json';
+import type { ProteinLayer } from './protein-gl';
 
 type V3 = [number, number, number];
 const TAU = Math.PI * 2;
@@ -58,14 +60,15 @@ const PATH = descent();
 
 
 
-export interface Handle { index: () => number; dispose: () => void; onChange: (cb: (i: number) => void) => void; onLoss: (cb: (v: number | null) => void) => void; setProteinSheet: (img: HTMLImageElement | null) => void }
-export const SHEET = { frames: 90, cols: 10, cell: 400, degPerFrame: 4 };
+export interface Handle { index: () => number; dispose: () => void; onChange: (cb: (i: number) => void) => void; onLoss: (cb: (v: number | null) => void) => void; setProteinLayer: (l: ProteinLayer | null) => void; retheme: (c: Theme) => void }
+export interface Theme extends Colours { brainImage?: HTMLImageElement | null; proteinImage?: HTMLImageElement | null }
 export interface Colours { accent: string; mint: string; soft: string; deep: string; sage: string; pale: string; white: string; slate: string; bg: string; ink: string; dark?: boolean }
 
-export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number; brainImage?: HTMLImageElement | null; proteinImage?: HTMLImageElement | null; proteinSheet?: HTMLImageElement | null }): Handle {
-  let sheet: HTMLImageElement | null = opts.proteinSheet ?? null;
+export function mount(canvas: HTMLCanvasElement, opts: Theme & { hold?: number; start?: number }): Handle {
+  let layer: ProteinLayer | null = null; let layerShown = false;
+  const C: Theme = { ...opts }; let dark = !!opts.dark;
   const ctx = canvas.getContext('2d');
-  const noop: Handle = { index: () => 0, dispose() {}, onChange() {}, onLoss() {}, setProteinSheet() {} };
+  const noop: Handle = { index: () => 0, dispose() {}, onChange() {}, onLoss() {}, setProteinLayer() {}, retheme() {} };
   if (!ctx) return noop;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -76,9 +79,9 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5 * 0.8; };
   resize(); const ro = new ResizeObserver(resize); ro.observe(canvas);
 
-  let idx = 0, phase: 'form' | 'reveal' | 'hold' | 'fade' = 'reveal', phaseT0 = 0, objT0 = 0, structAlpha = reduce ? 1 : 0;
-  const cur: V3[] = shapes[0].pts.map((p) => [p[0], p[1], p[2]]), from: V3[] = cur.map((p) => [p[0], p[1], p[2]]);
-  const curSize = Float32Array.from(shapes[0].size); const fromSize = Float32Array.from(curSize);
+  let idx = Math.min(shapes.length - 1, Math.max(0, Math.floor(opts.start ?? 0))), phase: 'form' | 'reveal' | 'hold' | 'fade' = 'reveal', phaseT0 = 0, objT0 = 0, structAlpha = reduce ? 1 : 0;
+  const cur: V3[] = shapes[idx].pts.map((p) => [p[0], p[1], p[2]]), from: V3[] = cur.map((p) => [p[0], p[1], p[2]]);
+  const curSize = Float32Array.from(shapes[idx].size); const fromSize = Float32Array.from(curSize);
   const scatter: V3[] = cur.map(() => [0, 0, 0]);
   const listeners: ((i: number) => void)[] = [], lossListeners: ((v: number | null) => void)[] = [];
   let mx = -1e4, my = -1e4, px = 0, py = 0;
@@ -120,8 +123,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   const hexOf = (c: string) => (c.startsWith('rgb') ? '#' + c.match(/\d+/g)!.slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join('') : c.length === 4 ? '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3] : c);
   const mixc = (a: string, b: string, t: number) => { const A = hexOf(a), B = hexOf(b); const pa = [1, 3, 5].map((i) => parseInt(A.slice(i, i + 2), 16)), pb = [1, 3, 5].map((i) => parseInt(B.slice(i, i + 2), 16)); const u = Math.min(1, Math.max(0, t)); return '#' + pa.map((v, i) => Math.round(v + (pb[i] - v) * u).toString(16).padStart(2, '0')).join(''); };
   const depthOf = (z: number) => Math.min(1, Math.max(0, 1 - (z + 1) / 2));
-  const C = opts, dark = !!opts.dark;
-  const ramp = Array.from({ length: 8 }, (_, k) => mixc(C.deep, C.accent, k / 7)), mintRamp = Array.from({ length: 8 }, (_, k) => mixc(C.accent, C.mint, k / 7));
+  let ramp = Array.from({ length: 8 }, (_, k) => mixc(C.deep, C.accent, k / 7));
   const P = new Float32Array(N * 3); const order = new Uint16Array(N).map((_, i) => i);
 
   function drawParticles(v: Vw) {
@@ -142,7 +144,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     const f = floatOf(now); const size = scale * sz * f.breath;
     ctx!.globalAlpha = a; ctx!.drawImage(img, cx - size / 2 + f.dx, cy - size / 2 + f.dy, size, size); ctx!.globalAlpha = 1;
   }
-  function drawBrain(a: number, now: number) { const img = opts.brainImage; if (!img || !img.complete || !img.naturalWidth) return;
+  function drawBrain(a: number, now: number) { const img = C.brainImage; if (!img || !img.complete || !img.naturalWidth) return;
     // the render is flat, so it never spins: a slow perspective tilt (yaw and pitch as a card would turn), a hint of roll, and the pointer leads the tilt
     const f = floatOf(now); const size = scale * 1.86 * f.breath;
     const yaw = Math.sin(f.t * 0.31) * 0.12 + px * 0.16, pitch = Math.sin(f.t * 0.19 + 1) * 0.07 + py * 0.1, roll = Math.sin(f.t * 0.13) * 0.018;
@@ -166,15 +168,10 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     items.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineCap = 'round'; for (const it of items) it.draw(); ctx!.globalAlpha = 1;
   }
   function drawProtein(_v: Vw, a: number, now: number) {
-    // turntable from the PyMOL frames (90 at 4°), the pointer turns it a little further
-    if (!sheet || !sheet.complete || !sheet.naturalWidth) { drawImage(opts.proteinImage, a, now, 2.16); return; }
-    const f = floatOf(now); const size = scale * 2.58 * f.breath; const { frames, cols, cell, degPerFrame } = SHEET;
-    // 8° per second; each frame holds for the first 60 % of its interval, then crossfades into the next, so ghosting is brief
-    const tObj = reduce ? 0 : Math.max(0, (now - objT0) / 1000 - (objT0 ? 2.4 : 0.6)); // from frame 0 (the PyMOL view) at reveal
-    const deg = ((tObj * 8 + px * 18) % 360 + 360) % 360, fi = deg / degPerFrame, i0 = Math.floor(fi) % frames, i1 = (i0 + 1) % frames, u = fi - Math.floor(fi), fr = u < 0.6 ? 0 : (u - 0.6) / 0.4;
-    const x = cx - size / 2 + f.dx, y = cy - size / 2 + f.dy;
-    ctx!.globalAlpha = a; ctx!.drawImage(sheet, (i0 % cols) * cell, Math.floor(i0 / cols) * cell, cell, cell, x, y, size, size);
-    ctx!.globalAlpha = a * fr; ctx!.drawImage(sheet, (i1 % cols) * cell, Math.floor(i1 / cols) * cell, cell, cell, x, y, size, size); ctx!.globalAlpha = 1;
+    // WebGL cartoon when the layer is ready: a slow turn (8° per second) from the approved PyMOL view, the pointer adds a little; otherwise the static frame
+    if (!layer || !layer.ready) { drawImage(C.proteinImage, a, now, 2.16); return; }
+    const tObj = reduce ? 0 : Math.max(0, (now - objT0) / 1000 - (objT0 ? 2.4 : 0.6));
+    layer.draw(a, (tObj * 8 + px * 18) * Math.PI / 180, py * 0.12 + (reduce ? 0 : Math.sin(tObj * 0.3) * 0.04)); layerShown = true;
   }
   const SIG = (() => { const r = rng(11); return EDGES.map((e) => ({ e, on: r() < 0.12, off: r() * 3 })).filter((s) => s.on); })();
   function drawNetwork(v: Vw, a: number, now: number) {
@@ -202,6 +199,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0); ctx!.clearRect(0, 0, w, h);
     const v = view(now);
     if (structAlpha > 0) { const a = structAlpha; if (idx === 0) drawBrain(a, now); else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a, now); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
+    if (layerShown && (idx !== 3 || structAlpha <= 0)) { layer?.hide(); layerShown = false; }
     if (idx !== 5) lossListeners.forEach((cb) => cb(null));
     drawParticles(v);
   }
@@ -212,5 +210,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   const onVis = () => { tabVisible = !document.hidden; if (tabVisible) start(); else stop(); };
   let io: IntersectionObserver | undefined;
   if (reduce) { draw(0); } else { phaseT0 = performance.now(); io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) start(); else stop(); }, { threshold: 0.02 }); io.observe(canvas); document.addEventListener('visibilitychange', onVis); }
-  return { index: () => idx, onChange(cb) { listeners.push(cb); }, onLoss(cb) { lossListeners.push(cb); }, setProteinSheet(img) { sheet = img; if (reduce) draw(0); }, dispose() { stop(); ro.disconnect(); io?.disconnect(); document.removeEventListener('visibilitychange', onVis); host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave); } };
+  return { index: () => idx, onChange(cb) { listeners.push(cb); }, onLoss(cb) { lossListeners.push(cb); }, setProteinLayer(l) { layer = l; if (reduce) draw(0); },
+    retheme(t) { Object.assign(C, t); dark = !!t.dark; ramp = Array.from({ length: 8 }, (_, k) => mixc(C.deep, C.accent, k / 7)); if (reduce) draw(0); },
+    dispose() { layer?.hide(); stop(); ro.disconnect(); io?.disconnect(); document.removeEventListener('visibilitychange', onVis); host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave); } };
 }

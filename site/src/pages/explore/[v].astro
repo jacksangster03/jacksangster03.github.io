@@ -65,7 +65,7 @@ const fig = (n: number, text: string) => (v === 'c' ? `Fig. ${n}. ${text}` : tex
         <div class="abcopy">
           <p class="kicker mask"><span>{v === 'c' ? '2. Background' : 'About'}</span></p>
           <h2 id="ab-h" class="h-section"><span class="mask"><span>From molecules</span></span><span class="mask"><span>to machines.</span></span></h2>
-          <p class="atext" data-reveal>Biochemistry at Imperial College London, then two master's degrees at IE University in Madrid: management with a finance focus, now computer science. What holds it together is an interest in how machine learning solves real problems in science, healthcare and finance.</p>
+          <p class="atext" data-reveal>Biochemistry at Imperial College London, followed by a dual degree at IE University in Madrid in Management (Finance &amp; Investments) and Computer Science &amp; Business Technology. What holds it together is an interest in how machine learning solves real problems in science, healthcare and finance.</p>
           <a class="tlink" href="/about/" data-reveal data-delay="1">Full background <Icon name="arrow" size={16} class="arrow" /></a>
           <ol class="tl" data-stagger>
             {steps.map((e, i) => <li><span class="tw mono">{e.when}</span><span class="td">{e.degree}</span><span class="ts">{e.faculty ?? e.school}{i === steps.length - 1 ? ' · in progress' : ''}</span></li>)}

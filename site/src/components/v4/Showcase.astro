@@ -8,7 +8,7 @@ import Media from '../Media.astro';
 import Icon from '../v2/Icon.astro';
 
 interface Props { projects: Project[]; interval?: number; id?: string }
-const { projects, interval = 5500, id = 'showcase' } = Astro.props;
+const { projects, interval = 4500, id = 'showcase' } = Astro.props;
 const kind = (p: Project) => p.categories.map((c) => CATEGORY_LABEL[c].split(' &')[0]).join(' · ');
 ---
 <div class="sc" data-sc data-interval={interval} id={id} aria-roledescription="carousel" aria-label="Selected projects">
@@ -42,7 +42,7 @@ const kind = (p: Project) => p.categories.map((c) => CATEGORY_LABEL[c].split(' &
     const track = sc.querySelector<HTMLElement>('[data-track]')!, slides = [...sc.querySelectorAll<HTMLElement>('[data-slide]')], dots = [...sc.querySelectorAll<HTMLButtonElement>('[data-dots] button')];
     const live = sc.querySelector<HTMLElement>('[data-live]'), play = sc.querySelector<HTMLButtonElement>('[data-play]');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const interval = Number(sc.dataset.interval) || 5500;
+    const interval = Number(sc.dataset.interval) || 4500; sc.style.setProperty('--t', `${interval}ms`);
     let i = 0, timer = 0, paused = false, userPaused = false, hovering = false;
     const go = (n: number, announce = true) => {
       i = (n + slides.length) % slides.length;
@@ -76,8 +76,8 @@ const kind = (p: Project) => p.categories.map((c) => CATEGORY_LABEL[c].split(' &
 
 <style>
   .sc { position: relative; overflow: hidden; --peek: 14%; }
-  .track { display: flex; gap: var(--s4); transition: transform 700ms var(--ease-expo); will-change: transform; }
-  .slide { flex: 0 0 calc(100% - var(--peek)); min-width: 0; opacity: .6; transition: opacity 500ms; }
+  .track { display: flex; gap: var(--s4); transition: transform 450ms cubic-bezier(.22, .61, .36, 1); will-change: transform; }
+  .slide { flex: 0 0 calc(100% - var(--peek)); min-width: 0; opacity: .6; transition: opacity 300ms; }
   .slide.on { opacity: 1; }
   .card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5); align-items: center; text-decoration: none; }
   .media { display: block; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--rule); background: var(--media-bg); }
@@ -103,7 +103,7 @@ const kind = (p: Project) => p.categories.map((c) => CATEGORY_LABEL[c].split(' &
   .dots .bar { display: block; height: 3px; margin-top: 7px; border-radius: 2px; background: var(--rule-strong); position: relative; overflow: hidden; }
   .dots .bar::after { content: ''; position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; }
   .dots button[aria-current='true'] .bar::after { transform: scaleX(1); }
-  .dots button.run .bar::after { animation: fill var(--t, 5.5s) linear forwards; }
+  .dots button.run .bar::after { animation: fill var(--t, 4.5s) linear forwards; }
   .sc.paused .dots button.run .bar::after, .sc.hover .dots button.run .bar::after { animation-play-state: paused; }
   @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   .pp { width: 10px; height: 12px; border-left: 3px solid currentColor; border-right: 3px solid currentColor; }
