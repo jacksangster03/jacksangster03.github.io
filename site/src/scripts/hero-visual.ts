@@ -1,9 +1,8 @@
 // Signature hero visual: hybrid of particles and structure. Six objects in turn: the human brain (fsaverage
 // cortex mesh with sulcal depth), a DNA double helix, dopamine (RDKit geometry), choline kinase beta (PDB
-// 3FEG cartoon from the Cα trace and HELIX/SHEET records), a neural network with signals, and gradient
-// descent on a loss surface. Timeline per object: particles gather (1.2 s), structure reveals over them
-// (0.6 s), holds (6 s) with the particles hidden, dissolves (0.6 s) while the particles drift to the next
-// object. Motion while held: the brain floats and tilts, DNA and dopamine turn about their axes, the
+// 3FEG cartoon rendered by NGL), a neural network with signals, and gradient descent on a loss surface.
+// Timeline: each object holds for 6 s, then one continuous 1.8 s transformation carries its particles into
+// the next object (see TRANS below); the particles only exist during that transformation. Motion while held: the brain floats and tilts, DNA and dopamine turn about their axes, the
 // protein is a WebGL cartoon (NGL, lazy loaded, static PyMOL frame until then), signals cross the
 // network as it sways in depth, the descent is traced on a slowly turning surface. Pointer: nudges the
 // rotation. The first object is chosen by the host (random per page load); the cycle then runs in order.
@@ -74,15 +73,22 @@ export function mount(canvas: HTMLCanvasElement, opts: Theme & { hold?: number; 
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const N = 1700; const rand = rng(20261128);
   const shapes: Shape[] = [brainPts(N, rand), dnaPts(N, rand), molPts(N, rand), protPts(N, rand), netPts(N, rand), lossPts(N, rand)].map((p) => finalize(p, rand));
-  const FORM = 1200, REVEAL = 600, HOLD = opts.hold ?? 6000, FADE = 600;
+  const HOLD = opts.hold ?? 6000;
   let w = 0, h = 0, cx = 0, cy = 0, scale = 1;
   const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5 * 0.8; };
   resize(); const ro = new ResizeObserver(resize); ro.observe(canvas);
 
-  let idx = Math.min(shapes.length - 1, Math.max(0, Math.floor(opts.start ?? 0))), phase: 'form' | 'reveal' | 'hold' | 'fade' = 'reveal', phaseT0 = 0, objT0 = 0, structAlpha = reduce ? 1 : 0;
-  const cur: V3[] = shapes[idx].pts.map((p) => [p[0], p[1], p[2]]), from: V3[] = cur.map((p) => [p[0], p[1], p[2]]);
-  const curSize = Float32Array.from(shapes[idx].size); const fromSize = Float32Array.from(curSize);
-  const scatter: V3[] = cur.map(() => [0, 0, 0]);
+  // One continuous transformation between objects (TRANS ms): the outgoing structure dissolves (0–35 %) as its
+  // particles, already in flight (15–80 %), curve towards the incoming geometry; the incoming structure
+  // materialises (55–100 %) while the last particles settle and fade (80–100 %). Each object keeps its own
+  // rotation clock, so nothing resets or jumps; the first object starts part-way through, materialising.
+  const TRANS = 1800, DISS = 0.35, FLY0 = 0.15, FLY1 = 0.8, IN0 = 0.55, SETTLE = 0.8, JIT = 0.14;
+  let idx = Math.min(shapes.length - 1, Math.max(0, Math.floor(opts.start ?? 0))), prev = -1, phase: 'trans' | 'hold' = 'trans', phaseT0 = 0, announced = true;
+  const startAt = new Float64Array(shapes.length); // when each object's current showing began (its transition start)
+  let outA = 0, inA = reduce ? 1 : 0, u = reduce ? 1 : IN0; // outgoing alpha, incoming alpha, transition progress
+  const from: V3[] = shapes[idx].pts.map((p) => [p[0], p[1], p[2]]);
+  const jit = new Float32Array(N), bend = new Float32Array(N); { const r = rng(99); for (let i = 0; i < N; i++) { jit[i] = r(); bend[i] = (r() - 0.5) * 0.24; } }
+  let useLayer = false; // decided when a protein showing begins, so a late-loading layer never swaps in mid-hold
   const listeners: ((i: number) => void)[] = [], lossListeners: ((v: number | null) => void)[] = [];
   let mx = -1e4, my = -1e4, px = 0, py = 0;
   const host = canvas.parentElement ?? canvas;
@@ -91,29 +97,32 @@ export function mount(canvas: HTMLCanvasElement, opts: Theme & { hold?: number; 
   host.addEventListener('pointermove', onMove); host.addEventListener('pointerleave', onLeave);
 
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const smooth = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   function startTransition(now: number) {
-    const next = (idx + 1) % shapes.length;
-    for (let i = 0; i < N; i++) { from[i][0] = cur[i][0]; from[i][1] = cur[i][1]; from[i][2] = cur[i][2]; fromSize[i] = curSize[i]; const a = shapes[next].pts[i]; const ang = rand() * TAU, u = rand() * 2 - 1, r = 0.1 + rand() * 0.22, s = Math.sqrt(1 - u * u); scatter[i] = [(from[i][0] + a[0]) / 2 + Math.cos(ang) * s * r, (from[i][1] + a[1]) / 2 + u * r, (from[i][2] + a[2]) / 2 + Math.sin(ang) * s * r]; }
-    idx = next; phase = 'form'; phaseT0 = now; objT0 = now; listeners.forEach((cb) => cb(idx));
+    prev = idx; idx = (idx + 1) % shapes.length;
+    const pp = shapes[prev].pts; for (let i = 0; i < N; i++) { from[i][0] = pp[i][0]; from[i][1] = pp[i][1]; from[i][2] = pp[i][2]; }
+    startAt[idx] = now; phase = 'trans'; phaseT0 = now; announced = false;
+    if (idx === 3) useLayer = !!(layer && layer.ready);
   }
   function step(now: number) {
     if (reduce) return;
-    const t = now - phaseT0;
-    if (phase === 'form') { const u = Math.min(1, t / (FORM + 600)); const e = ease(u); const tg = shapes[idx]; const loose = Math.sin(u * Math.PI); for (let i = 0; i < N; i++) { const a = from[i], b = tg.pts[i], s = scatter[i]; for (let d = 0; d < 3; d++) cur[i][d] = a[d] + (b[d] - a[d]) * e + (s[d] - (a[d] + b[d]) / 2) * loose; curSize[i] = fromSize[i] + (tg.size[i] - fromSize[i]) * e; } if (u >= 1) { phase = 'reveal'; phaseT0 = now; } }
-    else if (phase === 'reveal') { structAlpha = Math.min(1, t / REVEAL); if (t >= REVEAL) { phase = 'hold'; phaseT0 = now; } }
-    else if (phase === 'hold') { structAlpha = 1; if (t >= HOLD) { phase = 'fade'; phaseT0 = now; } }
-    else { structAlpha = Math.max(0, 1 - t / FADE); if (t >= FADE) { structAlpha = 0; startTransition(now); } }
+    if (phase === 'trans') {
+      u = Math.min(1, (now - phaseT0) / TRANS);
+      outA = prev < 0 ? 0 : 1 - smooth(0, DISS, u); inA = smooth(IN0, 1, u);
+      if (!announced && u >= IN0) { announced = true; listeners.forEach((cb) => cb(idx)); }
+      if (u >= 1) { phase = 'hold'; phaseT0 = now; outA = 0; inA = 1; prev = -1; }
+    } else if (now - phaseT0 >= HOLD) startTransition(now);
   }
-  function view(now: number) {
-    // relaxed, continuous, timed from the moment each object starts so every visit begins from the same angle:
-    // DNA turns once in 18 s, dopamine in 14 s, the loss surface drifts 30° over its stay; the network sways in depth
-    // angles are zero when the structure is revealed (after the 1.8 s gather and 0.6 s reveal), so each object first shows its designed view
-    const t = reduce ? 0 : (now - objT0) / 1000 - (objT0 ? 2.4 : 0.6);
+  // rotation clock of object i: zero at the moment its structure begins to materialise, so each showing opens on the designed view
+  const clock = (i: number, now: number) => (reduce ? 0 : (now - startAt[i]) / 1000 - IN0 * TRANS / 1000);
+  function view(i: number, now: number) {
+    // relaxed, continuous: DNA turns once in 18 s, dopamine in 14 s, the loss surface drifts 30° over its stay; the network sways in depth
+    const t = clock(i, now);
     let ry = 0, rx = 0;
-    if (idx === 1) { ry = 0.35 + t * 0.35 + px * 0.3; rx = 0.12 + Math.sin(t * 0.45) * 0.03 + py * 0.15; }
-    else if (idx === 2) { ry = 0.3 + t * 0.45 + px * 0.3; rx = 0.2 + Math.sin(t * 0.27 + 0.6) * 0.22 + py * 0.15; }
-    else if (idx === 4) { ry = Math.sin(t * 0.3 + 0.8) * 0.32 + px * 0.3; rx = Math.sin(t * 0.21) * 0.12 + py * 0.15; }
-    else if (idx === 5) { ry = 0.75 + t * 0.06 + px * 0.3; rx = 0.62 + Math.sin(t * 0.3) * 0.05 + py * 0.12; }
+    if (i === 1) { ry = 0.35 + t * 0.35 + px * 0.3; rx = 0.12 + Math.sin(t * 0.45) * 0.03 + py * 0.15; }
+    else if (i === 2) { ry = 0.3 + t * 0.45 + px * 0.3; rx = 0.2 + Math.sin(t * 0.27 + 0.6) * 0.22 + py * 0.15; }
+    else if (i === 4) { ry = Math.sin(t * 0.3 + 0.8) * 0.32 + px * 0.3; rx = Math.sin(t * 0.21) * 0.12 + py * 0.15; }
+    else if (i === 5) { ry = 0.75 + t * 0.06 + px * 0.3; rx = 0.62 + Math.sin(t * 0.3) * 0.05 + py * 0.12; }
     return { cy1: Math.cos(ry), sy1: Math.sin(ry), cx1: Math.cos(rx), sx1: Math.sin(rx), bob: Math.sin(t * 0.9) * 0.02, ry, rx };
   }
   type Vw = ReturnType<typeof view>;
@@ -126,12 +135,24 @@ export function mount(canvas: HTMLCanvasElement, opts: Theme & { hold?: number; 
   let ramp = Array.from({ length: 8 }, (_, k) => mixc(C.deep, C.accent, k / 7));
   const P = new Float32Array(N * 3); const order = new Uint16Array(N).map((_, i) => i);
 
-  function drawParticles(v: Vw) {
-    const R = scale * 0.28, dim = structAlpha; const pa = 1 - dim; if (pa <= 0.01) return;
-    for (let i = 0; i < N; i++) { proj(cur[i], v, P, i * 3); const dx = P[i * 3] - mx, dy = P[i * 3 + 1] - my, d2 = dx * dx + dy * dy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 14; P[i * 3] += (dx / d) * f; P[i * 3 + 1] += (dy / d) * f; } }
+  const Q = new Float32Array(N * 3);
+  function drawParticles(now: number, vIn: Vw, vOut: Vw | null) {
+    // only during a transition: each particle leaves the outgoing surface a little after its neighbours, follows a
+    // gently curved path (a sideways bend that peaks mid-flight) to its place on the incoming geometry, and fades
+    // in with the dissolve and out as the structure takes over. Positions are interpolated in screen space, so
+    // both objects keep turning underneath without a jump.
+    if (phase !== 'trans') return;
+    const pa = (prev < 0 ? 1 : smooth(0, DISS * 0.9, u)) * (1 - smooth(SETTLE, 1, u)); if (pa <= 0.01) return;
+    const R = scale * 0.28; const tg = shapes[idx], sz = tg.size, fs = prev < 0 ? sz : shapes[prev].size;
+    for (let i = 0; i < N; i++) {
+      const s = ease(Math.min(1, Math.max(0, (u - FLY0 - JIT * jit[i]) / (FLY1 - FLY0 - JIT * 0.5))));
+      proj(tg.pts[i], vIn, P, i * 3);
+      if (vOut) { proj(from[i], vOut, Q, i * 3); const ax = Q[i * 3], ay = Q[i * 3 + 1], bx = P[i * 3], by = P[i * 3 + 1]; const dx = bx - ax, dy = by - ay; const arc = Math.sin(s * Math.PI) * bend[i];
+        P[i * 3] = ax + dx * s - dy * arc; P[i * 3 + 1] = ay + dy * s + dx * arc; P[i * 3 + 2] = Q[i * 3 + 2] + (P[i * 3 + 2] - Q[i * 3 + 2]) * s; Q[i * 3] = fs[i] + (sz[i] - fs[i]) * s; } else Q[i * 3] = sz[i];
+      const ddx = P[i * 3] - mx, ddy = P[i * 3 + 1] - my, d2 = ddx * ddx + ddy * ddy; if (d2 < R * R) { const d = Math.sqrt(d2) || 1, f = (1 - d / R) * 14; P[i * 3] += (ddx / d) * f; P[i * 3 + 1] += (ddy / d) * f; }
+    }
     order.sort((i, j) => P[j * 3 + 2] - P[i * 3 + 2]);
-    const tg = shapes[idx];
-    for (let k = 0; k < N; k++) { const i = order[k], z = P[i * 3 + 2], depth = depthOf(z); const r = Math.max(0.25, (0.55 + depth * 1.1) * curSize[i] * (1 - 0.3 * dim)); ctx!.globalAlpha = (0.3 + depth * 0.65) * pa; ctx!.fillStyle = tg.tint[i] ? (dark ? C.white : C.accent) : ramp[Math.round(depth * 7)]; ctx!.beginPath(); ctx!.arc(P[i * 3], P[i * 3 + 1], r, 0, TAU); ctx!.fill(); }
+    for (let k = 0; k < N; k++) { const i = order[k], z = P[i * 3 + 2], depth = depthOf(z); const r = Math.max(0.25, (0.55 + depth * 1.1) * Q[i * 3] * 0.85); ctx!.globalAlpha = (0.3 + depth * 0.65) * pa; ctx!.fillStyle = tg.tint[i] ? (dark ? C.white : C.accent) : ramp[Math.round(depth * 7)]; ctx!.beginPath(); ctx!.arc(P[i * 3], P[i * 3 + 1], r, 0, TAU); ctx!.fill(); }
     ctx!.globalAlpha = 1;
   }
   function floatOf(now: number) {
@@ -169,8 +190,8 @@ export function mount(canvas: HTMLCanvasElement, opts: Theme & { hold?: number; 
   }
   function drawProtein(_v: Vw, a: number, now: number) {
     // WebGL cartoon when the layer is ready: a slow turn (8° per second) from the approved PyMOL view, the pointer adds a little; otherwise the static frame
-    if (!layer || !layer.ready) { drawImage(C.proteinImage, a, now, 2.16); return; }
-    const tObj = reduce ? 0 : Math.max(0, (now - objT0) / 1000 - (objT0 ? 2.4 : 0.6));
+    if (!useLayer || !layer || !layer.ready) { drawImage(C.proteinImage, a, now, 2.16); return; }
+    const tObj = Math.max(0, clock(3, now));
     layer.draw(a, (tObj * 8 + px * 18) * Math.PI / 180, py * 0.12 + (reduce ? 0 : Math.sin(tObj * 0.3) * 0.04)); layerShown = true;
   }
   const SIG = (() => { const r = rng(11); return EDGES.map((e) => ({ e, on: r() < 0.12, off: r() * 3 })).filter((s) => s.on); })();
@@ -187,21 +208,24 @@ export function mount(canvas: HTMLCanvasElement, opts: Theme & { hold?: number; 
     const quads: { z: number; r: number; k: number; h: number }[] = []; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) { const x = ((k + 0.5) / n - 0.5) * 2.3, z = ((r + 0.5) / n - 0.5) * 2.3; quads.push({ z: (G[r][k][2] + G[r + 1][k + 1][2]) / 2, r, k, h: lossF(x, z) }); }
     quads.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineWidth = scale * (dark ? 0.0036 : 0.0022); ctx!.strokeStyle = dark ? mixc(C.soft, C.mint, 0.3) : mixc(C.sage, C.deep, 0.4);
     for (const q of quads) { const t = Math.min(1, Math.max(0, (q.h + 0.45) / 0.9)); ctx!.fillStyle = mixc(C.bg, dark ? C.pale : C.mint, 0.3 + t * 0.6); const A = G[q.r][q.k], B = G[q.r][q.k + 1], D = G[q.r + 1][q.k + 1], E = G[q.r + 1][q.k]; ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.lineTo(D[0], D[1]); ctx!.lineTo(E[0], E[1]); ctx!.closePath(); ctx!.fill(); ctx!.globalAlpha = a * (dark ? 1 : 0.5); ctx!.stroke(); ctx!.globalAlpha = a; }
-    const T = 5600, kk = reduce ? PATH.length - 1 : Math.min(PATH.length - 1, Math.floor(((now - phaseT0) % T) / (T - 900) * PATH.length)); const pp = PATH.map((p) => proj(p, v));
+    const T = 5600, tH = Math.max(0, clock(5, now) * 1000), kk = reduce ? PATH.length - 1 : Math.min(PATH.length - 1, Math.floor((tH % T) / (T - 900) * PATH.length)); const pp = PATH.map((p) => proj(p, v));
     // the trajectory is traced as the optimiser moves, then held briefly before it restarts
     ctx!.strokeStyle = dark ? C.mint : C.deep; ctx!.lineWidth = scale * 0.009; ctx!.lineCap = 'round'; ctx!.lineJoin = 'round'; ctx!.globalAlpha = a * 0.9; ctx!.beginPath(); for (let i = 0; i <= kk; i++) { const p = pp[i]; if (i) ctx!.lineTo(p[0], p[1]); else ctx!.moveTo(p[0], p[1]); } ctx!.stroke(); ctx!.globalAlpha = a;
     ctx!.fillStyle = C.bg; ctx!.strokeStyle = dark ? C.mint : C.deep; ctx!.lineWidth = scale * 0.006; ctx!.beginPath(); ctx!.arc(pp[0][0], pp[0][1], scale * 0.018, 0, TAU); ctx!.fill(); ctx!.stroke();
     const e0 = pp[pp.length - 1]; ctx!.fillStyle = dark ? C.mint : C.deep; ctx!.beginPath(); ctx!.arc(e0[0], e0[1], scale * 0.016, 0, TAU); ctx!.fill();
     const m = pp[kk]; ctx!.fillStyle = C.accent; ctx!.beginPath(); ctx!.arc(m[0], m[1], scale * 0.02, 0, TAU); ctx!.fill(); ctx!.globalAlpha = 1;
-    lossListeners.forEach((cb) => cb(lossF(PATH[kk][0] / LS, PATH[kk][2] / LS)));
+    if (a > 0.5) lossListeners.forEach((cb) => cb(lossF(PATH[kk][0] / LS, PATH[kk][2] / LS)));
   }
+  function drawObject(i: number, v: Vw, a: number, now: number) { if (i === 0) drawBrain(a, now); else if (i === 1) drawDNA(v, a); else if (i === 2) drawMolecule(v, a); else if (i === 3) drawProtein(v, a, now); else if (i === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
   function draw(now: number) {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0); ctx!.clearRect(0, 0, w, h);
-    const v = view(now);
-    if (structAlpha > 0) { const a = structAlpha; if (idx === 0) drawBrain(a, now); else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a, now); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
-    if (layerShown && (idx !== 3 || structAlpha <= 0)) { layer?.hide(); layerShown = false; }
-    if (idx !== 5) lossListeners.forEach((cb) => cb(null));
-    drawParticles(v);
+    const vIn = view(idx, now), vOut = prev >= 0 ? view(prev, now) : null;
+    let proteinDrawn = false;
+    if (vOut && outA > 0) { drawObject(prev, vOut, outA, now); if (prev === 3) proteinDrawn = true; }
+    if (inA > 0) { drawObject(idx, vIn, inA, now); if (idx === 3) proteinDrawn = true; }
+    if (layerShown && !proteinDrawn) { layer?.hide(); layerShown = false; }
+    if (!(idx === 5 && inA > 0.5)) lossListeners.forEach((cb) => cb(null));
+    drawParticles(now, vIn, vOut);
   }
   let raf = 0, running = false, visible = true, tabVisible = !document.hidden;
   const loop = (now: number) => { if (!running) return; step(now); draw(now); raf = requestAnimationFrame(loop); };
@@ -209,8 +233,8 @@ export function mount(canvas: HTMLCanvasElement, opts: Theme & { hold?: number; 
   const stop = () => { running = false; cancelAnimationFrame(raf); };
   const onVis = () => { tabVisible = !document.hidden; if (tabVisible) start(); else stop(); };
   let io: IntersectionObserver | undefined;
-  if (reduce) { draw(0); } else { phaseT0 = performance.now(); io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) start(); else stop(); }, { threshold: 0.02 }); io.observe(canvas); document.addEventListener('visibilitychange', onVis); }
-  return { index: () => idx, onChange(cb) { listeners.push(cb); }, onLoss(cb) { lossListeners.push(cb); }, setProteinLayer(l) { layer = l; if (reduce) draw(0); },
+  if (reduce) { useLayer = !!(layer && layer.ready); draw(0); } else { const t = performance.now(); phaseT0 = t - IN0 * TRANS; startAt[idx] = phaseT0; useLayer = !!(layer && layer.ready); io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) start(); else stop(); }, { threshold: 0.02 }); io.observe(canvas); document.addEventListener('visibilitychange', onVis); }
+  return { index: () => idx, onChange(cb) { listeners.push(cb); }, onLoss(cb) { lossListeners.push(cb); }, setProteinLayer(l) { layer = l; if (reduce) { useLayer = !!(l && l.ready); draw(0); } },
     retheme(t) { Object.assign(C, t); dark = !!t.dark; ramp = Array.from({ length: 8 }, (_, k) => mixc(C.deep, C.accent, k / 7)); if (reduce) draw(0); },
     dispose() { layer?.hide(); stop(); ro.disconnect(); io?.disconnect(); document.removeEventListener('visibilitychange', onVis); host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave); } };
 }
