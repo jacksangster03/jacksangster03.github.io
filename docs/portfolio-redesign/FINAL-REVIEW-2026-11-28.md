@@ -111,3 +111,10 @@ Branches `refine/visual-audit` (site) and `refine/light` (profile), both fast-fo
 - Contact navigation: active while the footer is in view, restored on scrolling up; direct `#contact` links work on every page (the Projects explorer now keeps the URL hash); mobile menu too.
 - AI Memory Lab: "[YOU] on AI + X" attribution with the 20-of-200+ selection, confirmed by Jack on 29 Nov.
 - Live checks (`screenshots-live3/`): light and dark WebGL brain, hold without particles, transition with particles, phone hero and footer; profile light hold, rotation confirmed by pixel difference, transition, phone.
+
+
+## 10. Brain image pass (29 Nov 2026, published)
+
+The hero brain is now Jack's supplied translucent render (`site/src/assets/brain-dark.webp` 271 KB, `brain-light.webp` 171 KB): black-to-alpha conversion, 90 px edge feather, glow confined to the body; the light variant is built from a texture-derived silhouette with deeper forest tones, a local-contrast lift on the folds and a tighter edge. The image floats (slow drift, 1.2 percent breathing, pointer parallax) while particles gather onto anchors sampled from its silhouette and dissolve away again. The same two files drive the README entrance (SMIL drift and breathing). The WebGL renderer, mesh data and pre-rendered strip were removed. README typing is character-stepped so only whole glyphs ever show and exactly one cursor follows the last character.
+
+Live checks (`screenshots-live4/`, profile `docs/previews/live4/`): both palettes on both platforms, phone width, 121 fps, no console errors, tooltip by hover and tap, footer gaps 88 px, direct `#contact` link, CV unchanged, refresh workflow green with no private data.
