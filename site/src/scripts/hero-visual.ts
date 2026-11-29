@@ -8,8 +8,7 @@
 
 import dopamine from '../data/dopamine.json';
 import chkb from '../data/chkb_cartoon.json';
-import brain from '../data/brain.json';
-import brainMesh from '../data/brain-mesh.json';
+import brainAnchors from '../data/brain-anchors.json';
 
 type V3 = [number, number, number];
 const TAU = Math.PI * 2;
@@ -31,7 +30,7 @@ function finalize(pts: V3[], rand: () => number, tintP = 0.015): Shape {
   for (let i = 0; i < n; i++) { size[i] = 1.2 + rand() * 0.9; tint[i] = rand() < tintP ? 1 : 0; }
   return { pts, size, tint };
 }
-function brainPts(n: number): V3[] { const src = brain.pts as number[][]; const out: V3[] = []; for (let i = 0; i < n; i++) { const p = src[i % src.length]; out.push([p[0] * 1.02, p[1] * 1.02, p[2] * 1.02]); } return out; }
+function brainPts(n: number, rand: () => number): V3[] { const src = brainAnchors.pts as number[][]; const out: V3[] = []; for (let i = 0; i < n; i++) { const p = src[i % src.length]; out.push([p[0] * 0.92, p[1] * 0.92, (rand() - 0.5) * 0.12]); } return out; }
 const DNA = { turns: 1.9, R: 0.3, H: 1.55, rungs: 17 };
 function dnaPts(n: number, rand: () => number): V3[] { const out: V3[] = []; for (let i = 0; i < n; i++) { const t = rand(), s = i % 2, a = t * DNA.turns * TAU + s * Math.PI, r = rand() < 0.7 ? DNA.R : DNA.R * (1 - 2 * rand()); out.push([Math.cos(a) * r, (t - 0.5) * DNA.H, Math.sin(a) * r]); } return out; }
 const MOL = (() => {
@@ -56,18 +55,6 @@ function lossPts(n: number, rand: () => number): V3[] { const out: V3[] = []; fo
 function descent(steps = 140) { let x = 0.95, z = -0.9; const path: V3[] = [], h = 1e-3, lr = 0.06; for (let k = 0; k < steps; k++) { path.push([x * LS, lossF(x, z), z * LS]); const gx = (lossF(x + h, z) - lossF(x - h, z)) / (2 * h), gz = (lossF(x, z + h) - lossF(x, z - h)) / (2 * h); x -= lr * gx; z -= lr * gz; } return path; }
 const PATH = descent();
 
-const MESH = (() => {
-  const V: number[] = [], F: number[] = [], SU: number[] = [];
-  for (const hm of brainMesh.hemi as { v: number[][]; f: number[][]; sulc: number[] }[]) {
-    const base = V.length / 3; for (const p of hm.v) V.push(p[0], p[1], p[2]);
-    const cen = [0, 0, 0]; hm.v.forEach((p) => { cen[0] += p[0] / hm.v.length; cen[1] += p[1] / hm.v.length; cen[2] += p[2] / hm.v.length; });
-    let vote = 0;
-    for (const [a, b, d] of hm.f) { const A = hm.v[a], B = hm.v[b], D = hm.v[d]; const nx = (B[1] - A[1]) * (D[2] - A[2]) - (B[2] - A[2]) * (D[1] - A[1]), ny = (B[2] - A[2]) * (D[0] - A[0]) - (B[0] - A[0]) * (D[2] - A[2]), nz = (B[0] - A[0]) * (D[1] - A[1]) - (B[1] - A[1]) * (D[0] - A[0]); vote += Math.sign(nx * ((A[0] + B[0] + D[0]) / 3 - cen[0]) + ny * ((A[1] + B[1] + D[1]) / 3 - cen[1]) + nz * ((A[2] + B[2] + D[2]) / 3 - cen[2])); }
-    for (const [a, b, d] of hm.f) { if (vote < 0) F.push(base + a, base + d, base + b); else F.push(base + a, base + b, base + d); SU.push((hm.sulc[a] + hm.sulc[b] + hm.sulc[d]) / 3); }
-  }
-  // fsaverage4 as shipped (10.7k faces): one subdivision level looked smoother but halved the frame rate to 15 fps
-  return { V: Float32Array.from(V), F: Uint32Array.from(F), SU: Float32Array.from(SU), nF: F.length / 3, nV: V.length / 3 };
-})();
 const SMOOTH = (() => {
   const out: ({ p: V3; ss: string; res: number; k: number } | null)[] = [];
   for (let i = 0; i < CA.length - 1; i++) { if (BREAKS.has(i)) { out.push(null); continue; } const p0 = CA[Math.max(0, i - 1)], p1 = CA[i], p2 = CA[i + 1], p3 = CA[Math.min(CA.length - 1, i + 2)]; for (let k = 0; k < 4; k++) { const t = k / 4, t2 = t * t, t3 = t2 * t; const q = [0, 1, 2].map((d) => 0.5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3)) as V3; out.push({ p: q, ss: SS[i], res: i, k }); } }
@@ -79,18 +66,17 @@ const SMOOTH = (() => {
 export interface Handle { index: () => number; dispose: () => void; onChange: (cb: (i: number) => void) => void; onLoss: (cb: (v: number | null) => void) => void }
 export interface Colours { accent: string; mint: string; deep: string; sage: string; pale: string; white: string; slate: string; bg: string; ink: string; dark?: boolean }
 
-export interface BrainGL { render: (o: { ry: number; rx: number; bob?: number; scale: number; alpha?: number; palette?: { deep: string; mid: string; light: string; rim: string }; objScale?: number; dpr?: number }) => void; clear: () => void; dispose: () => void }
-export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number; gl?: BrainGL | null; glCanvas?: HTMLCanvasElement | null; brainPalette?: { deep: string; mid: string; light: string; rim: string } }): Handle {
+export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number; brainImage?: HTMLImageElement | null }): Handle {
   const ctx = canvas.getContext('2d');
   const noop: Handle = { index: () => 0, dispose() {}, onChange() {}, onLoss() {} };
   if (!ctx) return noop;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dpr = Math.min(devicePixelRatio || 1, 2);
   const N = 1700; const rand = rng(20261128);
-  const shapes: Shape[] = [brainPts(N), dnaPts(N, rand), molPts(N, rand), protPts(N, rand), netPts(N, rand), lossPts(N, rand)].map((p) => finalize(p, rand));
+  const shapes: Shape[] = [brainPts(N, rand), dnaPts(N, rand), molPts(N, rand), protPts(N, rand), netPts(N, rand), lossPts(N, rand)].map((p) => finalize(p, rand));
   const FORM = 1200, REVEAL = 600, HOLD = opts.hold ?? 6000, FADE = 600;
   let w = 0, h = 0, cx = 0, cy = 0, scale = 1;
-  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; if (opts.glCanvas) { opts.glCanvas.width = w * dpr; opts.glCanvas.height = h * dpr; } cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5; };
+  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5; };
   resize(); const ro = new ResizeObserver(resize); ro.observe(canvas);
 
   let idx = 0, phase: 'form' | 'reveal' | 'hold' | 'fade' = 'reveal', phaseT0 = 0, structAlpha = reduce ? 1 : 0;
@@ -119,10 +105,10 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     else { structAlpha = Math.max(0, 1 - t / FADE); if (t >= FADE) { structAlpha = 0; startTransition(now); } }
   }
   function view(now: number) {
-    const t = now / 1000; const spin = [0.35, 0.8, 0.8, 0.5, 0, 0.25][idx];
-    const base = [1.42, 0.35, 0, 0.9, 0, 0.75][idx], bx = [0.08, 0.12, 0, 0.35, 0, 0.62][idx];
-    const ry = base + Math.sin(t * 0.25) * 0.35 * spin + (idx === 4 ? Math.sin(t * 0.4) * 0.25 : 0) + px * 0.35;
-    const rx = bx + py * 0.18 + Math.sin(t * 0.45) * 0.03;
+    const t = now / 1000; const spin = [0, 0.8, 0.8, 0.5, 0, 0.25][idx];
+    const base = [0, 0.35, 0, 0.9, 0, 0.75][idx], bx = [0, 0.12, 0, 0.35, 0, 0.62][idx];
+    const ry = base + Math.sin(t * 0.25) * 0.35 * spin + (idx === 4 ? Math.sin(t * 0.4) * 0.25 : 0) + px * (idx === 0 ? 0.08 : 0.35);
+    const rx = bx + py * (idx === 0 ? 0.05 : 0.18) + Math.sin(t * 0.45) * 0.03;
     return { cy1: Math.cos(ry), sy1: Math.sin(ry), cx1: Math.cos(rx), sx1: Math.sin(rx), bob: Math.sin(t * 0.9) * 0.02, ry, rx };
   }
   type Vw = ReturnType<typeof view>;
@@ -144,25 +130,12 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     for (let k = 0; k < N; k++) { const i = order[k], z = P[i * 3 + 2], depth = depthOf(z); const r = Math.max(0.25, (0.55 + depth * 1.1) * curSize[i] * (1 - 0.3 * dim)); ctx!.globalAlpha = (0.3 + depth * 0.65) * pa; ctx!.fillStyle = tg.tint[i] ? (dark ? C.white : C.accent) : ramp[Math.round(depth * 7)]; ctx!.beginPath(); ctx!.arc(P[i * 3], P[i * 3 + 1], r, 0, TAU); ctx!.fill(); }
     ctx!.globalAlpha = 1;
   }
-  const FV = new Float32Array(MESH.nV * 3); const fz = new Float32Array(MESH.nF); const fidx = new Int32Array(MESH.nF); const VN = new Float32Array(MESH.nV * 3); const VL = new Float32Array(MESH.nV);
-  function drawBrain(v: Vw, a: number) {
-    for (let i = 0; i < MESH.nV; i++) { const q = rotv([MESH.V[i * 3] * 1.02, MESH.V[i * 3 + 1] * 1.02, MESH.V[i * 3 + 2] * 1.02], v); FV[i * 3] = q[0]; FV[i * 3 + 1] = q[1]; FV[i * 3 + 2] = q[2]; }
-    let n = 0;
-    for (let f = 0; f < MESH.nF; f++) { const a0 = MESH.F[f * 3] * 3, b0 = MESH.F[f * 3 + 1] * 3, d0 = MESH.F[f * 3 + 2] * 3; const nz = (FV[b0] - FV[a0]) * (FV[d0 + 1] - FV[a0 + 1]) - (FV[b0 + 1] - FV[a0 + 1]) * (FV[d0] - FV[a0]); if (nz <= 0) continue; fidx[n] = f; fz[f] = (FV[a0 + 2] + FV[b0 + 2] + FV[d0 + 2]) / 3; n++; }
-    const vis = Array.from(fidx.subarray(0, n)).sort((p, q) => fz[q] - fz[p]);
-    // smooth shading: per-vertex normals (mean of adjacent face normals), lit once per vertex, averaged per face
-    VN.fill(0);
-    for (let f = 0; f < MESH.nF; f++) { const a0 = MESH.F[f * 3] * 3, b0 = MESH.F[f * 3 + 1] * 3, d0 = MESH.F[f * 3 + 2] * 3; const ux = FV[b0] - FV[a0], uy = FV[b0 + 1] - FV[a0 + 1], uz = FV[b0 + 2] - FV[a0 + 2], vx = FV[d0] - FV[a0], vy = FV[d0 + 1] - FV[a0 + 1], vz = FV[d0 + 2] - FV[a0 + 2]; const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; for (const i of [a0, b0, d0]) { VN[i] += nx; VN[i + 1] += ny; VN[i + 2] += nz; } }
-    for (let i = 0; i < MESH.nV; i++) { let nx = VN[i * 3], ny = VN[i * 3 + 1], nz = VN[i * 3 + 2]; const L = Math.hypot(nx, ny, nz) || 1; nx /= L; ny /= L; nz /= L; if (nz > 0) { nx = -nx; ny = -ny; nz = -nz; } VL[i] = Math.max(0, Math.min(1, 0.3 + 0.7 * (nx * -0.3 + ny * 0.42 + nz * -0.75))); }
-    ctx!.globalAlpha = a; ctx!.lineWidth = 0.6; ctx!.lineJoin = 'round';
-    for (const f of vis) {
-      const a0 = MESH.F[f * 3] * 3, b0 = MESH.F[f * 3 + 1] * 3, d0 = MESH.F[f * 3 + 2] * 3;
-      const lit = (VL[a0 / 3] + VL[b0 / 3] + VL[d0 / 3]) / 3; const sul = Math.max(0, Math.min(1, (MESH.SU[f] + 0.5) / 1.5));
-      const base = mixc(dark ? C.sage : C.pale, dark ? C.deep : C.accent, 0.08 + sul * 0.9); const col = mixc(mixc(C.deep, base, 0.3), mixc(base, C.white, dark ? 0.1 : 0.18), lit);
-      const s0 = 3 / (3 + FV[a0 + 2]), s1 = 3 / (3 + FV[b0 + 2]), s2 = 3 / (3 + FV[d0 + 2]);
-      ctx!.fillStyle = col; ctx!.strokeStyle = col; ctx!.beginPath(); ctx!.moveTo(cx + FV[a0] * s0 * scale, cy - (FV[a0 + 1] + v.bob) * s0 * scale); ctx!.lineTo(cx + FV[b0] * s1 * scale, cy - (FV[b0 + 1] + v.bob) * s1 * scale); ctx!.lineTo(cx + FV[d0] * s2 * scale, cy - (FV[d0 + 1] + v.bob) * s2 * scale); ctx!.closePath(); ctx!.fill(); ctx!.stroke();
-    }
-    ctx!.globalAlpha = 1;
+  function drawBrain(v: Vw, a: number, now: number) {
+    const img = opts.brainImage; if (!img || !img.complete || !img.naturalWidth) return;
+    // float: slow drift and a breathing scale; parallax: the pointer shifts the image a little against the particles
+    const t = now / 1000; const size = scale * 1.9 * (1 + Math.sin(t * 0.5) * 0.012);
+    const dx = Math.sin(t * 0.37) * scale * 0.025 + px * scale * 0.05, dy = (Math.sin(t * 0.9) * 0.02 + Math.cos(t * 0.23) * 0.015) * scale * -1 + py * scale * 0.04;
+    ctx!.globalAlpha = a; ctx!.drawImage(img, cx - size / 2 + dx, cy - size / 2 + dy, size, size); ctx!.globalAlpha = 1;
   }
   function drawDNA(v: Vw, a: number) {
     const steps = 150; const strands = [0, 1].map((s) => Array.from({ length: steps + 1 }, (_, i) => { const t = i / steps, an = t * DNA.turns * TAU + s * Math.PI; return proj([Math.cos(an) * DNA.R, (t - 0.5) * DNA.H, Math.sin(an) * DNA.R], v); }));
@@ -218,9 +191,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   function draw(now: number) {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0); ctx!.clearRect(0, 0, w, h);
     const v = view(now);
-    const glb = opts.gl;
-    if (glb) { if (idx === 0 && structAlpha > 0) glb.render({ ry: v.ry, rx: v.rx, bob: v.bob, scale, alpha: structAlpha, palette: opts.brainPalette, dpr }); else glb.clear(); }
-    if (structAlpha > 0) { const a = structAlpha; if (idx === 0) { if (!glb) drawBrain(v, a); } else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
+    if (structAlpha > 0) { const a = structAlpha; if (idx === 0) drawBrain(v, a, now); else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
     if (idx !== 5) lossListeners.forEach((cb) => cb(null));
     drawParticles(v);
   }

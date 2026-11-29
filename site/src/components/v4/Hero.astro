@@ -26,7 +26,6 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
       </span></div>
     </div>
     <figure class="hvis" data-hvis tabindex="0" role="img" aria-label={`Scientific object: ${SHAPES[0].caption}. Hover, tap or focus for details.`} aria-describedby="hero-tip">
-      <canvas data-gl aria-hidden="true"></canvas>
       <canvas data-canvas aria-hidden="true"></canvas>
       <div class="tip" id="hero-tip" role="tooltip" data-tip hidden><b data-tip-title>{SHAPES[0].caption}</b><span data-tip-detail>{SHAPES[0].detail}</span><span class="loss mono" data-loss hidden></span></div>
     </figure>
@@ -36,19 +35,16 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
 
 <script>
   import { mount, SHAPES } from '../../scripts/hero-visual';
-  import { createBrainGL, BRAIN_PALETTES } from '../../scripts/brain-gl.js';
-  import brainUrl from '../../assets/brain.bin?url';
+  import brainLight from '../../assets/brain-light.webp?url';
+  import brainDark from '../../assets/brain-dark.webp?url';
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const canvas = hero?.querySelector<HTMLCanvasElement>('[data-canvas]');
   const fig = hero?.querySelector<HTMLElement>('[data-hvis]'), tip = hero?.querySelector<HTMLElement>('[data-tip]'), tipT = hero?.querySelector<HTMLElement>('[data-tip-title]'), tipD = hero?.querySelector<HTMLElement>('[data-tip-detail]'), lossEl = hero?.querySelector<HTMLElement>('[data-loss]');
   const colours = () => { const cs = getComputedStyle(document.documentElement); const g = (k: string) => cs.getPropertyValue(k).trim(); const dark = document.documentElement.dataset.theme === 'dark'; return { accent: g('--accent'), mint: dark ? '#d7f5e6' : '#cfe9da', deep: dark ? '#2f7d5f' : '#0f5c40', sage: dark ? '#7fa894' : '#9bbfae', pale: dark ? '#1d4a3c' : '#e4efe8', white: dark ? '#f2f7f4' : '#ffffff', slate: dark ? '#9fb3bb' : '#5c6f78', bg: g('--bg'), ink: g('--ink'), dark }; };
-  const glCanvas = hero?.querySelector<HTMLCanvasElement>('[data-gl]');
-  let gl: Awaited<ReturnType<typeof createBrainGL>> = null;
   const isDark = () => document.documentElement.dataset.theme === 'dark';
-  const mountAll = () => mount(canvas!, { ...colours(), gl, glCanvas, brainPalette: isDark() ? BRAIN_PALETTES.dark : BRAIN_PALETTES.light });
+  const imgs = { light: new Image(), dark: new Image() }; imgs.light.src = brainLight; imgs.dark.src = brainDark;
+  const mountAll = () => mount(canvas!, { ...colours(), brainImage: imgs[isDark() ? 'dark' : 'light'] });
   let handle = canvas ? mountAll() : null;
-  // the WebGL cortex loads after first paint (about 700 KB); until then the 2-D mesh brain draws
-  if (glCanvas && canvas) createBrainGL(glCanvas, brainUrl).then((g) => { gl = g; if (!g) return; handle?.dispose(); handle = mountAll(); wire(); }).catch(() => {});
   const wire = () => { handle?.onChange((i) => { if (tipT) tipT.textContent = SHAPES[i].caption; if (tipD) tipD.textContent = SHAPES[i].detail; fig?.setAttribute('aria-label', `Scientific object: ${SHAPES[i].caption}. Hover, tap or focus for details.`); if (lossEl) lossEl.hidden = i !== 5; }); handle?.onLoss((v) => { if (lossEl && v !== null) lossEl.textContent = `loss ${v.toFixed(3)}`; }); };
   // details on demand: hover, keyboard focus, or a tap on touch screens; Escape closes
   if (fig && tip) { const show = (on: boolean) => { tip.hidden = !on; }; let pinned = false; fig.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') e.preventDefault(); }); fig.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(true); }); fig.addEventListener('pointerleave', () => { if (!pinned) show(false); }); fig.addEventListener('focus', () => show(true)); fig.addEventListener('blur', () => { pinned = false; show(false); }); fig.addEventListener('click', (e) => { if ((e as PointerEvent).pointerType === 'touch' || matchMedia('(hover: none)').matches) { pinned = !pinned; show(pinned); } }); fig.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = false; show(false); } }); }
@@ -92,7 +88,6 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   .btn.ghost { border-color: transparent; color: var(--muted); } .btn.ghost:hover { color: var(--ink); background: var(--surface); }
   .hvis { margin: 0; position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; }
   .hvis canvas { width: min(100%, 74vh); aspect-ratio: 1; display: block; }
-  .hvis [data-gl] { position: absolute; inset: 0; margin: auto; pointer-events: none; }
   .hvis { display: grid; place-items: center; }
   .figure .hvis { border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); padding: var(--s3) var(--s4); gap: 2px; }
   .figure .hvis canvas { width: min(100%, 52vh); }
