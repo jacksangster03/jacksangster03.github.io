@@ -149,21 +149,21 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   const SIG = (() => { const r = rng(11); return EDGES.map((e) => ({ e, on: r() < 0.12, off: r() * 3 })).filter((s) => s.on); })();
   function drawNetwork(v: Vw, a: number, now: number) {
     ctx!.lineCap = 'round';
-    for (const [p, q, wgt] of EDGES) { const A = proj(p, v), B = proj(q, v); ctx!.strokeStyle = mixc(C.sage, C.deep, dark ? wgt * 0.4 : wgt); ctx!.lineWidth = scale * (0.0025 + 0.0035 * wgt); ctx!.globalAlpha = a * (0.3 + 0.35 * wgt); ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.stroke(); }
+    for (const [p, q, wgt] of EDGES) { const A = proj(p, v), B = proj(q, v); ctx!.strokeStyle = dark ? mixc(C.soft, C.mint, wgt * 0.5) : mixc(C.sage, C.deep, wgt); ctx!.lineWidth = scale * (dark ? 0.0032 + 0.004 * wgt : 0.0025 + 0.0035 * wgt); ctx!.globalAlpha = a * (dark ? 0.45 + 0.4 * wgt : 0.3 + 0.35 * wgt); ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.stroke(); }
     ctx!.globalAlpha = a;
     for (const s of SIG) { const t = ((now / 1000 + s.off) % 2.4) / 2.4; const [p, q] = s.e; const A = proj(p, v), B = proj(q, v); ctx!.fillStyle = C.soft; ctx!.beginPath(); ctx!.arc(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, scale * 0.012, 0, TAU); ctx!.fill(); }
-    for (const row of NODES) for (const p of row) { const q = proj(p, v); ctx!.fillStyle = C.accent; ctx!.beginPath(); ctx!.arc(q[0], q[1], scale * 0.022, 0, TAU); ctx!.fill(); }
+    for (const row of NODES) for (const p of row) { const q = proj(p, v); ctx!.fillStyle = dark ? C.soft : C.accent; ctx!.beginPath(); ctx!.arc(q[0], q[1], scale * 0.022, 0, TAU); ctx!.fill(); }
     ctx!.globalAlpha = 1;
   }
   function drawLoss(v: Vw, a: number, now: number) {
     const n = 30; const G: [number, number, number][][] = []; for (let r = 0; r <= n; r++) { G.push([]); for (let k = 0; k <= n; k++) { const x = (k / n - 0.5) * 2.3, z = (r / n - 0.5) * 2.3; G[r].push(proj([x * LS, lossF(x, z), z * LS], v)); } }
     const quads: { z: number; r: number; k: number; h: number }[] = []; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) { const x = ((k + 0.5) / n - 0.5) * 2.3, z = ((r + 0.5) / n - 0.5) * 2.3; quads.push({ z: (G[r][k][2] + G[r + 1][k + 1][2]) / 2, r, k, h: lossF(x, z) }); }
-    quads.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineWidth = scale * (dark ? 0.0028 : 0.0022); ctx!.strokeStyle = dark ? C.sage : mixc(C.sage, C.deep, 0.4);
-    for (const q of quads) { const t = Math.min(1, Math.max(0, (q.h + 0.45) / 0.9)); ctx!.fillStyle = mixc(C.bg, dark ? C.pale : C.mint, 0.3 + t * 0.6); const A = G[q.r][q.k], B = G[q.r][q.k + 1], D = G[q.r + 1][q.k + 1], E = G[q.r + 1][q.k]; ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.lineTo(D[0], D[1]); ctx!.lineTo(E[0], E[1]); ctx!.closePath(); ctx!.fill(); ctx!.globalAlpha = a * (dark ? 0.75 : 0.5); ctx!.stroke(); ctx!.globalAlpha = a; }
+    quads.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineWidth = scale * (dark ? 0.0036 : 0.0022); ctx!.strokeStyle = dark ? C.soft : mixc(C.sage, C.deep, 0.4);
+    for (const q of quads) { const t = Math.min(1, Math.max(0, (q.h + 0.45) / 0.9)); ctx!.fillStyle = mixc(C.bg, dark ? C.pale : C.mint, 0.3 + t * 0.6); const A = G[q.r][q.k], B = G[q.r][q.k + 1], D = G[q.r + 1][q.k + 1], E = G[q.r + 1][q.k]; ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.lineTo(D[0], D[1]); ctx!.lineTo(E[0], E[1]); ctx!.closePath(); ctx!.fill(); ctx!.globalAlpha = a * (dark ? 0.9 : 0.5); ctx!.stroke(); ctx!.globalAlpha = a; }
     const T = 5200, kk = reduce ? PATH.length - 1 : Math.floor(((now - phaseT0) % T) / T * PATH.length); const pp = PATH.map((p) => proj(p, v));
-    ctx!.strokeStyle = C.deep; ctx!.lineWidth = scale * 0.009; ctx!.lineCap = 'round'; ctx!.lineJoin = 'round'; ctx!.globalAlpha = a * 0.9; ctx!.beginPath(); pp.forEach((p, i) => (i ? ctx!.lineTo(p[0], p[1]) : ctx!.moveTo(p[0], p[1]))); ctx!.stroke(); ctx!.globalAlpha = a;
-    ctx!.fillStyle = C.bg; ctx!.strokeStyle = C.deep; ctx!.lineWidth = scale * 0.006; ctx!.beginPath(); ctx!.arc(pp[0][0], pp[0][1], scale * 0.018, 0, TAU); ctx!.fill(); ctx!.stroke();
-    const e0 = pp[pp.length - 1]; ctx!.fillStyle = C.deep; ctx!.beginPath(); ctx!.arc(e0[0], e0[1], scale * 0.016, 0, TAU); ctx!.fill();
+    ctx!.strokeStyle = dark ? C.mint : C.deep; ctx!.lineWidth = scale * 0.009; ctx!.lineCap = 'round'; ctx!.lineJoin = 'round'; ctx!.globalAlpha = a * 0.9; ctx!.beginPath(); pp.forEach((p, i) => (i ? ctx!.lineTo(p[0], p[1]) : ctx!.moveTo(p[0], p[1]))); ctx!.stroke(); ctx!.globalAlpha = a;
+    ctx!.fillStyle = C.bg; ctx!.strokeStyle = dark ? C.mint : C.deep; ctx!.lineWidth = scale * 0.006; ctx!.beginPath(); ctx!.arc(pp[0][0], pp[0][1], scale * 0.018, 0, TAU); ctx!.fill(); ctx!.stroke();
+    const e0 = pp[pp.length - 1]; ctx!.fillStyle = dark ? C.mint : C.deep; ctx!.beginPath(); ctx!.arc(e0[0], e0[1], scale * 0.016, 0, TAU); ctx!.fill();
     const m = pp[kk]; ctx!.fillStyle = C.accent; ctx!.beginPath(); ctx!.arc(m[0], m[1], scale * 0.02, 0, TAU); ctx!.fill(); ctx!.globalAlpha = 1;
     lossListeners.forEach((cb) => cb(lossF(PATH[kk][0] / LS, PATH[kk][2] / LS)));
   }
