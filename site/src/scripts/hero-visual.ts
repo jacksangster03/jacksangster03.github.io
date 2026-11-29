@@ -2,8 +2,10 @@
 // cortex mesh with sulcal depth), a DNA double helix, dopamine (RDKit geometry), choline kinase beta (PDB
 // 3FEG cartoon from the Cα trace and HELIX/SHEET records), a neural network with signals, and gradient
 // descent on a loss surface. Timeline per object: particles gather (1.2 s), structure reveals over them
-// (0.6 s), holds and rotates (6 s) with the particles kept as fine dots on the surface, dissolves (1.2 s)
-// while the particles drift to the next object. Pointer: rotates the object a little, pushes particles.
+// (0.6 s), holds (6 s) with the particles hidden, dissolves (0.6 s) while the particles drift to the next
+// object. Motion while held: the brain floats and tilts, DNA and dopamine turn about their axes, the
+// protein is a 90-frame PyMOL turntable (sprite sheet, lazy loaded), signals cross the network as it
+// sways in depth, the descent is traced on a slowly turning surface. Pointer: nudges the rotation.
 // Reduced motion: first object, fully formed, static. No captions; the host shows details on demand.
 
 import dopamine from '../data/dopamine.json';
@@ -46,7 +48,7 @@ const MOL = (() => {
 function molPts(n: number, rand: () => number): V3[] { const out: V3[] = []; const A = MOL.atoms, B = MOL.bonds; for (let i = 0; i < n; i++) { if (rand() < 0.45) { const a = A[Math.floor(rand() * A.length)].p, r = 0.05 + rand() * 0.1, t = rand() * TAU, u = rand() * 2 - 1, s = Math.sqrt(1 - u * u); out.push([a[0] + Math.cos(t) * r * s, a[1] + Math.sin(t) * r * s, a[2] + u * r]); } else { const [p, q] = B[Math.floor(rand() * B.length)], t = rand(); const a = A[p].p, b = A[q].p; out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]); } } return out; }
 function protPts(n: number, rand: () => number): V3[] { const src = proteinAnchors.pts as number[][]; const out: V3[] = []; for (let i = 0; i < n; i++) { const p = src[i % src.length]; out.push([p[0] * 1.02, p[1] * 1.02, (rand() - 0.5) * 0.12]); } return out; }
 const LAYERS = [3, 5, 6, 5, 2];
-const NODES: V3[][] = LAYERS.map((c, li) => Array.from({ length: c }, (_, k) => [(li / (LAYERS.length - 1) - 0.5) * 1.75, (k - (c - 1) / 2) * 0.31, 0] as V3));
+const NODES: V3[][] = LAYERS.map((c, li) => Array.from({ length: c }, (_, k) => [(li / (LAYERS.length - 1) - 0.5) * 1.75, (k - (c - 1) / 2) * 0.31, (k % 2 ? 0.11 : -0.11) * (1 - Math.abs(li - 2) * 0.18) + Math.sin(li * 1.7 + k) * 0.04] as V3));
 const EDGES: [V3, V3, number][] = []; { const r = rng(7); for (let li = 0; li < LAYERS.length - 1; li++) for (const a of NODES[li]) for (const b of NODES[li + 1]) EDGES.push([a, b, r()]); }
 function netPts(n: number, rand: () => number): V3[] { const out: V3[] = []; for (let i = 0; i < n; i++) { if (rand() < 0.2) { const row = NODES[Math.floor(rand() * NODES.length)], p = row[Math.floor(rand() * row.length)]; const t = rand() * TAU, r = 0.06 * Math.sqrt(rand()); out.push([p[0] + Math.cos(t) * r, p[1] + Math.sin(t) * r, (rand() - 0.5) * 0.05]); } else { const [a, b] = EDGES[Math.floor(rand() * EDGES.length)], t = rand(); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0]); } } return out; }
 const LS = 0.72; // loss surface footprint scale in the unit box
@@ -56,12 +58,14 @@ const PATH = descent();
 
 
 
-export interface Handle { index: () => number; dispose: () => void; onChange: (cb: (i: number) => void) => void; onLoss: (cb: (v: number | null) => void) => void }
+export interface Handle { index: () => number; dispose: () => void; onChange: (cb: (i: number) => void) => void; onLoss: (cb: (v: number | null) => void) => void; setProteinSheet: (img: HTMLImageElement | null) => void }
+export const SHEET = { frames: 90, cols: 10, cell: 400, degPerFrame: 4 };
 export interface Colours { accent: string; mint: string; soft: string; deep: string; sage: string; pale: string; white: string; slate: string; bg: string; ink: string; dark?: boolean }
 
-export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number; brainImage?: HTMLImageElement | null; proteinImage?: HTMLImageElement | null }): Handle {
+export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number; brainImage?: HTMLImageElement | null; proteinImage?: HTMLImageElement | null; proteinSheet?: HTMLImageElement | null }): Handle {
+  let sheet: HTMLImageElement | null = opts.proteinSheet ?? null;
   const ctx = canvas.getContext('2d');
-  const noop: Handle = { index: () => 0, dispose() {}, onChange() {}, onLoss() {} };
+  const noop: Handle = { index: () => 0, dispose() {}, onChange() {}, onLoss() {}, setProteinSheet() {} };
   if (!ctx) return noop;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -72,7 +76,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5 * 0.8; };
   resize(); const ro = new ResizeObserver(resize); ro.observe(canvas);
 
-  let idx = 0, phase: 'form' | 'reveal' | 'hold' | 'fade' = 'reveal', phaseT0 = 0, structAlpha = reduce ? 1 : 0;
+  let idx = 0, phase: 'form' | 'reveal' | 'hold' | 'fade' = 'reveal', phaseT0 = 0, objT0 = 0, structAlpha = reduce ? 1 : 0;
   const cur: V3[] = shapes[0].pts.map((p) => [p[0], p[1], p[2]]), from: V3[] = cur.map((p) => [p[0], p[1], p[2]]);
   const curSize = Float32Array.from(shapes[0].size); const fromSize = Float32Array.from(curSize);
   const scatter: V3[] = cur.map(() => [0, 0, 0]);
@@ -87,7 +91,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   function startTransition(now: number) {
     const next = (idx + 1) % shapes.length;
     for (let i = 0; i < N; i++) { from[i][0] = cur[i][0]; from[i][1] = cur[i][1]; from[i][2] = cur[i][2]; fromSize[i] = curSize[i]; const a = shapes[next].pts[i]; const ang = rand() * TAU, u = rand() * 2 - 1, r = 0.1 + rand() * 0.22, s = Math.sqrt(1 - u * u); scatter[i] = [(from[i][0] + a[0]) / 2 + Math.cos(ang) * s * r, (from[i][1] + a[1]) / 2 + u * r, (from[i][2] + a[2]) / 2 + Math.sin(ang) * s * r]; }
-    idx = next; phase = 'form'; phaseT0 = now; listeners.forEach((cb) => cb(idx));
+    idx = next; phase = 'form'; phaseT0 = now; objT0 = now; listeners.forEach((cb) => cb(idx));
   }
   function step(now: number) {
     if (reduce) return;
@@ -98,10 +102,15 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     else { structAlpha = Math.max(0, 1 - t / FADE); if (t >= FADE) { structAlpha = 0; startTransition(now); } }
   }
   function view(now: number) {
-    const t = now / 1000; const spin = [0, 0.6, 0.6, 0, 0, 0.2][idx];
-    const base = [0, 0.35, 0.3, 0, 0, 0.75][idx], bx = [0, 0.12, 0.2, 0, 0, 0.62][idx];
-    const ry = base + Math.sin(t * 0.25) * 0.35 * spin + (idx === 4 ? Math.sin(t * 0.4) * 0.25 : 0) + px * (idx === 0 || idx === 3 ? 0.08 : 0.3);
-    const rx = bx + py * (idx === 0 || idx === 3 ? 0.05 : 0.15) + Math.sin(t * 0.45) * 0.03;
+    // relaxed, continuous, timed from the moment each object starts so every visit begins from the same angle:
+    // DNA turns once in 18 s, dopamine in 14 s, the loss surface drifts 30° over its stay; the network sways in depth
+    // angles are zero when the structure is revealed (after the 1.8 s gather and 0.6 s reveal), so each object first shows its designed view
+    const t = reduce ? 0 : (now - objT0) / 1000 - (objT0 ? 2.4 : 0.6);
+    let ry = 0, rx = 0;
+    if (idx === 1) { ry = 0.35 + t * 0.35 + px * 0.3; rx = 0.12 + Math.sin(t * 0.45) * 0.03 + py * 0.15; }
+    else if (idx === 2) { ry = 0.3 + t * 0.45 + px * 0.3; rx = 0.2 + Math.sin(t * 0.27 + 0.6) * 0.22 + py * 0.15; }
+    else if (idx === 4) { ry = Math.sin(t * 0.3 + 0.8) * 0.32 + px * 0.3; rx = Math.sin(t * 0.21) * 0.12 + py * 0.15; }
+    else if (idx === 5) { ry = 0.75 + t * 0.06 + px * 0.3; rx = 0.62 + Math.sin(t * 0.3) * 0.05 + py * 0.12; }
     return { cy1: Math.cos(ry), sy1: Math.sin(ry), cx1: Math.cos(rx), sx1: Math.sin(rx), bob: Math.sin(t * 0.9) * 0.02, ry, rx };
   }
   type Vw = ReturnType<typeof view>;
@@ -123,11 +132,22 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     for (let k = 0; k < N; k++) { const i = order[k], z = P[i * 3 + 2], depth = depthOf(z); const r = Math.max(0.25, (0.55 + depth * 1.1) * curSize[i] * (1 - 0.3 * dim)); ctx!.globalAlpha = (0.3 + depth * 0.65) * pa; ctx!.fillStyle = tg.tint[i] ? (dark ? C.white : C.accent) : ramp[Math.round(depth * 7)]; ctx!.beginPath(); ctx!.arc(P[i * 3], P[i * 3 + 1], r, 0, TAU); ctx!.fill(); }
     ctx!.globalAlpha = 1;
   }
-  function drawImage(img: HTMLImageElement | null | undefined, a: number, now: number) { if (!img || !img.complete || !img.naturalWidth) return;
+  function floatOf(now: number) {
     // float: slow drift and a breathing scale; parallax: the pointer shifts the image a little against the particles
-    const t = now / 1000; const size = scale * 2.16 * (1 + Math.sin(t * 0.5) * 0.01);
+    const t = reduce ? 0 : now / 1000; const breath = 1 + Math.sin(t * 0.5) * 0.01;
     const dx = Math.sin(t * 0.37) * scale * 0.025 + px * scale * 0.05, dy = (Math.sin(t * 0.9) * 0.02 + Math.cos(t * 0.23) * 0.015) * scale * -1 + py * scale * 0.04;
-    ctx!.globalAlpha = a; ctx!.drawImage(img, cx - size / 2 + dx, cy - size / 2 + dy, size, size); ctx!.globalAlpha = 1;
+    return { t, breath, dx, dy };
+  }
+  function drawImage(img: HTMLImageElement | null | undefined, a: number, now: number, sz: number) { if (!img || !img.complete || !img.naturalWidth) return;
+    const f = floatOf(now); const size = scale * sz * f.breath;
+    ctx!.globalAlpha = a; ctx!.drawImage(img, cx - size / 2 + f.dx, cy - size / 2 + f.dy, size, size); ctx!.globalAlpha = 1;
+  }
+  function drawBrain(a: number, now: number) { const img = opts.brainImage; if (!img || !img.complete || !img.naturalWidth) return;
+    // the render is flat, so it never spins: a slow perspective tilt (yaw and pitch as a card would turn), a hint of roll, and the pointer leads the tilt
+    const f = floatOf(now); const size = scale * 1.86 * f.breath;
+    const yaw = Math.sin(f.t * 0.31) * 0.12 + px * 0.16, pitch = Math.sin(f.t * 0.19 + 1) * 0.07 + py * 0.1, roll = Math.sin(f.t * 0.13) * 0.018;
+    ctx!.save(); ctx!.translate(cx + f.dx, cy + f.dy); ctx!.rotate(roll); ctx!.transform(Math.cos(yaw), Math.sin(yaw) * 0.16, -Math.sin(pitch) * 0.12, Math.cos(pitch), 0, 0);
+    ctx!.globalAlpha = a; ctx!.drawImage(img, -size / 2, -size / 2, size, size); ctx!.restore(); ctx!.globalAlpha = 1;
   }
   function drawDNA(v: Vw, a: number) {
     const steps = 150; const strands = [0, 1].map((s) => Array.from({ length: steps + 1 }, (_, i) => { const t = i / steps, an = t * DNA.turns * TAU + s * Math.PI; return proj([Math.cos(an) * DNA.R, (t - 0.5) * DNA.H, Math.sin(an) * DNA.R], v); }));
@@ -145,23 +165,34 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     A.forEach((at) => { const r = rad(at.el) * (0.85 + depthOf(at.q[2]) * 0.3), f = col(at.el); items.push({ z: at.q[2], draw: () => { ctx!.fillStyle = f; ctx!.beginPath(); ctx!.arc(at.q[0], at.q[1], r, 0, TAU); ctx!.fill(); ctx!.fillStyle = C.white; ctx!.globalAlpha = a * 0.22; ctx!.beginPath(); ctx!.arc(at.q[0] - r * 0.28, at.q[1] - r * 0.28, r * 0.4, 0, TAU); ctx!.fill(); ctx!.globalAlpha = a; ctx!.strokeStyle = mixc(f, C.deep, 0.35); ctx!.lineWidth = scale * 0.004; ctx!.beginPath(); ctx!.arc(at.q[0], at.q[1], r, 0, TAU); ctx!.stroke(); } }); });
     items.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineCap = 'round'; for (const it of items) it.draw(); ctx!.globalAlpha = 1;
   }
-  function drawProtein(_v: Vw, a: number, now: number) { drawImage(opts.proteinImage, a, now); }
+  function drawProtein(_v: Vw, a: number, now: number) {
+    // turntable from the PyMOL frames (90 at 4°), the pointer turns it a little further
+    if (!sheet || !sheet.complete || !sheet.naturalWidth) { drawImage(opts.proteinImage, a, now, 2.16); return; }
+    const f = floatOf(now); const size = scale * 2.58 * f.breath; const { frames, cols, cell, degPerFrame } = SHEET;
+    // 8° per second; each frame holds for the first 60 % of its interval, then crossfades into the next, so ghosting is brief
+    const tObj = reduce ? 0 : Math.max(0, (now - objT0) / 1000 - (objT0 ? 2.4 : 0.6)); // from frame 0 (the PyMOL view) at reveal
+    const deg = ((tObj * 8 + px * 18) % 360 + 360) % 360, fi = deg / degPerFrame, i0 = Math.floor(fi) % frames, i1 = (i0 + 1) % frames, u = fi - Math.floor(fi), fr = u < 0.6 ? 0 : (u - 0.6) / 0.4;
+    const x = cx - size / 2 + f.dx, y = cy - size / 2 + f.dy;
+    ctx!.globalAlpha = a; ctx!.drawImage(sheet, (i0 % cols) * cell, Math.floor(i0 / cols) * cell, cell, cell, x, y, size, size);
+    ctx!.globalAlpha = a * fr; ctx!.drawImage(sheet, (i1 % cols) * cell, Math.floor(i1 / cols) * cell, cell, cell, x, y, size, size); ctx!.globalAlpha = 1;
+  }
   const SIG = (() => { const r = rng(11); return EDGES.map((e) => ({ e, on: r() < 0.12, off: r() * 3 })).filter((s) => s.on); })();
   function drawNetwork(v: Vw, a: number, now: number) {
-    ctx!.lineCap = 'round';
-    for (const [p, q, wgt] of EDGES) { const A = proj(p, v), B = proj(q, v); ctx!.strokeStyle = dark ? mixc(C.soft, C.mint, wgt * 0.5) : mixc(C.sage, C.deep, wgt); ctx!.lineWidth = scale * (dark ? 0.0032 + 0.004 * wgt : 0.0025 + 0.0035 * wgt); ctx!.globalAlpha = a * (dark ? 0.45 + 0.4 * wgt : 0.3 + 0.35 * wgt); ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.stroke(); }
-    ctx!.globalAlpha = a;
-    for (const s of SIG) { const t = ((now / 1000 + s.off) % 2.4) / 2.4; const [p, q] = s.e; const A = proj(p, v), B = proj(q, v); ctx!.fillStyle = C.soft; ctx!.beginPath(); ctx!.arc(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, scale * 0.012, 0, TAU); ctx!.fill(); }
-    for (const row of NODES) for (const p of row) { const q = proj(p, v); ctx!.fillStyle = dark ? C.soft : C.accent; ctx!.beginPath(); ctx!.arc(q[0], q[1], scale * 0.022, 0, TAU); ctx!.fill(); }
+    ctx!.lineCap = 'round'; const items: { z: number; draw: () => void }[] = [];
+    for (const [p, q, wgt] of EDGES) { const A = proj(p, v), B = proj(q, v); items.push({ z: (A[2] + B[2]) / 2, draw: () => { ctx!.strokeStyle = dark ? mixc(C.soft, C.mint, 0.2 + wgt * 0.5) : mixc(C.sage, C.deep, wgt); ctx!.lineWidth = scale * (dark ? 0.0032 + 0.004 * wgt : 0.0025 + 0.0035 * wgt); ctx!.globalAlpha = a * (dark ? 0.52 + 0.42 * wgt : 0.3 + 0.35 * wgt); ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.stroke(); } }); }
+    for (const s of SIG) { const t = reduce ? 0.4 : ((now / 1000 + s.off) % 2.4) / 2.4; const [p, q] = s.e; const A = proj(p, v), B = proj(q, v); items.push({ z: A[2] + (B[2] - A[2]) * t - 0.01, draw: () => { ctx!.globalAlpha = a; ctx!.fillStyle = dark ? C.mint : C.soft; ctx!.beginPath(); ctx!.arc(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, scale * 0.012, 0, TAU); ctx!.fill(); } }); }
+    for (const row of NODES) for (const p of row) { const q = proj(p, v), d = depthOf(q[2]); items.push({ z: q[2] - 0.02, draw: () => { ctx!.globalAlpha = a; ctx!.fillStyle = dark ? mixc(C.soft, C.mint, 0.3) : C.accent; ctx!.beginPath(); ctx!.arc(q[0], q[1], scale * 0.022 * (0.86 + 0.28 * d), 0, TAU); ctx!.fill(); } }); }
+    items.sort((p, q) => q.z - p.z); for (const it of items) it.draw();
     ctx!.globalAlpha = 1;
   }
   function drawLoss(v: Vw, a: number, now: number) {
     const n = 30; const G: [number, number, number][][] = []; for (let r = 0; r <= n; r++) { G.push([]); for (let k = 0; k <= n; k++) { const x = (k / n - 0.5) * 2.3, z = (r / n - 0.5) * 2.3; G[r].push(proj([x * LS, lossF(x, z), z * LS], v)); } }
     const quads: { z: number; r: number; k: number; h: number }[] = []; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) { const x = ((k + 0.5) / n - 0.5) * 2.3, z = ((r + 0.5) / n - 0.5) * 2.3; quads.push({ z: (G[r][k][2] + G[r + 1][k + 1][2]) / 2, r, k, h: lossF(x, z) }); }
-    quads.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineWidth = scale * (dark ? 0.0036 : 0.0022); ctx!.strokeStyle = dark ? C.soft : mixc(C.sage, C.deep, 0.4);
-    for (const q of quads) { const t = Math.min(1, Math.max(0, (q.h + 0.45) / 0.9)); ctx!.fillStyle = mixc(C.bg, dark ? C.pale : C.mint, 0.3 + t * 0.6); const A = G[q.r][q.k], B = G[q.r][q.k + 1], D = G[q.r + 1][q.k + 1], E = G[q.r + 1][q.k]; ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.lineTo(D[0], D[1]); ctx!.lineTo(E[0], E[1]); ctx!.closePath(); ctx!.fill(); ctx!.globalAlpha = a * (dark ? 0.9 : 0.5); ctx!.stroke(); ctx!.globalAlpha = a; }
-    const T = 5200, kk = reduce ? PATH.length - 1 : Math.floor(((now - phaseT0) % T) / T * PATH.length); const pp = PATH.map((p) => proj(p, v));
-    ctx!.strokeStyle = dark ? C.mint : C.deep; ctx!.lineWidth = scale * 0.009; ctx!.lineCap = 'round'; ctx!.lineJoin = 'round'; ctx!.globalAlpha = a * 0.9; ctx!.beginPath(); pp.forEach((p, i) => (i ? ctx!.lineTo(p[0], p[1]) : ctx!.moveTo(p[0], p[1]))); ctx!.stroke(); ctx!.globalAlpha = a;
+    quads.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineWidth = scale * (dark ? 0.0036 : 0.0022); ctx!.strokeStyle = dark ? mixc(C.soft, C.mint, 0.3) : mixc(C.sage, C.deep, 0.4);
+    for (const q of quads) { const t = Math.min(1, Math.max(0, (q.h + 0.45) / 0.9)); ctx!.fillStyle = mixc(C.bg, dark ? C.pale : C.mint, 0.3 + t * 0.6); const A = G[q.r][q.k], B = G[q.r][q.k + 1], D = G[q.r + 1][q.k + 1], E = G[q.r + 1][q.k]; ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.lineTo(D[0], D[1]); ctx!.lineTo(E[0], E[1]); ctx!.closePath(); ctx!.fill(); ctx!.globalAlpha = a * (dark ? 1 : 0.5); ctx!.stroke(); ctx!.globalAlpha = a; }
+    const T = 5600, kk = reduce ? PATH.length - 1 : Math.min(PATH.length - 1, Math.floor(((now - phaseT0) % T) / (T - 900) * PATH.length)); const pp = PATH.map((p) => proj(p, v));
+    // the trajectory is traced as the optimiser moves, then held briefly before it restarts
+    ctx!.strokeStyle = dark ? C.mint : C.deep; ctx!.lineWidth = scale * 0.009; ctx!.lineCap = 'round'; ctx!.lineJoin = 'round'; ctx!.globalAlpha = a * 0.9; ctx!.beginPath(); for (let i = 0; i <= kk; i++) { const p = pp[i]; if (i) ctx!.lineTo(p[0], p[1]); else ctx!.moveTo(p[0], p[1]); } ctx!.stroke(); ctx!.globalAlpha = a;
     ctx!.fillStyle = C.bg; ctx!.strokeStyle = dark ? C.mint : C.deep; ctx!.lineWidth = scale * 0.006; ctx!.beginPath(); ctx!.arc(pp[0][0], pp[0][1], scale * 0.018, 0, TAU); ctx!.fill(); ctx!.stroke();
     const e0 = pp[pp.length - 1]; ctx!.fillStyle = dark ? C.mint : C.deep; ctx!.beginPath(); ctx!.arc(e0[0], e0[1], scale * 0.016, 0, TAU); ctx!.fill();
     const m = pp[kk]; ctx!.fillStyle = C.accent; ctx!.beginPath(); ctx!.arc(m[0], m[1], scale * 0.02, 0, TAU); ctx!.fill(); ctx!.globalAlpha = 1;
@@ -170,7 +201,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   function draw(now: number) {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0); ctx!.clearRect(0, 0, w, h);
     const v = view(now);
-    if (structAlpha > 0) { const a = structAlpha; if (idx === 0) drawImage(opts.brainImage, a, now); else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a, now); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
+    if (structAlpha > 0) { const a = structAlpha; if (idx === 0) drawBrain(a, now); else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a, now); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
     if (idx !== 5) lossListeners.forEach((cb) => cb(null));
     drawParticles(v);
   }
@@ -181,5 +212,5 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   const onVis = () => { tabVisible = !document.hidden; if (tabVisible) start(); else stop(); };
   let io: IntersectionObserver | undefined;
   if (reduce) { draw(0); } else { phaseT0 = performance.now(); io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) start(); else stop(); }, { threshold: 0.02 }); io.observe(canvas); document.addEventListener('visibilitychange', onVis); }
-  return { index: () => idx, onChange(cb) { listeners.push(cb); }, onLoss(cb) { lossListeners.push(cb); }, dispose() { stop(); ro.disconnect(); io?.disconnect(); document.removeEventListener('visibilitychange', onVis); host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave); } };
+  return { index: () => idx, onChange(cb) { listeners.push(cb); }, onLoss(cb) { lossListeners.push(cb); }, setProteinSheet(img) { sheet = img; if (reduce) draw(0); }, dispose() { stop(); ro.disconnect(); io?.disconnect(); document.removeEventListener('visibilitychange', onVis); host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave); } };
 }

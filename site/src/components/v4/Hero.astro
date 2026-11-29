@@ -39,6 +39,8 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   import brainDark from '../../assets/brain-dark.webp?url';
   import protLight from '../../assets/protein-light.webp?url';
   import protDark from '../../assets/protein-dark.webp?url';
+  import spinLight from '../../assets/protein-spin-light.webp?url';
+  import spinDark from '../../assets/protein-spin-dark.webp?url';
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const canvas = hero?.querySelector<HTMLCanvasElement>('[data-canvas]');
   const fig = hero?.querySelector<HTMLElement>('[data-hvis]'), tip = hero?.querySelector<HTMLElement>('[data-tip]'), tipT = hero?.querySelector<HTMLElement>('[data-tip-title]'), tipD = hero?.querySelector<HTMLElement>('[data-tip-detail]'), lossEl = hero?.querySelector<HTMLElement>('[data-loss]');
@@ -46,13 +48,18 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   const isDark = () => document.documentElement.dataset.theme === 'dark';
   const imgs = { light: new Image(), dark: new Image() }; imgs.light.src = brainLight; imgs.dark.src = brainDark;
   const pimgs = { light: new Image(), dark: new Image() }; pimgs.light.src = protLight; pimgs.dark.src = protDark;
-  const mountAll = () => mount(canvas!, { ...colours(), brainImage: imgs[isDark() ? 'dark' : 'light'], proteinImage: pimgs[isDark() ? 'dark' : 'light'] });
+  // the protein turntable (90 PyMOL frames, ~0.8 MB per theme) loads after the page, when the browser is idle; the static frame shows until then
+  const sheets: Record<string, HTMLImageElement> = {}; const sheetFor = (dark: boolean) => { const k = dark ? 'dark' : 'light'; if (!sheets[k]) { sheets[k] = new Image(); sheets[k].src = dark ? spinDark : spinLight; } return sheets[k]; };
+  const mountAll = () => mount(canvas!, { ...colours(), brainImage: imgs[isDark() ? 'dark' : 'light'], proteinImage: pimgs[isDark() ? 'dark' : 'light'], proteinSheet: sheets[isDark() ? 'dark' : 'light'] ?? null });
   let handle = canvas ? mountAll() : null;
+  const loadSheet = () => { const img = sheetFor(isDark()); if (img.complete && img.naturalWidth) handle?.setProteinSheet(img); else img.addEventListener('load', () => { if (isDark() === (img === sheets.dark)) handle?.setProteinSheet(img); }, { once: true }); };
+  const idle = (fn: () => void) => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 1500));
+  if (canvas) { if (document.readyState === 'complete') idle(loadSheet); else addEventListener('load', () => idle(loadSheet), { once: true }); }
   const wire = () => { handle?.onChange((i) => { if (tipT) tipT.textContent = SHAPES[i].caption; if (tipD) tipD.textContent = SHAPES[i].detail; fig?.setAttribute('aria-label', `Scientific object: ${SHAPES[i].caption}. Hover, tap or focus for details.`); if (lossEl) lossEl.hidden = i !== 5; }); handle?.onLoss((v) => { if (lossEl && v !== null) lossEl.textContent = `loss ${v.toFixed(3)}`; }); };
   // details on demand: hover, keyboard focus, or a tap on touch screens; Escape closes
   if (fig && tip) { const show = (on: boolean) => { tip.hidden = !on; }; let pinned = false; fig.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') e.preventDefault(); }); fig.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(true); }); fig.addEventListener('pointerleave', () => { if (!pinned) show(false); }); fig.addEventListener('focus', () => show(true)); fig.addEventListener('blur', () => { pinned = false; show(false); }); fig.addEventListener('click', (e) => { if ((e as PointerEvent).pointerType === 'touch' || matchMedia('(hover: none)').matches) { pinned = !pinned; show(pinned); } }); fig.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = false; show(false); } }); }
   wire();
-  addEventListener('themechange', () => { if (!canvas || !handle) return; handle.dispose(); handle = mountAll(); wire(); });
+  addEventListener('themechange', () => { if (!canvas || !handle) return; handle.dispose(); handle = mountAll(); wire(); loadSheet(); });
   const el = document.querySelector<HTMLElement>('[data-typed]'); const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (el && !reduce) { const lines: string[] = JSON.parse(el.dataset.lines || '[]'); let i = 0, shown = lines[0].length, deleting = false, started = false;
     const tick = () => { const full = lines[i]; if (!started) { started = true; setTimeout(tick, 2800); return; } if (!deleting) { shown++; el.textContent = full.slice(0, shown); if (shown >= full.length) { deleting = true; setTimeout(tick, 2600); return; } setTimeout(tick, 40 + Math.random() * 40); } else { shown--; el.textContent = full.slice(0, shown); if (shown <= 0) { deleting = false; i = (i + 1) % lines.length; setTimeout(tick, 320); return; } setTimeout(tick, 20); } };
