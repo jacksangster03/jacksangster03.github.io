@@ -7,8 +7,8 @@
 // Reduced motion: first object, fully formed, static. No captions; the host shows details on demand.
 
 import dopamine from '../data/dopamine.json';
-import chkb from '../data/chkb_cartoon.json';
 import brainAnchors from '../data/brain-anchors.json';
+import proteinAnchors from '../data/protein-anchors.json';
 
 type V3 = [number, number, number];
 const TAU = Math.PI * 2;
@@ -44,10 +44,9 @@ const MOL = (() => {
   return { atoms: P, bonds, ring };
 })();
 function molPts(n: number, rand: () => number): V3[] { const out: V3[] = []; const A = MOL.atoms, B = MOL.bonds; for (let i = 0; i < n; i++) { if (rand() < 0.45) { const a = A[Math.floor(rand() * A.length)].p, r = 0.05 + rand() * 0.1, t = rand() * TAU, u = rand() * 2 - 1, s = Math.sqrt(1 - u * u); out.push([a[0] + Math.cos(t) * r * s, a[1] + Math.sin(t) * r * s, a[2] + u * r]); } else { const [p, q] = B[Math.floor(rand() * B.length)], t = rand(); const a = A[p].p, b = A[q].p; out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]); } } return out; }
-const CA = (chkb.ca as number[][]).map((p) => [p[0] * 1.1, p[1] * 1.1, p[2] * 1.1] as V3), SS = chkb.ss as string, BREAKS = new Set(chkb.breaks as number[]);
-function protPts(n: number, rand: () => number): V3[] { const out: V3[] = []; for (let i = 0; i < n; i++) { const k = Math.floor(rand() * (CA.length - 1)), t = rand(); const a = CA[k], b = CA[k + 1]; out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]); } return out; }
+function protPts(n: number, rand: () => number): V3[] { const src = proteinAnchors.pts as number[][]; const out: V3[] = []; for (let i = 0; i < n; i++) { const p = src[i % src.length]; out.push([p[0] * 1.02, p[1] * 1.02, (rand() - 0.5) * 0.12]); } return out; }
 const LAYERS = [3, 5, 6, 5, 2];
-const NODES: V3[][] = LAYERS.map((c, li) => Array.from({ length: c }, (_, k) => [(li / (LAYERS.length - 1) - 0.5) * 2.0, (k - (c - 1) / 2) * 0.34, 0] as V3));
+const NODES: V3[][] = LAYERS.map((c, li) => Array.from({ length: c }, (_, k) => [(li / (LAYERS.length - 1) - 0.5) * 1.75, (k - (c - 1) / 2) * 0.31, 0] as V3));
 const EDGES: [V3, V3, number][] = []; { const r = rng(7); for (let li = 0; li < LAYERS.length - 1; li++) for (const a of NODES[li]) for (const b of NODES[li + 1]) EDGES.push([a, b, r()]); }
 function netPts(n: number, rand: () => number): V3[] { const out: V3[] = []; for (let i = 0; i < n; i++) { if (rand() < 0.2) { const row = NODES[Math.floor(rand() * NODES.length)], p = row[Math.floor(rand() * row.length)]; const t = rand() * TAU, r = 0.06 * Math.sqrt(rand()); out.push([p[0] + Math.cos(t) * r, p[1] + Math.sin(t) * r, (rand() - 0.5) * 0.05]); } else { const [a, b] = EDGES[Math.floor(rand() * EDGES.length)], t = rand(); out.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, 0]); } } return out; }
 const LS = 0.72; // loss surface footprint scale in the unit box
@@ -55,18 +54,12 @@ function lossPts(n: number, rand: () => number): V3[] { const out: V3[] = []; fo
 function descent(steps = 140) { let x = 0.95, z = -0.9; const path: V3[] = [], h = 1e-3, lr = 0.06; for (let k = 0; k < steps; k++) { path.push([x * LS, lossF(x, z), z * LS]); const gx = (lossF(x + h, z) - lossF(x - h, z)) / (2 * h), gz = (lossF(x, z + h) - lossF(x, z - h)) / (2 * h); x -= lr * gx; z -= lr * gz; } return path; }
 const PATH = descent();
 
-const SMOOTH = (() => {
-  const out: ({ p: V3; ss: string; res: number; k: number } | null)[] = [];
-  for (let i = 0; i < CA.length - 1; i++) { if (BREAKS.has(i)) { out.push(null); continue; } const p0 = CA[Math.max(0, i - 1)], p1 = CA[i], p2 = CA[i + 1], p3 = CA[Math.min(CA.length - 1, i + 2)]; for (let k = 0; k < 4; k++) { const t = k / 4, t2 = t * t, t3 = t2 * t; const q = [0, 1, 2].map((d) => 0.5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3)) as V3; out.push({ p: q, ss: SS[i], res: i, k }); } }
-  const runs: { ss: string; pts: { p: V3; res: number; k: number }[] }[] = []; let cur: { ss: string; pts: { p: V3; res: number; k: number }[] } | null = null; let prevPt: { p: V3; res: number; k: number } | null = null;
-  for (const q of out) { if (!q) { cur = null; prevPt = null; continue; } if (!cur || cur.ss !== q.ss) { cur = { ss: q.ss, pts: prevPt ? [prevPt] : [] }; runs.push(cur); } cur.pts.push(q); prevPt = q; }
-  return runs;
-})();
+
 
 export interface Handle { index: () => number; dispose: () => void; onChange: (cb: (i: number) => void) => void; onLoss: (cb: (v: number | null) => void) => void }
-export interface Colours { accent: string; mint: string; deep: string; sage: string; pale: string; white: string; slate: string; bg: string; ink: string; dark?: boolean }
+export interface Colours { accent: string; mint: string; soft: string; deep: string; sage: string; pale: string; white: string; slate: string; bg: string; ink: string; dark?: boolean }
 
-export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number; brainImage?: HTMLImageElement | null }): Handle {
+export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number; brainImage?: HTMLImageElement | null; proteinImage?: HTMLImageElement | null }): Handle {
   const ctx = canvas.getContext('2d');
   const noop: Handle = { index: () => 0, dispose() {}, onChange() {}, onLoss() {} };
   if (!ctx) return noop;
@@ -76,7 +69,7 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
   const shapes: Shape[] = [brainPts(N, rand), dnaPts(N, rand), molPts(N, rand), protPts(N, rand), netPts(N, rand), lossPts(N, rand)].map((p) => finalize(p, rand));
   const FORM = 1200, REVEAL = 600, HOLD = opts.hold ?? 6000, FADE = 600;
   let w = 0, h = 0, cx = 0, cy = 0, scale = 1;
-  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5; };
+  const resize = () => { const r = canvas.getBoundingClientRect(); w = Math.max(1, Math.round(r.width)); h = Math.max(1, Math.round(r.height)); canvas.width = w * dpr; canvas.height = h * dpr; cx = w / 2; cy = h / 2; scale = Math.min(w, h) * 0.5 * 0.8; };
   resize(); const ro = new ResizeObserver(resize); ro.observe(canvas);
 
   let idx = 0, phase: 'form' | 'reveal' | 'hold' | 'fade' = 'reveal', phaseT0 = 0, structAlpha = reduce ? 1 : 0;
@@ -105,10 +98,10 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     else { structAlpha = Math.max(0, 1 - t / FADE); if (t >= FADE) { structAlpha = 0; startTransition(now); } }
   }
   function view(now: number) {
-    const t = now / 1000; const spin = [0, 0.8, 0.8, 0.5, 0, 0.25][idx];
-    const base = [0, 0.35, 0, 0.9, 0, 0.75][idx], bx = [0, 0.12, 0, 0.35, 0, 0.62][idx];
-    const ry = base + Math.sin(t * 0.25) * 0.35 * spin + (idx === 4 ? Math.sin(t * 0.4) * 0.25 : 0) + px * (idx === 0 ? 0.08 : 0.35);
-    const rx = bx + py * (idx === 0 ? 0.05 : 0.18) + Math.sin(t * 0.45) * 0.03;
+    const t = now / 1000; const spin = [0, 0.6, 0.6, 0, 0, 0.2][idx];
+    const base = [0, 0.35, 0.3, 0, 0, 0.75][idx], bx = [0, 0.12, 0.2, 0, 0, 0.62][idx];
+    const ry = base + Math.sin(t * 0.25) * 0.35 * spin + (idx === 4 ? Math.sin(t * 0.4) * 0.25 : 0) + px * (idx === 0 || idx === 3 ? 0.08 : 0.3);
+    const rx = bx + py * (idx === 0 || idx === 3 ? 0.05 : 0.15) + Math.sin(t * 0.45) * 0.03;
     return { cy1: Math.cos(ry), sy1: Math.sin(ry), cx1: Math.cos(rx), sx1: Math.sin(rx), bob: Math.sin(t * 0.9) * 0.02, ry, rx };
   }
   type Vw = ReturnType<typeof view>;
@@ -130,68 +123,54 @@ export function mount(canvas: HTMLCanvasElement, opts: Colours & { hold?: number
     for (let k = 0; k < N; k++) { const i = order[k], z = P[i * 3 + 2], depth = depthOf(z); const r = Math.max(0.25, (0.55 + depth * 1.1) * curSize[i] * (1 - 0.3 * dim)); ctx!.globalAlpha = (0.3 + depth * 0.65) * pa; ctx!.fillStyle = tg.tint[i] ? (dark ? C.white : C.accent) : ramp[Math.round(depth * 7)]; ctx!.beginPath(); ctx!.arc(P[i * 3], P[i * 3 + 1], r, 0, TAU); ctx!.fill(); }
     ctx!.globalAlpha = 1;
   }
-  function drawBrain(v: Vw, a: number, now: number) {
-    const img = opts.brainImage; if (!img || !img.complete || !img.naturalWidth) return;
+  function drawImage(img: HTMLImageElement | null | undefined, a: number, now: number) { if (!img || !img.complete || !img.naturalWidth) return;
     // float: slow drift and a breathing scale; parallax: the pointer shifts the image a little against the particles
-    const t = now / 1000; const size = scale * 1.9 * (1 + Math.sin(t * 0.5) * 0.012);
+    const t = now / 1000; const size = scale * 2.16 * (1 + Math.sin(t * 0.5) * 0.01);
     const dx = Math.sin(t * 0.37) * scale * 0.025 + px * scale * 0.05, dy = (Math.sin(t * 0.9) * 0.02 + Math.cos(t * 0.23) * 0.015) * scale * -1 + py * scale * 0.04;
     ctx!.globalAlpha = a; ctx!.drawImage(img, cx - size / 2 + dx, cy - size / 2 + dy, size, size); ctx!.globalAlpha = 1;
   }
   function drawDNA(v: Vw, a: number) {
     const steps = 150; const strands = [0, 1].map((s) => Array.from({ length: steps + 1 }, (_, i) => { const t = i / steps, an = t * DNA.turns * TAU + s * Math.PI; return proj([Math.cos(an) * DNA.R, (t - 0.5) * DNA.H, Math.sin(an) * DNA.R], v); }));
     const segs: { z: number; draw: () => void }[] = [];
-    strands.forEach((S, si) => { for (let i = 0; i < steps; i++) { const z = (S[i][2] + S[i + 1][2]) / 2, d = depthOf(z); segs.push({ z, draw: () => { ctx!.strokeStyle = si === 0 ? mixc(C.deep, C.accent, d * 0.8) : mixc(C.sage, C.mint, d * 0.5); ctx!.lineWidth = scale * (0.03 + 0.022 * d); ctx!.beginPath(); ctx!.moveTo(S[i][0], S[i][1]); ctx!.lineTo(S[i + 1][0], S[i + 1][1]); ctx!.stroke(); } }); } });
-    for (let k = 0; k < DNA.rungs; k++) { const t = (k + 0.5) / DNA.rungs, an = t * DNA.turns * TAU; const p = proj([Math.cos(an) * DNA.R, (t - 0.5) * DNA.H, Math.sin(an) * DNA.R], v), q = proj([-Math.cos(an) * DNA.R, (t - 0.5) * DNA.H, -Math.sin(an) * DNA.R], v); const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], z = (p[2] + q[2]) / 2, d = depthOf(z); segs.push({ z: z + 0.01, draw: () => { ctx!.lineWidth = scale * (0.017 + 0.01 * d); ctx!.strokeStyle = dark ? C.mint : C.white; ctx!.beginPath(); ctx!.moveTo(p[0], p[1]); ctx!.lineTo(m[0], m[1]); ctx!.stroke(); ctx!.strokeStyle = mixc(C.sage, C.accent, 0.4); ctx!.beginPath(); ctx!.moveTo(m[0], m[1]); ctx!.lineTo(q[0], q[1]); ctx!.stroke(); ctx!.fillStyle = C.ink; ctx!.globalAlpha = a * (0.35 + 0.5 * d); ctx!.beginPath(); ctx!.arc(m[0], m[1], scale * 0.014, 0, TAU); ctx!.fill(); ctx!.globalAlpha = a; } }); }
-    segs.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineCap = 'round'; for (const s of segs) s.draw(); ctx!.globalAlpha = 1;
+    strands.forEach((S, si) => { for (let i = 0; i < steps; i++) { const z = (S[i][2] + S[i + 1][2]) / 2, d = depthOf(z); segs.push({ z, draw: () => { ctx!.strokeStyle = si === 0 ? mixc(C.deep, C.accent, d * 0.7) : mixc(C.sage, C.soft, d * 0.5); ctx!.lineWidth = scale * (0.02 + 0.014 * d); ctx!.globalAlpha = a * (0.6 + 0.4 * d); ctx!.beginPath(); ctx!.moveTo(S[i][0], S[i][1]); ctx!.lineTo(S[i + 1][0], S[i + 1][1]); ctx!.stroke(); } }); } });
+    for (let k = 0; k < DNA.rungs; k++) { const t = (k + 0.5) / DNA.rungs, an = t * DNA.turns * TAU; const p = proj([Math.cos(an) * DNA.R, (t - 0.5) * DNA.H, Math.sin(an) * DNA.R], v), q = proj([-Math.cos(an) * DNA.R, (t - 0.5) * DNA.H, -Math.sin(an) * DNA.R], v); const z = (p[2] + q[2]) / 2, d = depthOf(z); segs.push({ z: z + 0.01, draw: () => { ctx!.lineWidth = scale * (0.008 + 0.004 * d); ctx!.strokeStyle = mixc(C.sage, C.accent, d * 0.6); ctx!.globalAlpha = a * (0.45 + 0.4 * d); ctx!.beginPath(); ctx!.moveTo(p[0], p[1]); ctx!.lineTo(q[0], q[1]); ctx!.stroke(); } }); }
+    segs.sort((p, q) => q.z - p.z); ctx!.lineCap = 'round'; for (const s of segs) s.draw(); ctx!.globalAlpha = 1;
   }
   function drawMolecule(v: Vw, a: number) {
+    // ball and stick, no labels, muted element colours, back to front
     const A = MOL.atoms.map((at) => ({ el: at.el, q: proj(at.p, v) })); const items: { z: number; draw: () => void }[] = [];
-    for (const [i, j] of MOL.bonds) { const p = A[i].q, q = A[j].q, heavy = A[i].el !== 'H' && A[j].el !== 'H'; items.push({ z: (p[2] + q[2]) / 2 + 0.001, draw: () => { ctx!.strokeStyle = heavy ? C.deep : mixc(C.accent, C.bg, 0.4); ctx!.lineWidth = scale * (heavy ? 0.045 : 0.022); ctx!.beginPath(); ctx!.moveTo(p[0], p[1]); ctx!.lineTo(q[0], q[1]); ctx!.stroke(); } }); }
-    const rc = proj([0, 1, 2].map((k) => MOL.ring.reduce((s, i) => s + MOL.atoms[i].p[k] / 6, 0)) as V3, v); const rr = MOL.ring.reduce((s, i) => s + Math.hypot(A[i].q[0] - rc[0], A[i].q[1] - rc[1]) / 6, 0);
-    items.push({ z: rc[2], draw: () => { ctx!.strokeStyle = C.accent; ctx!.lineWidth = scale * 0.024; ctx!.globalAlpha = a * 0.8; ctx!.beginPath(); ctx!.arc(rc[0], rc[1], rr * 0.6, 0, TAU); ctx!.stroke(); ctx!.globalAlpha = a; } });
-    A.forEach((at) => { const rad = scale * (at.el === 'H' ? 0.05 : at.el === 'C' ? 0.095 : 0.105); const fill = at.el === 'C' ? C.accent : at.el === 'N' ? (dark ? '#9db7ff' : '#3b5bdb') : at.el === 'O' ? (dark ? '#ff9c8a' : '#d64533') : dark ? C.pale : '#e6eeea'; items.push({ z: at.q[2], draw: () => { ctx!.fillStyle = fill; ctx!.beginPath(); ctx!.arc(at.q[0], at.q[1], rad, 0, TAU); ctx!.fill(); ctx!.strokeStyle = C.bg; ctx!.lineWidth = scale * 0.012; ctx!.stroke(); ctx!.fillStyle = '#ffffff'; ctx!.globalAlpha = a * 0.35; ctx!.beginPath(); ctx!.arc(at.q[0] - rad * 0.3, at.q[1] - rad * 0.3, rad * 0.32, 0, TAU); ctx!.fill(); ctx!.globalAlpha = a; if (at.el !== 'H') { ctx!.fillStyle = at.el === 'C' ? C.bg : '#ffffff'; ctx!.font = `700 ${Math.round(rad * 1.05)}px Manrope, system-ui, sans-serif`; ctx!.textAlign = 'center'; ctx!.textBaseline = 'middle'; ctx!.fillText(at.el, at.q[0], at.q[1] + rad * 0.05); } } }); });
+    const col = (el: string) => el === 'C' ? C.accent : el === 'N' ? (dark ? '#8ea2c9' : '#6478a8') : el === 'O' ? (dark ? '#c99288' : '#b9746a') : dark ? '#587a6c' : '#d5e3da';
+    const rad = (el: string) => scale * (el === 'H' ? 0.056 : el === 'C' ? 0.1 : 0.108);
+    for (const [i, j] of MOL.bonds) { const p = A[i].q, q = A[j].q, heavy = A[i].el !== 'H' && A[j].el !== 'H'; items.push({ z: (p[2] + q[2]) / 2 + 0.002, draw: () => { ctx!.strokeStyle = mixc(C.deep, C.sage, 0.35); ctx!.lineWidth = scale * (heavy ? 0.026 : 0.016); ctx!.beginPath(); ctx!.moveTo(p[0], p[1]); ctx!.lineTo(q[0], q[1]); ctx!.stroke(); } }); }
+    A.forEach((at) => { const r = rad(at.el) * (0.85 + depthOf(at.q[2]) * 0.3), f = col(at.el); items.push({ z: at.q[2], draw: () => { ctx!.fillStyle = f; ctx!.beginPath(); ctx!.arc(at.q[0], at.q[1], r, 0, TAU); ctx!.fill(); ctx!.fillStyle = C.white; ctx!.globalAlpha = a * 0.22; ctx!.beginPath(); ctx!.arc(at.q[0] - r * 0.28, at.q[1] - r * 0.28, r * 0.4, 0, TAU); ctx!.fill(); ctx!.globalAlpha = a; ctx!.strokeStyle = mixc(f, C.deep, 0.35); ctx!.lineWidth = scale * 0.004; ctx!.beginPath(); ctx!.arc(at.q[0], at.q[1], r, 0, TAU); ctx!.stroke(); } }); });
     items.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineCap = 'round'; for (const it of items) it.draw(); ctx!.globalAlpha = 1;
   }
-  function drawProtein(v: Vw, a: number) {
-    const runs = SMOOTH.map((run) => { const pts = run.pts.map((q) => ({ p: proj(q.p, v), res: q.res, k: q.k })); if (run.ss === 'H') for (let i = 0; i < pts.length; i++) { const p0 = pts[Math.max(0, i - 1)].p, p1 = pts[Math.min(pts.length - 1, i + 1)].p; const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, ph = (pts[i].res + pts[i].k / 4) * 1.745, amp = scale * 0.036; pts[i].p = [pts[i].p[0] + (-dy / L) * amp * Math.sin(ph), pts[i].p[1] + (dx / L) * amp * Math.sin(ph), pts[i].p[2]]; } const z = pts.reduce((s, q) => s + q.p[2], 0) / pts.length; return { ss: run.ss, pts, z }; }).sort((p, q) => q.z - p.z);
-    ctx!.globalAlpha = a; ctx!.lineCap = 'round'; ctx!.lineJoin = 'round';
-    for (const run of runs) {
-      if (run.pts.length < 2) continue; const d = depthOf(run.z), k = run.ss;
-      const base = k === 'H' ? mixc(mixc(C.deep, C.bg, 0.35), C.accent, 0.1 + d * 0.9) : k === 'E' ? mixc(mixc(C.slate, C.bg, 0.3), C.slate, 0.2 + d * 0.8) : mixc(mixc(C.sage, C.bg, 0.5), C.sage, 0.2 + d * 0.8);
-      const wdt = k === 'H' ? scale * (0.032 + 0.024 * d) : k === 'E' ? scale * (0.03 + 0.018 * d) : scale * (0.008 + 0.006 * d);
-      const path = () => { ctx!.beginPath(); run.pts.forEach((q, i) => (i ? ctx!.lineTo(q.p[0], q.p[1]) : ctx!.moveTo(q.p[0], q.p[1]))); };
-      ctx!.strokeStyle = C.bg; ctx!.lineWidth = wdt + scale * 0.008; ctx!.globalAlpha = a * 0.9; path(); ctx!.stroke(); ctx!.globalAlpha = a;
-      ctx!.strokeStyle = base; ctx!.lineWidth = wdt; path(); ctx!.stroke();
-      if (k === 'H') { ctx!.strokeStyle = mixc(C.white, C.mint, 0.5); ctx!.lineWidth = wdt * 0.28; ctx!.globalAlpha = a * (0.25 + 0.45 * d); path(); ctx!.stroke(); ctx!.globalAlpha = a; }
-      if (k === 'E') { const p0 = run.pts[run.pts.length - 2].p, p1 = run.pts[run.pts.length - 1].p; const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, hw = wdt * 1.15; ctx!.fillStyle = base; ctx!.beginPath(); ctx!.moveTo(p1[0] + ux * wdt * 1.4, p1[1] + uy * wdt * 1.4); ctx!.lineTo(p1[0] - uy * hw - ux * wdt * 0.6, p1[1] + ux * hw - uy * wdt * 0.6); ctx!.lineTo(p1[0] + uy * hw - ux * wdt * 0.6, p1[1] - ux * hw - uy * wdt * 0.6); ctx!.closePath(); ctx!.fill(); }
-    }
-    ctx!.globalAlpha = 1;
-  }
+  function drawProtein(_v: Vw, a: number, now: number) { drawImage(opts.proteinImage, a, now); }
   const SIG = (() => { const r = rng(11); return EDGES.map((e) => ({ e, on: r() < 0.12, off: r() * 3 })).filter((s) => s.on); })();
   function drawNetwork(v: Vw, a: number, now: number) {
-    ctx!.globalAlpha = a; ctx!.lineCap = 'round';
-    for (const [p, q, wgt] of EDGES) { const A = proj(p, v), B = proj(q, v); ctx!.strokeStyle = mixc(C.sage, C.deep, wgt); ctx!.lineWidth = scale * (0.006 + 0.012 * wgt); ctx!.globalAlpha = a * (0.3 + 0.5 * wgt); ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.stroke(); }
+    ctx!.lineCap = 'round';
+    for (const [p, q, wgt] of EDGES) { const A = proj(p, v), B = proj(q, v); ctx!.strokeStyle = mixc(C.sage, C.deep, dark ? wgt * 0.4 : wgt); ctx!.lineWidth = scale * (0.0025 + 0.0035 * wgt); ctx!.globalAlpha = a * (0.3 + 0.35 * wgt); ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.stroke(); }
     ctx!.globalAlpha = a;
-    for (const s of SIG) { const t = ((now / 1000 + s.off) % 1.8) / 1.8; const [p, q] = s.e; const A = proj(p, v), B = proj(q, v); const x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t; ctx!.fillStyle = C.white; ctx!.beginPath(); ctx!.arc(x, y, scale * 0.02, 0, TAU); ctx!.fill(); ctx!.strokeStyle = C.accent; ctx!.lineWidth = scale * 0.008; ctx!.stroke(); }
-    for (const row of NODES) for (const p of row) { const q = proj(p, v); ctx!.fillStyle = dark ? C.pale : C.white; ctx!.strokeStyle = C.deep; ctx!.lineWidth = scale * 0.02; ctx!.beginPath(); ctx!.arc(q[0], q[1], scale * 0.058, 0, TAU); ctx!.fill(); ctx!.stroke(); ctx!.fillStyle = C.accent; ctx!.beginPath(); ctx!.arc(q[0], q[1], scale * 0.024, 0, TAU); ctx!.fill(); }
+    for (const s of SIG) { const t = ((now / 1000 + s.off) % 2.4) / 2.4; const [p, q] = s.e; const A = proj(p, v), B = proj(q, v); ctx!.fillStyle = C.soft; ctx!.beginPath(); ctx!.arc(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, scale * 0.012, 0, TAU); ctx!.fill(); }
+    for (const row of NODES) for (const p of row) { const q = proj(p, v); ctx!.fillStyle = C.accent; ctx!.beginPath(); ctx!.arc(q[0], q[1], scale * 0.022, 0, TAU); ctx!.fill(); }
     ctx!.globalAlpha = 1;
   }
   function drawLoss(v: Vw, a: number, now: number) {
-    const n = 22; const G: [number, number, number][][] = []; for (let r = 0; r <= n; r++) { G.push([]); for (let k = 0; k <= n; k++) { const x = (k / n - 0.5) * 2.3, z = (r / n - 0.5) * 2.3; G[r].push(proj([x * LS, lossF(x, z), z * LS], v)); } }
+    const n = 30; const G: [number, number, number][][] = []; for (let r = 0; r <= n; r++) { G.push([]); for (let k = 0; k <= n; k++) { const x = (k / n - 0.5) * 2.3, z = (r / n - 0.5) * 2.3; G[r].push(proj([x * LS, lossF(x, z), z * LS], v)); } }
     const quads: { z: number; r: number; k: number; h: number }[] = []; for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) { const x = ((k + 0.5) / n - 0.5) * 2.3, z = ((r + 0.5) / n - 0.5) * 2.3; quads.push({ z: (G[r][k][2] + G[r + 1][k + 1][2]) / 2, r, k, h: lossF(x, z) }); }
-    quads.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineWidth = scale * 0.004;
-    for (const q of quads) { const t = Math.min(1, Math.max(0, (q.h + 0.45) / 0.9)); ctx!.fillStyle = mixc(dark ? C.pale : C.white, dark ? C.deep : C.sage, 0.15 + t * 0.7); ctx!.strokeStyle = dark ? C.accent : C.deep; const A = G[q.r][q.k], B = G[q.r][q.k + 1], D = G[q.r + 1][q.k + 1], E = G[q.r + 1][q.k]; ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.lineTo(D[0], D[1]); ctx!.lineTo(E[0], E[1]); ctx!.closePath(); ctx!.fill(); ctx!.globalAlpha = a * 0.55; ctx!.stroke(); ctx!.globalAlpha = a; }
+    quads.sort((p, q) => q.z - p.z); ctx!.globalAlpha = a; ctx!.lineWidth = scale * (dark ? 0.0028 : 0.0022); ctx!.strokeStyle = dark ? C.sage : mixc(C.sage, C.deep, 0.4);
+    for (const q of quads) { const t = Math.min(1, Math.max(0, (q.h + 0.45) / 0.9)); ctx!.fillStyle = mixc(C.bg, dark ? C.pale : C.mint, 0.3 + t * 0.6); const A = G[q.r][q.k], B = G[q.r][q.k + 1], D = G[q.r + 1][q.k + 1], E = G[q.r + 1][q.k]; ctx!.beginPath(); ctx!.moveTo(A[0], A[1]); ctx!.lineTo(B[0], B[1]); ctx!.lineTo(D[0], D[1]); ctx!.lineTo(E[0], E[1]); ctx!.closePath(); ctx!.fill(); ctx!.globalAlpha = a * (dark ? 0.75 : 0.5); ctx!.stroke(); ctx!.globalAlpha = a; }
     const T = 5200, kk = reduce ? PATH.length - 1 : Math.floor(((now - phaseT0) % T) / T * PATH.length); const pp = PATH.map((p) => proj(p, v));
-    ctx!.strokeStyle = dark ? C.mint : C.ink; ctx!.lineWidth = scale * 0.022; ctx!.lineCap = 'round'; ctx!.lineJoin = 'round'; ctx!.beginPath(); pp.forEach((p, i) => (i ? ctx!.lineTo(p[0], p[1]) : ctx!.moveTo(p[0], p[1]))); ctx!.stroke();
-    ctx!.fillStyle = C.bg; ctx!.strokeStyle = C.ink; ctx!.lineWidth = scale * 0.012; ctx!.beginPath(); ctx!.arc(pp[0][0], pp[0][1], scale * 0.035, 0, TAU); ctx!.fill(); ctx!.stroke();
-    const e0 = pp[pp.length - 1]; ctx!.strokeStyle = dark ? C.mint : C.deep; ctx!.beginPath(); ctx!.arc(e0[0], e0[1], scale * 0.05, 0, TAU); ctx!.stroke();
-    const m = pp[kk]; ctx!.fillStyle = dark ? C.mint : C.deep; ctx!.beginPath(); ctx!.arc(m[0], m[1], scale * 0.03, 0, TAU); ctx!.fill(); ctx!.globalAlpha = a * 0.3; ctx!.beginPath(); ctx!.arc(m[0], m[1], scale * 0.06, 0, TAU); ctx!.fill(); ctx!.globalAlpha = 1;
+    ctx!.strokeStyle = C.deep; ctx!.lineWidth = scale * 0.009; ctx!.lineCap = 'round'; ctx!.lineJoin = 'round'; ctx!.globalAlpha = a * 0.9; ctx!.beginPath(); pp.forEach((p, i) => (i ? ctx!.lineTo(p[0], p[1]) : ctx!.moveTo(p[0], p[1]))); ctx!.stroke(); ctx!.globalAlpha = a;
+    ctx!.fillStyle = C.bg; ctx!.strokeStyle = C.deep; ctx!.lineWidth = scale * 0.006; ctx!.beginPath(); ctx!.arc(pp[0][0], pp[0][1], scale * 0.018, 0, TAU); ctx!.fill(); ctx!.stroke();
+    const e0 = pp[pp.length - 1]; ctx!.fillStyle = C.deep; ctx!.beginPath(); ctx!.arc(e0[0], e0[1], scale * 0.016, 0, TAU); ctx!.fill();
+    const m = pp[kk]; ctx!.fillStyle = C.accent; ctx!.beginPath(); ctx!.arc(m[0], m[1], scale * 0.02, 0, TAU); ctx!.fill(); ctx!.globalAlpha = 1;
     lossListeners.forEach((cb) => cb(lossF(PATH[kk][0] / LS, PATH[kk][2] / LS)));
   }
   function draw(now: number) {
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0); ctx!.clearRect(0, 0, w, h);
     const v = view(now);
-    if (structAlpha > 0) { const a = structAlpha; if (idx === 0) drawBrain(v, a, now); else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
+    if (structAlpha > 0) { const a = structAlpha; if (idx === 0) drawImage(opts.brainImage, a, now); else if (idx === 1) drawDNA(v, a); else if (idx === 2) drawMolecule(v, a); else if (idx === 3) drawProtein(v, a, now); else if (idx === 4) drawNetwork(v, a, now); else drawLoss(v, a, now); }
     if (idx !== 5) lossListeners.forEach((cb) => cb(null));
     drawParticles(v);
   }

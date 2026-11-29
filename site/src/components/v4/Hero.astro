@@ -17,7 +17,7 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
     <div class="hcopy">
       <p class="kicker hk mask"><span>{kicker}</span></p>
       <h1 id="hero-h" class="h-display"><span class="mask"><span>Jack</span></span><span class="mask"><span>Sangster</span></span></h1>
-      <p class="typed mask" aria-live="off"><span><span data-typed data-lines={JSON.stringify(lines)}>{lines[0]}</span><span class="caret" aria-hidden="true"></span></span></p>
+      <p class="typed mask" aria-live="off"><span><span class="tline" data-typed data-lines={JSON.stringify(lines)}>{lines[0]}</span></span></p>
       {layout === 'figure' && <p class="abstract mask"><span>Biochemistry at Imperial, then finance and computer science at IE. I build and evaluate machine-learning systems for science, health and finance, and write down what did not work.</span></p>}
       <div class="hacts mask"><span>
         <a class="btn primary" href="/projects/">Explore projects <Icon name="arrow" class="arrow" /></a>
@@ -37,13 +37,16 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   import { mount, SHAPES } from '../../scripts/hero-visual';
   import brainLight from '../../assets/brain-light.webp?url';
   import brainDark from '../../assets/brain-dark.webp?url';
+  import protLight from '../../assets/protein-light.webp?url';
+  import protDark from '../../assets/protein-dark.webp?url';
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   const canvas = hero?.querySelector<HTMLCanvasElement>('[data-canvas]');
   const fig = hero?.querySelector<HTMLElement>('[data-hvis]'), tip = hero?.querySelector<HTMLElement>('[data-tip]'), tipT = hero?.querySelector<HTMLElement>('[data-tip-title]'), tipD = hero?.querySelector<HTMLElement>('[data-tip-detail]'), lossEl = hero?.querySelector<HTMLElement>('[data-loss]');
-  const colours = () => { const cs = getComputedStyle(document.documentElement); const g = (k: string) => cs.getPropertyValue(k).trim(); const dark = document.documentElement.dataset.theme === 'dark'; return { accent: g('--accent'), mint: dark ? '#d7f5e6' : '#cfe9da', deep: dark ? '#2f7d5f' : '#0f5c40', sage: dark ? '#7fa894' : '#9bbfae', pale: dark ? '#1d4a3c' : '#e4efe8', white: dark ? '#f2f7f4' : '#ffffff', slate: dark ? '#9fb3bb' : '#5c6f78', bg: g('--bg'), ink: g('--ink'), dark }; };
+  const colours = () => { const cs = getComputedStyle(document.documentElement); const g = (k: string) => cs.getPropertyValue(k).trim(); const dark = document.documentElement.dataset.theme === 'dark'; return dark ? { accent: '#5e9479', mint: '#a7c9b7', soft: '#7fae97', deep: '#356552', sage: '#6f9684', pale: '#28483c', white: '#c9dbd1', slate: '#7f948c', bg: g('--bg'), ink: '#cfe0d6', dark } : { accent: '#4f8a70', mint: '#cfe1d6', soft: '#86b39d', deep: '#2f5c4a', sage: '#a9c7b7', pale: '#e3ede7', white: '#f6faf7', slate: '#7a8f88', bg: g('--bg'), ink: '#2b4a3d', dark }; };
   const isDark = () => document.documentElement.dataset.theme === 'dark';
   const imgs = { light: new Image(), dark: new Image() }; imgs.light.src = brainLight; imgs.dark.src = brainDark;
-  const mountAll = () => mount(canvas!, { ...colours(), brainImage: imgs[isDark() ? 'dark' : 'light'] });
+  const pimgs = { light: new Image(), dark: new Image() }; pimgs.light.src = protLight; pimgs.dark.src = protDark;
+  const mountAll = () => mount(canvas!, { ...colours(), brainImage: imgs[isDark() ? 'dark' : 'light'], proteinImage: pimgs[isDark() ? 'dark' : 'light'] });
   let handle = canvas ? mountAll() : null;
   const wire = () => { handle?.onChange((i) => { if (tipT) tipT.textContent = SHAPES[i].caption; if (tipD) tipD.textContent = SHAPES[i].detail; fig?.setAttribute('aria-label', `Scientific object: ${SHAPES[i].caption}. Hover, tap or focus for details.`); if (lossEl) lossEl.hidden = i !== 5; }); handle?.onLoss((v) => { if (lossEl && v !== null) lossEl.textContent = `loss ${v.toFixed(3)}`; }); };
   // details on demand: hover, keyboard focus, or a tap on touch screens; Escape closes
@@ -78,9 +81,9 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   .canvas .h-display { font-size: clamp(56px, 8.4vw, 124px); }
   .figure .h-display { font-size: clamp(40px, 5vw, 68px); }
   .h-display .mask { line-height: 1.02; padding-bottom: .2em; margin-bottom: -.2em; padding-right: .1em; }
-  .typed { font-family: var(--f-display); font-weight: 500; font-size: clamp(19px, 1.9vw, 25px); letter-spacing: -.02em; color: var(--muted); min-height: 1.5em; line-height: 1.4; padding-bottom: .25em; margin-bottom: -.25em; }
-  .typed > span { display: inline-flex; align-items: baseline; }
-  .caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; background: var(--accent); transform: translateY(.12em); animation: blink 1s steps(2, start) infinite; }
+  .typed { font-family: var(--f-display); font-weight: 500; font-size: clamp(19px, 1.9vw, 25px); letter-spacing: -.02em; color: var(--muted); line-height: 1.4; min-height: 3.05em; padding-bottom: .25em; margin-bottom: -.25em; }
+  .typed > span { display: block; }
+  .tline::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: var(--accent); animation: blink 1s steps(2, start) infinite; }
   @keyframes blink { to { visibility: hidden; } }
   .abstract { color: var(--muted); max-width: 46ch; line-height: 1.6; }
   .hacts { margin-top: var(--s2); } .hacts > span { display: flex; flex-wrap: wrap; gap: 10px; padding: 4px; margin: -4px; }
@@ -105,7 +108,7 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
     .split .hgrid, .figure .hgrid { grid-template-columns: 1fr; gap: var(--s3); }
     .split .hvis, .figure .hvis { order: -1; } .hvis canvas, .figure .hvis canvas { width: min(100%, 300px); }
     .canvas .hcopy { padding: 12vh 0 6vh; } .canvas .hvis { opacity: .35; }
-    .hcopy { max-width: none; } .hacts > span .btn.primary { flex: 1 1 100%; justify-content: center; } .typed { min-height: 2.9em; }
+    .hcopy { max-width: none; } .hacts > span .btn.primary { flex: 1 1 100%; justify-content: center; } 
   }
-  @media (prefers-reduced-motion: reduce) { .caret, .sline::after { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tline::after, .sline::after { animation: none; } }
 </style>
