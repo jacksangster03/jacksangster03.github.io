@@ -138,7 +138,7 @@ export const skills: SkillGroup[] = [
   { name: 'Finance', items: ['DCF / DDM', 'Comparable analysis', 'Portfolio optimisation', 'Monte Carlo'], evidence: "Queen's Tower, Stockhub, Briefly, FIFA model" },
 ];
 
-export const languages = ['English (native)', 'Spanish (native)', 'German (intermediate)', 'French (beginner)', 'Russian (beginner)'];
+export const languages = ['English (native)', 'Spanish (native)', 'German (intermediate)', 'Russian (basic)', 'French (basic)'];
 
 export interface Competition {
   result: string;
@@ -151,7 +151,7 @@ export interface Competition {
 export const competitions: Competition[] = [
   { result: '1st', event: 'IE × Amazon Shipping Industry Challenge 2026', detail: '240+ students · Argo', slug: 'argo', team: 'Team of 5' },
   { result: '1st', event: 'IE AI Module Demo Day 2026', detail: '240+ students · RepMint', slug: 'repmint', team: 'Team build' },
-  { result: '1st', event: 'Citi Corporate Banking Game', detail: 'IE Business School' },
+  { result: '1st', event: 'Citi Corporate Banking Game', detail: 'IE Business School', team: 'Team' },
   { result: '1st', event: 'IE MiM Capstone Simulation', detail: 'Cross-functional business simulation' },
   { result: '2nd', event: 'AstraZeneca × IE Tech Impact Lab 2026', detail: '24 teams · SEIL', slug: 'seil', team: 'Team' },
   { result: '2nd', event: 'IE Cursor AI Hackathon 2026', detail: '300+ competitors · Sentinel', slug: 'sentinel', team: 'Team' },

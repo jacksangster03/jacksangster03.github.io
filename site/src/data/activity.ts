@@ -106,9 +106,9 @@ export const activity: Activity[] = [
   {
     slug: 'citi-banking-game-2026',
     title: 'Citi Corporate Banking Game',
-    result: '1st place',
+    result: '1st place · team',
     date: '2026', sort: '2026-05', dateNote: 'month to confirm',
-    text: 'Corporate lending and client portfolio simulation at IE Business School.',
+    text: 'Corporate lending and client portfolio simulation at IE Business School. Team result.',
     kind: 'competition',
   },
   {

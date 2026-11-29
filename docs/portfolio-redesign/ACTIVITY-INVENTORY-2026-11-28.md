@@ -34,3 +34,6 @@ Evident wording checked against `evident_signal_intelligence/README.md` sections
 ## Programme attribution added 29 Nov 2026
 
 [YOU] on AI + X (IE University × UC Berkeley): AI Memory Lab card, research page and case study now say "selected as one of 20 students from over 200 applicants". Owner-stated figures; the programme's formal name and whether the 200+ figure counts applicants or eligible students are still to be confirmed by Jack.
+
+
+Citi Corporate Banking Game: first place as a team, confirmed by Jack on 29 Nov 2026 (a teammate's LinkedIn post confirms participation). Languages standardised to "basic" for Russian and French on the CV and portfolio; levels unchanged.
