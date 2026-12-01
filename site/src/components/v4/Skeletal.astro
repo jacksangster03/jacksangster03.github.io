@@ -13,21 +13,23 @@ function draw(name: keyof typeof skel) {
   const px = (a: { x: number; y: number }) => [((a.x - minX) * S + 20).toFixed(1), ((a.y - minY) * S + 20).toFixed(1)];
   const lines = m.bonds.map(([i, j, order]) => { const [x1, y1] = px(m.atoms[i]), [x2, y2] = px(m.atoms[j]); return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${order === 2 ? `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-dasharray="none" transform="translate(2.5 2.5)"/>` : ''}`; }).join('');
   const labels = m.atoms.map((a) => { if (a.el === 'C') return ''; const [x, y] = px(a); return `<text x="${x}" y="${y}" dy="4" text-anchor="middle">${a.el}</text>`; }).join('');
-  return { W, H, svg: `<g>${lines}</g><g class="lab">${labels}</g>` };
+  // Drawn as a CSS mask filled with the text colour, so the theme still applies and the element letters (O, N, S)
+  // are part of an image rather than page text: decorative, never read out or picked up by text extraction.
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><g fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${lines}</g><g fill="#000" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11">${labels}</g></svg>`;
+  return { W, H, mask: `url("data:image/svg+xml,${encodeURIComponent(svg)}")` };
 }
 const items = names.map((n, i) => ({ n, ...draw(n), i }));
 ---
 <div class:list={['skel', side, cls]} aria-hidden="true" style={`--op:${opacity}`}>
   {items.map((it) => (
-    <svg viewBox={`0 0 ${it.W} ${it.H}`} width={it.W} height={it.H} class="mol" style={`--i:${it.i}`} set:html={it.svg} />
+    <div class="mol" style={`--i:${it.i}; width:${it.W}px; height:${it.H}px; -webkit-mask:${it.mask} 0 0 / 100% 100% no-repeat; mask:${it.mask} 0 0 / 100% 100% no-repeat`}></div>
   ))}
 </div>
 
 <style>
   .skel { position: absolute; top: 0; bottom: 0; width: 180px; pointer-events: none; overflow: hidden; opacity: var(--op); }
   .skel.right { right: 0; } .skel.left { left: 0; }
-  .mol { position: absolute; left: 20px; top: calc(8% + var(--i) * 24%); stroke: var(--ink); stroke-width: 1.4; fill: none; stroke-linecap: round; stroke-linejoin: round; animation: drift 26s ease-in-out infinite; animation-delay: calc(var(--i) * -7s); transform-origin: center; }
-  .mol :global(.lab text) { fill: var(--ink); stroke: none; font-family: var(--f-mono); font-size: 11px; }
+  .mol { position: absolute; left: 20px; top: calc(8% + var(--i) * 24%); background: var(--ink); animation: drift 26s ease-in-out infinite; animation-delay: calc(var(--i) * -7s); transform-origin: center; }
   @keyframes drift { 0% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(14px, -22px) rotate(9deg); } 100% { transform: translate(0, 0) rotate(0deg); } }
   @media (max-width: 1280px) { .skel { display: none; } }
   @media (prefers-reduced-motion: reduce) { .mol { animation: none; } }

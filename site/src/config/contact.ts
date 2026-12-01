@@ -1,14 +1,15 @@
 // Contact form configuration: the one place to connect, replace or switch off the form.
 // See site/README.md, "Contact form", for setup and testing.
 //
-// accessKey is the PUBLIC Web3Forms form access key. Web3Forms designs it to sit in frontend code, so it is
-// visible in the page source; it can only submit to the form owner's inbox and holds no account credentials.
-// Leave it empty and the form stays visible but tells visitors to email instead; it never reports a false success.
-// Set enabled to false to remove the form and return the footer to its contact details only.
+// accessKey is the PUBLIC Web3Forms form access key, read at build time from PUBLIC_WEB3FORMS_ACCESS_KEY:
+// locally from site/.env.local (ignored by Git), in GitHub Actions from the repository variable of the same name.
+// Web3Forms designs the key for frontend code, so the built page contains it; it can only submit to the form
+// owner's inbox and holds no account credentials. Without it the form stays visible but tells visitors to email
+// instead; it never reports a false success. Set enabled to false to remove the form from the footer.
 
 export const contactForm = {
   enabled: true,
-  accessKey: '',
+  accessKey: (import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '').trim(),
   endpoint: 'https://api.web3forms.com/submit',
   /** Fixed subject for both languages, so one Gmail filter catches every enquiry; the language is sent as a field. */
   subject: 'New portfolio enquiry',

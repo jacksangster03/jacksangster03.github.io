@@ -38,10 +38,11 @@ export function fmtPeriod(s: string, lang: Lang): string {
   );
 }
 
-/** Numbers inside a short metric value: "0.64" -> "0,64", "2,210" -> "2210", "90%" -> "90 %" in Spanish. */
+/** Numbers inside a short metric value: "0.64" -> "0,64", "2,210" -> "2.210", "90%" -> "90 %" in Spanish. */
 export function fmtValue(s: string, lang: Lang): string {
   if (lang === 'en') return s;
-  const nf = (n: number, frac: number) => new Intl.NumberFormat(LOCALE[lang].intl, { minimumFractionDigits: frac, maximumFractionDigits: frac }).format(n);
+  // useGrouping 'always': 2.210 rather than the 2210 that es-ES gives four-digit numbers by default
+  const nf = (n: number, frac: number) => new Intl.NumberFormat(LOCALE[lang].intl, { minimumFractionDigits: frac, maximumFractionDigits: frac, useGrouping: 'always' } as Intl.NumberFormatOptions).format(n);
   return s
     .replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, (tok) => {
       const frac = tok.includes('.') ? tok.split('.')[1].length : 0;

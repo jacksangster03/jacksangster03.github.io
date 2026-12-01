@@ -23,7 +23,7 @@ const cvTitle = lang === 'en' ? undefined : t(lang).tools.cvTitle;
     <div class="hcopy">
       <p class="kicker hk mask"><span>{kicker}</span></p>
       <h1 id="hero-h" class="h-display"><span class="mask"><span>Jack</span></span><span class="mask"><span>Sangster</span></span></h1>
-      <p class="typed mask" aria-live="off"><span><span class="tline" data-typed data-lines={JSON.stringify(lines)}>{lines[0]}</span>{lines.map((l) => <span class="tghost" aria-hidden="true">{l}</span>)}</span></p>
+      <p class="typed mask" aria-live="off"><span><span class="tline" data-typed data-lines={JSON.stringify(lines)}>{lines[0]}</span>{lines.map((l) => <span class="tghost" aria-hidden="true" data-l={l}></span>)}</span></p>
       {layout === 'figure' && <p class="abstract mask"><span>Biochemistry at Imperial, then finance and computer science at IE. I build and evaluate machine-learning systems for science, health and finance, and write down what did not work.</span></p>}
       <div class="hacts mask"><span>
         <a class="btn primary" href={localise('/projects/', lang)}>{h.explore} <Icon name="arrow" class="arrow" /></a>
@@ -103,7 +103,9 @@ const cvTitle = lang === 'en' ? undefined : t(lang).tools.cvTitle;
   .typed { font-family: var(--f-display); font-weight: 500; font-size: clamp(19px, 1.9vw, 25px); letter-spacing: -.02em; color: var(--muted); line-height: 1.4; min-height: 3.05em; padding-bottom: .25em; margin-bottom: -.25em; }
   .typed > span { display: grid; }
   .typed .tline, .typed .tghost { grid-area: 1 / 1; }
+  /* every phrase reserves its height; drawn as generated content so the copies never appear as page text */
   .typed .tghost { visibility: hidden; pointer-events: none; }
+  .typed .tghost::before { content: attr(data-l); }
   .tline::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: var(--accent); animation: blink 1s steps(2, start) infinite; }
   @keyframes blink { to { visibility: hidden; } }
   .abstract { color: var(--muted); max-width: 46ch; line-height: 1.6; }

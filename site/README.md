@@ -78,10 +78,14 @@ Proper names (RepMint, Argo, IE University, degree titles, library names) stay a
 
 The footer form (`src/components/ContactForm.astro`) posts to [Web3Forms](https://docs.web3forms.com/) with `fetch` and shows success only when Web3Forms answers `{ "success": true }`. Settings live in `src/config/contact.ts`.
 
-- **Access key:** create a form at <https://web3forms.com> with the address that should receive messages; the access key arrives by email. Paste it into `accessKey`. It is a public key by design (it ends up in the page source and can only send to that inbox). To replace it, create a new key the same way, paste it, commit and deploy.
-- **Disable:** set `enabled: false`. The footer returns to the contact details and buttons only.
+- **Access key:** create a form at <https://web3forms.com> with the address that should receive messages; the access key arrives by email. The build reads it from `PUBLIC_WEB3FORMS_ACCESS_KEY`: locally from `site/.env.local` (ignored by Git, keep it at mode 600), and in GitHub Actions from the repository variable of the same name (Settings → Secrets and variables → Actions → Variables), which `.github/workflows/deploy.yml` passes to the build. It is a public key by design (it ends up in the page source and can only send to that inbox). To replace it, update both places and redeploy.
+- **Disable:** set `enabled: false` in `src/config/contact.ts`. The footer returns to the contact details and buttons only.
 - **Unconfigured:** with `accessKey` empty the form stays visible but tells visitors to email instead; it never shows a false success.
 - **Subject and fields:** every email has the subject `New portfolio enquiry`, the visitor's name, email (also sent as `replyto`, so Gmail's Reply goes to the visitor), message, the page language and the page address.
 - **Spam:** a hidden `botcheck` honeypot (the field Web3Forms documents for this; it does not say how ticked submissions are handled), a 2-second minimum after page load, and Web3Forms' own filtering. These only stop casual bots: the key is public, so anyone can post to Web3Forms directly. Domain restriction is a paid Web3Forms feature; its free hCaptcha can be added if spam becomes a problem.
 - **Test delivery:** run `npm run preview`, send one message with your own details from `http://localhost:4322/#contact`, check that it arrives with the right subject and fields, and press Reply to confirm it addresses the sender. The free plan allows 250 submissions a month, so keep test sends few.
 - **Privacy:** messages are never stored in the browser or logged to the console. Review `src/i18n/privacy.ts` if the provider, the retention setting or the site's third-party requests change.
+
+## Fonts
+
+Manrope and DM Sans are self-hosted from `public/fonts/` (variable WOFF2 files, latin and latin-ext subsets, SIL Open Font License; licences alongside). `src/styles/fonts.css` declares them and the layout preloads the two latin files. No page contacts Google Fonts.

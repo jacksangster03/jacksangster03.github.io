@@ -39,7 +39,8 @@ const conf = { endpoint: cfg.endpoint, key: cfg.accessKey, subject: cfg.subject,
       <textarea id="cf-message" name="message" rows="5" maxlength={cfg.limits.message} required aria-describedby="cf-message-err"></textarea>
       <p class="cf-err" id="cf-message-err" hidden></p>
     </div>
-    <div class="cf-hp" aria-hidden="true"><label>Leave this box unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
+    {/* Honeypot: off screen, inert (no focus, not in the accessibility tree), so only automated form fillers tick it. */}
+    <div class="cf-hp" aria-hidden="true" inert><label>{f.honeypot} <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
     <div class="cf-foot">
       <button class="cf-send" type="submit" data-cf-send><span class="cf-spin" aria-hidden="true"></span><span data-cf-label>{f.send}</span><Icon name="send" size={16} /></button>
       <p class="cf-note">{f.privacyNote} <a href={localise('/privacy/', lang)}>{f.privacyLink}</a></p>

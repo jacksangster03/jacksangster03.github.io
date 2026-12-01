@@ -184,10 +184,10 @@ const shots = p.shots ?? [];
     .body { display: grid; gap: clamp(40px, 5vw, 64px); padding-block: clamp(48px, 6vw, 88px); max-width: 920px; }
     .body section { display: grid; gap: var(--s4); }
     .sum { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; border-top: 1px solid var(--rule); }
+    .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--rule); }
     .metrics div { padding: 16px 12px 0 0; }
     .metrics dd { margin: 0; font-family: var(--f-display); font-size: clamp(30px, 3.4vw, 44px); line-height: 1; }
-    .metrics dt { margin-top: 6px; color: var(--muted); font-size: 14px; }
+    .metrics dt { margin-top: 6px; color: var(--muted); font-size: 14px; hyphens: auto; overflow-wrap: break-word; }
     .hl { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
     .hl li { padding-left: 20px; position: relative; font-size: 16.5px; }
     .hl li::before { content: ''; position: absolute; left: 0; top: .65em; width: 8px; height: 1px; background: var(--ink); }
