@@ -6,13 +6,14 @@ import DetailSheet from '../../../components/DetailSheet.astro';
 import type { Project } from '../../../data/projects';
 import { LANGS, langParam, localise } from '../../../i18n/config';
 import { t } from '../../../i18n/ui';
-import { projectsFor } from '../../../i18n/content';
+import { projectsFor, abbrFor } from '../../../i18n/content';
 
 export function getStaticPaths() {
   return LANGS.flatMap((l) => projectsFor(l).prominent.map((p) => ({ params: { lang: l === 'en' ? undefined : l, slug: p.slug } })));
 }
 const lang = langParam(Astro.params.lang);
 const ui = t(lang), w = ui.work, CATEGORY_LABEL = ui.category;
+const abbr = abbrFor(lang);
 const { prominent, getProject } = projectsFor(lang);
 const L = (r: string) => localise(r, lang);
 const p: Project = getProject(Astro.params.slug!);
@@ -72,7 +73,7 @@ const shots = p.shots ?? [];
         <h2 class="kicker">{w.overview}</h2>
         <p class="sum">{p.summary}</p>
         <dl class="metrics">
-          {p.metrics.map((m) => <div><dd>{m.value}</dd><dt>{m.label}</dt></div>)}
+          {p.metrics.map((m) => <div><dd>{abbr[m.value] ? <abbr title={abbr[m.value]}>{m.value}</abbr> : m.value}</dd><dt>{m.label}</dt></div>)}
         </dl>
       </section>
 
@@ -187,6 +188,7 @@ const shots = p.shots ?? [];
     .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--rule); }
     .metrics div { padding: 16px 12px 0 0; }
     .metrics dd { margin: 0; font-family: var(--f-display); font-size: clamp(30px, 3.4vw, 44px); line-height: 1; }
+    .metrics abbr[title] { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 5px; cursor: help; }
     .metrics dt { margin-top: 6px; color: var(--muted); font-size: 14px; hyphens: auto; overflow-wrap: break-word; }
     .hl { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
     .hl li { padding-left: 20px; position: relative; font-size: 16.5px; }

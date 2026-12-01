@@ -3,17 +3,17 @@
 import type { ProfileText, ActivityText } from '../content';
 
 export const profileEs: ProfileText = {
-  intro: 'Graduado en Bioquímica por el Imperial College London y ahora estudiante de Computer Science & Business Technology en IE University, en Madrid. Desarrollo sistemas de decisión para la ciencia, la salud y las finanzas, sobre todo en hackatones, retos de empresa y proyectos de investigación.',
+  intro: 'Graduado en Bioquímica por Imperial College London y ahora estudiante de Computer Science & Business Technology en IE University, en Madrid. Desarrollo sistemas de apoyo a la decisión para la ciencia, la salud y las finanzas, sobre todo en hackatones, retos de empresa y proyectos de investigación.',
   education: [
-    { note: 'Segundo año de la doble titulación. Programación, gestión de datos, sistemas operativos, ingeniería del software, cloud y ciberseguridad, y después una especialización en IA.', where: 'Madrid' },
+    { note: 'Segundo año del doble máster. Programación, gestión de datos, sistemas operativos, ingeniería del software, computación en la nube y ciberseguridad; después, especialización en IA.', where: 'Madrid' },
     { note: 'Finalizado en julio de 2026. Argo, RepMint y SEIL se desarrollaron durante el programa; primer puesto en el Citi Corporate Banking Game y en la simulación empresarial final (capstone).', where: 'Madrid' },
     { degree: 'BSc Biochemistry (grado en Bioquímica)', note: 'Calificación final: Upper Second Class. Biología estructural, crio-ME, RMN y bioinformática. Proyecto de fin de grado: caracterización de la variante Q328R de la CHKB.', where: 'Londres' },
   ],
   experience: [
     { role: 'Responsable de Relaciones Corporativas y Formación', where: 'Londres', points: ['Dirigí la captación de patrocinios, gestioné el presupuesto de la sociedad y organicé conferencias con ponentes invitados.', 'El número de socios superó los 1.000 estudiantes en dos años.'] },
-    { role: 'Analista de Equity Research', where: 'Londres', points: ['Elaboré modelos de descuento de dividendos y DCF, con análisis de riesgos y de competidores, para Alexandria Real Estate y Equinix.', 'Presenté recomendaciones de inversión a miembros sénior y llegué a la ronda final.'] },
+    { role: 'Analista de Equity Research', where: 'Londres', points: ['Elaboré modelos de descuento de dividendos (DDM) y de descuento de flujos de caja (DCF), con análisis de riesgos y de competidores, para Alexandria Real Estate y Equinix.', 'Presenté recomendaciones de inversión a miembros sénior y llegué a la ronda final.'] },
     { role: 'Asociado de proyecto de consultoría', where: 'Londres', points: ['Estudio de mercado de un probador virtual con IA: efecto en las devoluciones por talla y en la huella de carbono.', 'Modelo de negocio, estrategia de marketing, análisis de competidores y contacto con inversores.'] },
-    { role: 'Analista de inversiones en prácticas', where: 'Londres', points: ['Análisis DCF y de compañías comparables de Shopify y Citigroup.', 'Informes de análisis bursátil publicados en la plataforma para inversores de Stockhub.'] },
+    { role: 'Analista de inversiones en prácticas', where: 'Londres', points: ['Análisis por descuento de flujos de caja (DCF) y por compañías comparables de Shopify y Citigroup.', 'Informes de análisis bursátil publicados en la plataforma para inversores de Stockhub.'] },
     { role: 'Voluntario de conservación de tortugas marinas', where: 'Kyparissia, Grecia', points: ['Protegimos 6.000 nidos a lo largo de 12 km de costa y recopilamos datos de anidación.', 'Recaudé 18.000 €; el número de crías aumentó más de un 50 % al año siguiente.'] },
   ],
   skills: [
@@ -38,8 +38,14 @@ export const profileEs: ProfileText = {
   ],
   toolkit: {
     groups: ['Aprendizaje automático e IA', 'Programación y datos', 'Ingeniería del software', 'Computación científica', 'Finanzas y métodos cuantitativos'],
-    labels: { 'enzyme kinetics': 'cinética enzimática', 'structural biology': 'biología estructural', comparables: 'comparables', 'financial modelling': 'modelización financiera', 'portfolio optimisation': 'optimización de carteras' },
+    labels: { 'enzyme kinetics': 'cinética enzimática', 'structural biology': 'biología estructural', comparables: 'valoración por comparables', 'financial modelling': 'modelización financiera', 'portfolio optimisation': 'optimización de carteras' },
   },
+};
+
+/** Expansions shown as tooltips (<abbr title>) on short technology labels and metric values; badges keep the short form. */
+export const abbrEs: Record<string, string> = {
+  DCF: 'Descuento de flujos de caja',
+  MILP: 'Programación lineal entera mixta',
 };
 
 export const activityEs: Record<string, ActivityText> = {

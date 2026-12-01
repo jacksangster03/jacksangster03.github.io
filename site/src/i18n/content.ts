@@ -8,7 +8,7 @@ import { toolkit as baseToolkit } from '../data/toolkit';
 import { type Lang, fmtPeriod, fmtValue } from './config';
 import { t } from './ui';
 import { projectsEs } from './es/projects';
-import { profileEs, activityEs } from './es/profile';
+import { profileEs, activityEs, abbrEs } from './es/profile';
 
 export interface ProjectText {
   /** only for descriptive titles; project names (RepMint, Argo...) are never translated */
@@ -104,6 +104,9 @@ export function profileFor(lang: Lang) {
     competitions: baseCompetitions.map((c, i) => ({ ...c, result: x.competitions[i].result, detail: x.competitions[i].detail, team: c.team ? x.competitions[i].team : undefined })),
   };
 }
+
+/** Tooltip expansions for abbreviations in badges and metric values; none in English, which is unchanged. */
+export const abbrFor = (lang: Lang): Record<string, string> => (lang === 'es' ? abbrEs : {});
 
 export function toolkitFor(lang: Lang) {
   if (lang === 'en') return baseToolkit;
