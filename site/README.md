@@ -84,6 +84,9 @@ The footer form (`src/components/ContactForm.astro`) posts to [Web3Forms](https:
 - **Subject and fields:** every email has the subject `New portfolio enquiry`, the visitor's name, email (also sent as `replyto`, so Gmail's Reply goes to the visitor), message, the page language and the page address.
 - **Spam:** a hidden `botcheck` honeypot (the field Web3Forms documents for this; it does not say how ticked submissions are handled), a 2-second minimum after page load, and Web3Forms' own filtering. These only stop casual bots: the key is public, so anyone can post to Web3Forms directly. Domain restriction is a paid Web3Forms feature; its free hCaptcha can be added if spam becomes a problem.
 - **Test delivery:** run `npm run preview`, send one message with your own details from `http://localhost:4322/#contact`, check that it arrives with the right subject and fields, and press Reply to confirm it addresses the sender. The free plan allows 250 submissions a month, so keep test sends few.
+- **IP address:** Web3Forms adds the sender's IP address to each email and passes it to its spam filters; it documents no way to turn this off, so the privacy notice discloses it.
+- **Gmail spam folder:** Web3Forms documents no free sender-domain or SMTP option. In Gmail, mark the first message as not spam and create a filter for `from:(web3forms.com) subject:("New portfolio enquiry")` with "Never send it to Spam".
+- **Type checking:** `npm run check` (`astro check`, dev dependencies `@astrojs/check` and `typescript`).
 - **Privacy:** messages are never stored in the browser or logged to the console. Review `src/i18n/privacy.ts` if the provider, the retention setting or the site's third-party requests change.
 
 ## Fonts

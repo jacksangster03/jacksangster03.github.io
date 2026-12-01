@@ -64,7 +64,7 @@ export interface Theme extends Colours { brainImage?: HTMLImageElement | null; p
 export interface Colours { accent: string; mint: string; soft: string; deep: string; sage: string; pale: string; white: string; slate: string; bg: string; ink: string; dark?: boolean }
 
 export function mount(canvas: HTMLCanvasElement, opts: Theme & { hold?: number; start?: number }): Handle {
-  let layer: ProteinLayer | null = null; let layerShown = false;
+  let layer = null as ProteinLayer | null; let layerShown = false;
   const C: Theme = { ...opts }; let dark = !!opts.dark;
   const ctx = canvas.getContext('2d');
   const noop: Handle = { index: () => 0, dispose() {}, onChange() {}, onLoss() {}, setProteinLayer() {}, retheme() {} };

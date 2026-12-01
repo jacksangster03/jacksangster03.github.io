@@ -13,7 +13,7 @@ export async function createProteinLayer(el: HTMLElement, dark: boolean, bg: str
   const NGL = await import('ngl');
   const stage = new NGL.Stage(el, { backgroundColor: bg, quality: 'high', sampleLevel: 0, ambientIntensity: 0.55, lightIntensity: 0.9, cameraFov: 22, impostor: true, tooltip: false });
   el.querySelector('canvas')?.style.setProperty('background', 'transparent', 'important');
-  const scheme = (d: boolean) => { const p = d ? PAL.dark : PAL.light; return NGL.ColormakerRegistry.addSelectionScheme([[p.h, 'helix'], [p.s, 'sheet'], [p.l, '*']], 'ss'); };
+  const scheme = (d: boolean) => { const p = d ? PAL.dark : PAL.light; return NGL.ColormakerRegistry.addSelectionScheme([[p.h, 'helix'], [p.s, 'sheet'], [p.l, '*']] as unknown as Parameters<typeof NGL.ColormakerRegistry.addSelectionScheme>[0], 'ss'); };
   const comp = await stage.loadFile(url) as any;
   const rep = comp.addRepresentation('cartoon', { color: scheme(dark), aspectRatio: 5, radiusScale: 0.9, smoothSheet: true, subdiv: 12, radialSegments: 20, arrows: true, capped: true });
   comp.autoView(0); await new Promise((r) => setTimeout(r, 60));
