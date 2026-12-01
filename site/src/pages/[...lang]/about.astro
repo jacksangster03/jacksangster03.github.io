@@ -1,26 +1,32 @@
 ---
 import { Image } from 'astro:assets';
-import LayoutV3 from '../layouts/LayoutV3.astro';
-import { profile, education, experience, skills, languages, competitions } from '../data/profile';
-import portrait from '../assets/photos/jack-bryce-canyon.jpg';
+import LayoutV3 from '../../layouts/LayoutV3.astro';
+import portrait from '../../assets/photos/jack-bryce-canyon.jpg';
+import { langPaths, langParam, localise } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { profileFor } from '../../i18n/content';
 
-const kinds: Record<string, string> = { work: 'Work', research: 'Research', leadership: 'Leadership', volunteering: 'Volunteering' };
+export const getStaticPaths = langPaths;
+const lang = langParam(Astro.params.lang);
+const a = t(lang).about;
+const { profile, education, experience, skills, languages, competitions } = profileFor(lang);
+const kinds: Record<string, string> = a.kinds;
 ---
-<LayoutV3 title="About Jack Sangster" description="Biochemistry at Imperial College London, then Management and Computer Science & Business Technology at IE University. Education, experience, competitions and skills." path="/about/">
+<LayoutV3 title={a.title} description={a.description} lang={lang} route="/about/">
   <header class="wrap ph">
     <div class="ph-text">
-      <h1 class="h-section">About</h1>
-      <p class="lede">I studied Biochemistry at Imperial College London, then moved to Madrid for IE University’s dual degree in Management and Computer Science & Business Technology. The move came from wanting to build solutions to complex problems rather than only study them.</p>
-      <p class="lede2">AlphaFold was the trigger: a structure that takes months to determine experimentally, predicted in minutes. I wanted to understand how that works and where else it applies. Most of what I learn now comes from starting before I feel ready: hackathons with unfamiliar tools, company challenges, open-source contributions. Away from a laptop I travel by road trip, mountain bike and ski.</p>
+      <h1 class="h-section">{a.heading}</h1>
+      <p class="lede">{a.p1}</p>
+      <p class="lede2">{a.p2}</p>
     </div>
     <figure class="portrait">
-      <Image src={portrait} alt="Jack Sangster standing at the rim of Bryce Canyon, Utah" widths={[480, 720, 960]} sizes="(max-width: 1099px) 60vw, 360px" format="webp" quality={76} loading="eager" />
-      <figcaption class="small">Bryce Canyon, Utah</figcaption>
+      <Image src={portrait} alt={a.portraitAlt} widths={[480, 720, 960]} sizes="(max-width: 1099px) 60vw, 360px" format="webp" quality={76} loading="eager" />
+      <figcaption class="small">{a.portraitCaption}</figcaption>
     </figure>
   </header>
 
   <section class="wrap sec" aria-labelledby="edu-h">
-    <h2 id="edu-h" class="kicker">Education</h2>
+    <h2 id="edu-h" class="kicker">{a.education}</h2>
     <ol class="edu">
       {education.map((e) => (
         <li>
@@ -34,21 +40,21 @@ const kinds: Record<string, string> = { work: 'Work', research: 'Research', lead
   </section>
 
   <section class="wrap sec" aria-labelledby="comp-h">
-    <h2 id="comp-h" class="kicker">Competitions and awards</h2>
+    <h2 id="comp-h" class="kicker">{a.competitions}</h2>
     <ul class="comp">
       {competitions.map((c) => (
         <li>
           <b class="res">{c.result}</b>
-          <span class="ev">{c.slug ? <a href={`/work/${c.slug}/`}>{c.event}</a> : c.event}<span class="who">{c.team ?? ''}</span></span>
+          <span class="ev">{c.slug ? <a href={localise(`/work/${c.slug}/`, lang)}>{c.event}</a> : c.event}<span class="who">{c.team ?? ''}</span></span>
           <span class="det">{c.detail}</span>
         </li>
       ))}
     </ul>
-    <p class="more small">Team results unless stated otherwise. <a class="tlink" href="/activity/">Photos and details on the activity page →</a></p>
+    <p class="more small">{a.teamNote} <a class="tlink" href={localise('/activity/', lang)}>{a.photosLink}</a></p>
   </section>
 
   <section class="wrap sec" aria-labelledby="exp-h">
-    <h2 id="exp-h" class="kicker">Experience</h2>
+    <h2 id="exp-h" class="kicker">{a.experience}</h2>
     <ol class="exp">
       {experience.map((x) => (
         <li>
@@ -63,30 +69,30 @@ const kinds: Record<string, string> = { work: 'Work', research: 'Research', lead
   </section>
 
   <section class="wrap sec" aria-labelledby="sk-h">
-    <h2 id="sk-h" class="kicker">Technical skills</h2>
+    <h2 id="sk-h" class="kicker">{a.skills}</h2>
         <dl class="skills">
       {skills.map((g) => (
         <div>
           <dt>{g.name}</dt>
           <dd>
             <p class="chips">{g.items.map((i) => <span class="chip">{i}</span>)}</p>
-            <p class="used mono">Used in: {g.evidence}</p>
+            <p class="used mono">{a.usedIn} {g.evidence}</p>
           </dd>
         </div>
       ))}
       <div>
-        <dt>Languages</dt>
+        <dt>{a.languages}</dt>
         <dd><p class="chips">{languages.map((l) => <span class="chip">{l}</span>)}</p></dd>
       </div>
     </dl>
   </section>
 
   <section class="wrap sec cv" aria-labelledby="cv-h">
-    <h2 id="cv-h" class="kicker">CV</h2>
+    <h2 id="cv-h" class="kicker">{a.cv}</h2>
     {profile.cv ? (
-      <p class="cv-row"><a class="btn primary" href={profile.cv} download>Download CV (PDF, one page)</a></p>
+      <p class="cv-row"><a class="btn primary" href={profile.cv} download>{a.download}</a></p>
     ) : (
-      <p class="cv-note">A downloadable CV is being prepared. Email me for a copy.</p>
+      <p class="cv-note">{a.cvMissing}</p>
     )}
   </section>
 </LayoutV3>
@@ -137,6 +143,7 @@ const kinds: Record<string, string> = { work: 'Work', research: 'Research', lead
 
   .cv-row { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
   .cv-note { font-size: 12px; color: var(--muted); }
+  @media (max-width: 400px) { .cv-row .btn { white-space: normal; height: auto; min-height: 46px; padding-block: 10px; line-height: 1.3; } }
 
   @media (max-width: 1099px) {
     .ph { grid-template-columns: 1fr; }

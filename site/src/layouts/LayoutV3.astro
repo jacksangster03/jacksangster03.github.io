@@ -1,41 +1,62 @@
 ---
-// Site chrome. Navigation goes to pages; Contact is the footer on every page.
+// Site chrome. Navigation goes to pages; Contact is the footer on every page. Every page passes its language
+// and its route (the path without /es/); canonical, hreflang alternates and the EN / ES switch derive from them.
 import '../styles/v3.css';
-import { profile } from '../data/profile';
 import Icon from '../components/v2/Icon.astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { contactForm } from '../config/contact';
+import { LANGS, LOCALE, localise, type Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
+import { profileFor } from '../i18n/content';
+import { runChecks } from '../i18n/check';
 
-interface Props { title: string; description?: string; path?: string; image?: string }
+runChecks();
+
+interface Props { title: string; description?: string; lang?: Lang; route?: string; translated?: boolean; image?: string; path?: string }
 const site = (Astro.site ?? new URL('https://jacksangster03.github.io')).href.replace(/\/$/, '');
-const { title, description = 'Projects, research and competition builds across applied AI, machine learning and scientific computing.', path = Astro.url.pathname, image = `${site}/og.png` } = Astro.props;
+const { lang = 'en', translated = true, title, image = `${site}/og.png` } = Astro.props;
+const ui = t(lang);
+const { profile } = profileFor(lang);
+const description = Astro.props.description ?? ui.meta.description;
+const route = Astro.props.route ?? Astro.props.path ?? Astro.url.pathname;
+const path = localise(route, lang);
 const canonical = `${site}${path}`;
+const alternates = translated ? LANGS.map((l) => ({ hreflang: l, href: `${site}${localise(route, l)}` })) : [];
 const nav = [
-  { href: '/about/', label: 'About' },
-  { href: '/projects/', label: 'Projects' },
-  { href: '/research/', label: 'Research' },
-  { href: '/activity/', label: 'Activity' },
-  { href: '#contact', label: 'Contact' },
-];
-const current = (href: string) => (href !== '#contact' && (path === href || path.startsWith(href) || (href === '/projects/' && path.startsWith('/work/'))) ? 'page' : undefined);
+  { href: '/about/', label: ui.nav.about },
+  { href: '/projects/', label: ui.nav.projects },
+  { href: '/research/', label: ui.nav.research },
+  { href: '/activity/', label: ui.nav.activity },
+  { href: '#contact', label: ui.nav.contact },
+].map((n) => ({ ...n, route: n.href, href: localise(n.href, lang) }));
+const current = (r: string) => (r !== '#contact' && (route === r || route.startsWith(r) || (r === '/projects/' && route.startsWith('/work/'))) ? 'page' : undefined);
+const cvLabel = lang === 'en' ? undefined : ui.tools.cvTitle;
+const withForm = contactForm.enabled;
 const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: site, email: `mailto:${profile.email}`,
-  jobTitle: 'Graduate student, Computer Science & Business Technology',
+  '@context': 'https://schema.org', '@type': 'Person', name: profile.name, url: `${site}${localise('/', lang)}`, email: `mailto:${profile.email}`,
+  jobTitle: lang === 'es' ? 'Estudiante de máster, Computer Science & Business Technology' : 'Graduate student, Computer Science & Business Technology',
   alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Imperial College London' }, { '@type': 'CollegeOrUniversity', name: 'IE University' }],
   address: { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
   sameAs: [profile.github, profile.linkedin],
 };
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang={LOCALE[lang].html}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+  {translated && <link rel="alternate" hreflang="x-default" href={`${site}${localise(route, 'en')}`} />}
   <meta name="theme-color" content="#fcfdfb" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b1612" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Jack Sangster" />
+  <meta property="og:locale" content={LOCALE[lang].og} />
+  {translated && LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALE[l].og} />)}
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
@@ -57,32 +78,46 @@ const jsonLd = {
       d.dataset.theme = t;
     })();
   </script>
+  {lang === 'en' && route === '/' && (
+    <script is:inline>
+      // Home page only: a visitor who chose Spanish before is taken to /es/ when they arrive from outside the site.
+      // Explicit page URLs, links within the site and ?lang=en are never redirected.
+      (function () {
+        try {
+          var ref = document.referrer, internal = false;
+          try { internal = !!ref && new URL(ref).origin === location.origin; } catch (e) {}
+          if (localStorage.getItem('lang') === 'es' && !internal && !/[?&]lang=en\b/.test(location.search)) location.replace('/es/' + location.search + location.hash);
+        } catch (e) {}
+      })();
+    </script>
+  )}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{ui.nav.skip}</a>
   <header class="hdr" data-header>
     <div class="wrap bar">
-      <a class="mark" href="/" aria-label="Jack Sangster, home"><span class="mark-dot" aria-hidden="true"></span>Jack Sangster</a>
-      <nav aria-label="Primary" class="nav">
-        {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+      <a class="mark" href={localise('/', lang)} aria-label={ui.nav.homeLabel}><span class="mark-dot" aria-hidden="true"></span>Jack Sangster</a>
+      <nav aria-label={ui.nav.primary} class="nav">
+        {nav.map((n) => <a href={n.href} aria-current={current(n.route)}>{n.label}</a>)}
       </nav>
       <div class="tools">
         <a class="ib" href={profile.github} rel="noopener" aria-label="GitHub" title="GitHub"><Icon name="github" size={17} /></a>
         <a class="ib" href={profile.linkedin} rel="noopener" aria-label="LinkedIn" title="LinkedIn"><Icon name="linkedin" size={16} /></a>
-        {profile.cv && <a class="ib cv" href={profile.cv} download><Icon name="file" size={15} /><span>CV</span></a>}
-        <button class="ib" type="button" data-theme-toggle aria-label="Switch colour theme"><Icon name="sun" size={17} /></button>
-        <button class="ib menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu aria-label="Menu"><Icon name="menu" size={18} class="i-open" /><Icon name="close" size={18} class="i-close" /></button>
+        {profile.cv && <a class="ib cv" href={profile.cv} download title={cvLabel} aria-label={cvLabel}><Icon name="file" size={15} /><span>{ui.tools.cv}</span></a>}
+        <button class="ib" type="button" data-theme-toggle aria-label={ui.tools.theme}><Icon name="sun" size={17} /></button>
+        <LangSwitch lang={lang} route={route} translated={translated} />
+        <button class="ib menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu aria-label={ui.nav.menu}><Icon name="menu" size={18} class="i-open" /><Icon name="close" size={18} class="i-close" /></button>
       </div>
     </div>
     <div class="mobile-menu" id="mobile-menu" hidden>
-      <nav aria-label="Mobile" class="wrap">
-        <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
-        {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+      <nav aria-label={ui.nav.mobile} class="wrap">
+        <a href={localise('/', lang)} aria-current={route === '/' ? 'page' : undefined}>{ui.nav.home}</a>
+        {nav.map((n) => <a href={n.href} aria-current={current(n.route)}>{n.label}</a>)}
         <div class="mm-links">
           <a class="btn sm" href={profile.github} rel="noopener"><Icon name="github" />GitHub</a>
           <a class="btn sm" href={profile.linkedin} rel="noopener"><Icon name="linkedin" />LinkedIn</a>
-          <a class="btn sm" href={`mailto:${profile.email}`}><Icon name="mail" />Email</a>
-          {profile.cv && <a class="btn sm" href={profile.cv} download><Icon name="file" />CV</a>}
+          <a class="btn sm" href={`mailto:${profile.email}`}><Icon name="mail" />{ui.tools.email}</a>
+          {profile.cv && <a class="btn sm" href={profile.cv} download title={cvLabel}><Icon name="file" />{ui.footer.cvButton}</a>}
         </div>
       </nav>
     </div>
@@ -90,18 +125,31 @@ const jsonLd = {
 
   <main id="main"><slot /></main>
 
-  <footer class="ftr" id="contact">
+  <footer class:list={['ftr', withForm && 'with-form']} id="contact">
     <div class="wrap fgrid">
       <div class="fc">
-        <h2 class="fh"><span class="mask"><span>Contact</span></span></h2>
+        <h2 class="fh"><span class="mask"><span>{ui.footer.contact}</span></span></h2>
         <p class="favail">{profile.availability}</p>
-        <a href={`mailto:${profile.email}`} class="email">{profile.email}</a>
+        <p class="frow">
+          <a href={`mailto:${profile.email}`} class="email">{profile.email}</a>
+          {withForm && <button class="fcopy" type="button" data-copy={profile.email} aria-label={ui.footer.copy} title={ui.footer.copy} data-copied={ui.footer.copied}><Icon name="copy" size={16} class="i-copy" /><Icon name="check" size={16} class="i-done" /></button>}
+          {withForm && <span class="fcopied" data-copy-status role="status" aria-live="polite"></span>}
+        </p>
+        {withForm && (
+          <div class="flinks">
+            <a class="btn" href={profile.linkedin} rel="noopener"><Icon name="linkedin" />LinkedIn</a>
+            <a class="btn" href={profile.github} rel="noopener"><Icon name="github" />GitHub</a>
+            {profile.cv && <a class="btn" href={profile.cv} download title={cvLabel}><Icon name="file" />{ui.footer.cvButton}</a>}
+          </div>
+        )}
       </div>
-      <div class="flinks">
-        <a class="btn" href={profile.linkedin} rel="noopener"><Icon name="linkedin" />LinkedIn</a>
-        <a class="btn" href={profile.github} rel="noopener"><Icon name="github" />GitHub</a>
-        {profile.cv && <a class="btn" href={profile.cv} download><Icon name="file" />CV</a>}
-      </div>
+      {withForm ? <ContactForm lang={lang} /> : (
+        <div class="flinks">
+          <a class="btn" href={profile.linkedin} rel="noopener"><Icon name="linkedin" />LinkedIn</a>
+          <a class="btn" href={profile.github} rel="noopener"><Icon name="github" />GitHub</a>
+          {profile.cv && <a class="btn" href={profile.cv} download title={cvLabel}><Icon name="file" />{ui.footer.cvButton}</a>}
+        </div>
+      )}
     </div>
     <div class="wrap fmeta"><span>Jack Sangster · {profile.based}</span><span>{new Date().getFullYear()}</span></div>
   </footer>
@@ -152,6 +200,33 @@ const jsonLd = {
     menu?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu && !menu.hidden) { setMenu(false); menuBtn?.focus(); } });
 
+    // EN / ES: go to the same page in the other language, keeping the query (project view, search) and the section
+    // in view (#contact when the footer is showing). The choice is remembered for the next visit to the home page.
+    const sectionInView = () => {
+      if (footer && footer.getBoundingClientRect().top < innerHeight * 0.55) return '#contact';
+      if (scrollY < 160) return '';
+      let id = '';
+      document.querySelectorAll<HTMLElement>('main section[id], main header[id], main article[id]').forEach((el) => { if (el.getBoundingClientRect().top <= 140) id = el.id; });
+      return id ? `#${id}` : '';
+    };
+    document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      try { localStorage.setItem('lang', a.dataset.langSwitch!); } catch {}
+      if (a.getAttribute('aria-current') === 'true') { e.preventDefault(); return; }
+      if (a.dataset.translated !== '1') return;
+      e.preventDefault();
+      location.assign(a.pathname + location.search + sectionInView());
+    }));
+
+    // Copy the email address; the mailto link stays the main action.
+    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy]'), copyStatus = document.querySelector<HTMLElement>('[data-copy-status]');
+    let copyTimer = 0;
+    copyBtn?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(copyBtn.dataset.copy!); } catch { return; }
+      copyBtn.classList.add('done'); if (copyStatus) copyStatus.textContent = copyBtn.dataset.copied ?? '';
+      clearTimeout(copyTimer); copyTimer = window.setTimeout(() => { copyBtn.classList.remove('done'); if (copyStatus) copyStatus.textContent = ''; }, 2200);
+    });
+
     // Reveals: once, when in view. Masked text, staggered groups and plain fades share one observer.
     const els = [...document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger], .mask')];
     if (els.length && !reduce.matches && 'IntersectionObserver' in window) {
@@ -168,7 +243,7 @@ const jsonLd = {
     .mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 800; font-size: 16px; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
     .mark-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
     .nav { position: relative; display: flex; gap: 2px; margin-left: var(--s4); align-items: center; }
-    .nav a { position: relative; text-decoration: none; font-family: var(--f-display); font-size: 14.5px; font-weight: 600; color: var(--muted); padding: 8px 12px; border-radius: 999px; transition: color var(--dur-small), background-color var(--dur-small); }
+    .nav a { position: relative; white-space: nowrap; text-decoration: none; font-family: var(--f-display); font-size: 14.5px; font-weight: 600; color: var(--muted); padding: 8px 12px; border-radius: 999px; transition: color var(--dur-small), background-color var(--dur-small); }
     .nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-medium) var(--ease-expo); }
     .nav a:hover { color: var(--ink); }
     .nav a:hover::after, .nav a[aria-current='page']::after { transform: scaleX(1); }
@@ -188,7 +263,15 @@ const jsonLd = {
     .mobile-menu nav > a { font-family: var(--f-display); font-size: 26px; font-weight: 700; letter-spacing: -.02em; text-decoration: none; padding: 12px 0; border-bottom: 1px solid var(--rule); }
     .mobile-menu nav > a[aria-current='page'] { color: var(--accent-ink); }
     .mm-links { display: flex; gap: 8px; margin-top: var(--s4); flex-wrap: wrap; }
+    /* Room for the EN / ES switch: tighter navigation spacing where the bar gets full (English below 960px,
+       Spanish below 1100px), and the menu button for the longer Spanish labels below 1024px. */
+    @media (max-width: 959px) { .bar { gap: 16px; } .nav { margin-left: 4px; } .nav a { padding-inline: 8px; } .nav a::after { left: 8px; right: 8px; } .ib.cv { margin: 0 2px; } }
+    @media (max-width: 1100px) { :root[lang^='es'] .bar { gap: 16px; } :root[lang^='es'] .nav { margin-left: 4px; } :root[lang^='es'] .nav a { padding-inline: 8px; } :root[lang^='es'] .nav a::after { left: 8px; right: 8px; } :root[lang^='es'] .ib.cv { margin: 0 2px; } }
+    @media (max-width: 1023px) { :root[lang^='es'] .nav { display: none; } :root[lang^='es'] .menu-btn { display: inline-flex; } :root[lang^='es'] .tools .ib:not(.menu-btn):not(.cv):not([data-theme-toggle]) { display: none; } }
     @media (max-width: 860px) { .nav { display: none; } .menu-btn { display: inline-flex; } .tools .ib:not(.menu-btn):not(.cv):not([data-theme-toggle]) { display: none; } }
+    /* Narrow phones: tighter spacing so the EN / ES switch fits; below 360px the CV stays in the menu, hero and footer. */
+    @media (max-width: 480px) { .bar { gap: 8px; } .ib.cv { margin: 0 2px; } }
+    @media (max-width: 359px) { .tools .ib.cv { display: none; } }
 
     .ftr { background: var(--forest); color: #e8f1ec; margin-top: 0; }
     .fgrid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); padding-block: clamp(56px, 7vw, 96px) var(--s7); align-items: end; }
@@ -202,6 +285,22 @@ const jsonLd = {
     .ftr .btn:hover { background: #fff; color: var(--forest); border-color: #fff; }
     .fmeta { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s4) var(--s5); font-size: 13.5px; color: #7f988d; border-top: 1px solid #1d3a31; }
     @media (max-width: 1099px) { .fgrid { grid-template-columns: 1fr; align-items: start; } .flinks { justify-content: start; } }
+    /* Footer with the contact form: details left, form right, the meta row across both. */
+    .with-form .fgrid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+    .with-form .fc { display: grid; justify-items: start; }
+    .with-form .favail { margin-bottom: var(--s5); }
+    .with-form .flinks { justify-content: start; margin-top: var(--s6); }
+    .frow { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+    .fcopy { position: relative; display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 999px; background: transparent; color: #a9c0b5; cursor: pointer; transition: color var(--dur-small), background-color var(--dur-small); }
+    .fcopy:hover { color: #fff; background: rgb(255 255 255 / .08); }
+    .fcopy:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
+    .fcopy .i-done { display: none; } .fcopy.done .i-copy { display: none; } .fcopy.done .i-done { display: block; color: var(--mint); }
+    .fcopied { font-size: 13px; color: var(--mint); }
+    .fcopied:empty { display: none; }
+    @media (max-width: 899px) { .with-form .fgrid { grid-template-columns: minmax(0, 1fr); gap: var(--s7); } .with-form .flinks { margin-top: var(--s5); } }
+    @media (max-width: 480px) { .with-form .flinks { gap: 8px; } .with-form .flinks .btn { padding: 0 15px; gap: 7px; } }
+    @media (max-width: 359px) { .fcopy { display: none; } }
+
   </style>
 </body>
 </html>

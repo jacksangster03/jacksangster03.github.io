@@ -1,6 +1,6 @@
 ---
 // Small inline icon set. Stroke icons share one style; brand marks are filled.
-interface Props { name: 'github' | 'linkedin' | 'mail' | 'file' | 'arrow' | 'external' | 'search' | 'sun' | 'menu' | 'close' | 'chevron'; size?: number; class?: string }
+interface Props { name: 'github' | 'linkedin' | 'mail' | 'file' | 'arrow' | 'external' | 'search' | 'sun' | 'menu' | 'close' | 'chevron' | 'copy' | 'check' | 'send'; size?: number; class?: string }
 const { name, size = 16, class: cls = '' } = Astro.props;
 const stroke = { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
 ---
@@ -16,4 +16,7 @@ const stroke = { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.7, 'str
   {name === 'menu' && <g {...stroke}><path d="M4 8h16M4 16h16"/></g>}
   {name === 'close' && <g {...stroke}><path d="M6 6l12 12M18 6 6 18"/></g>}
   {name === 'chevron' && <g {...stroke}><path d="m9 6 6 6-6 6"/></g>}
+  {name === 'copy' && <g {...stroke}><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></g>}
+  {name === 'check' && <g {...stroke}><path d="m5 12.5 4.5 4.5L19 7.5"/></g>}
+  {name === 'send' && <g {...stroke}><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z"/></g>}
 </svg>

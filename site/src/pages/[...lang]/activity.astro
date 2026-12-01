@@ -1,14 +1,21 @@
 ---
-import LayoutV3 from '../layouts/LayoutV3.astro';
-import ActivityCard from '../components/ActivityCard.astro';
-import { recent } from '../data/activity';
+import LayoutV3 from '../../layouts/LayoutV3.astro';
+import ActivityCard from '../../components/ActivityCard.astro';
+import { langPaths, langParam } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { activityFor } from '../../i18n/content';
+
+export const getStaticPaths = langPaths;
+const lang = langParam(Astro.params.lang);
+const a = t(lang).activity;
+const recent = activityFor(lang);
 
 const years = [...new Set(recent.map((a) => a.sort.slice(0, 4)))];
 ---
-<LayoutV3 title="Activity: competitions, hackathons and events" description="Competition results, hackathon builds and programme events, with photographs and links to the original posts where available." path="/activity/">
+<LayoutV3 title={a.title} description={a.description} lang={lang} route="/activity/">
   <header class="wrap ph">
-    <h1 class="h-section">Competitions, hackathons and events</h1>
-    <p class="lede">Newest first. Results are as announced by the organisers.</p>
+    <h1 class="h-section">{a.heading}</h1>
+    <p class="lede">{a.lede}</p>
   </header>
   <div class="wrap">
     {years.map((y) => (

@@ -1,0 +1,38 @@
+---
+// Privacy notice for the contact form (/privacy/ and /es/privacy/). Text: src/i18n/privacy.ts.
+import LayoutV3 from '../../layouts/LayoutV3.astro';
+import { langPaths, langParam, LOCALE } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { privacy, updated } from '../../i18n/privacy';
+
+export const getStaticPaths = langPaths;
+const lang = langParam(Astro.params.lang);
+const ui = t(lang).privacy;
+const doc = privacy[lang];
+const date = new Date(`${updated}T12:00:00Z`).toLocaleDateString(LOCALE[lang].intl, { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<LayoutV3 title={`${ui.title} · Jack Sangster`} description={ui.description} lang={lang} route="/privacy/">
+  <article class="wrap pv">
+    <header class="pv-h">
+      <h1 class="h-section">{ui.title}</h1>
+      <p class="lede">{doc.intro}</p>
+      <p class="pv-date mono">{doc.updated}: <time datetime={updated}>{date}</time></p>
+    </header>
+    {doc.sections.map((s) => (
+      <section>
+        <h2 class="kicker">{s.h}</h2>
+        {s.p.map((para) => <p>{para.map((part) => (typeof part === 'string' ? part : <a href={part.href} rel="noopener">{part.text}</a>))}</p>)}
+      </section>
+    ))}
+  </article>
+</LayoutV3>
+
+<style>
+  .pv { padding-top: clamp(32px, 5vw, 64px); display: grid; gap: clamp(28px, 4vw, 40px); max-width: 760px; margin-inline: max(var(--margin), calc((100% - var(--container)) / 2)); }
+  .pv-h { display: grid; gap: var(--s3); }
+  .pv-date { font-size: 12px; color: var(--muted); }
+  section { display: grid; gap: var(--s3); }
+  section .kicker { padding-bottom: var(--s3); border-bottom: 1px solid var(--rule); }
+  section p { color: var(--muted); max-width: 68ch; }
+  section a { color: var(--accent-ink); text-underline-offset: 3px; }
+</style>

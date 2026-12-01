@@ -4,27 +4,33 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Activity } from '../../data/activity';
-import { prominent, getProject } from '../../data/projects';
 import { img } from '../../data/media';
 import Icon from '../v2/Icon.astro';
+import { langFromPath, localise } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { projectsFor } from '../../i18n/content';
 
 interface Props { items: Activity[]; interval?: number }
 const { items, interval = 5000 } = Astro.props;
+const lang = langFromPath(Astro.url.pathname);
+const fl = t(lang).film, sl = t(lang).showcase;
+const { prominent, getProject } = projectsFor(lang);
+const L = (r: string) => localise(r, lang);
 const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/*.jpg', { eager: true });
 // Photo if there is one; otherwise the linked project's first screenshot, so the strip is never a grey box when a real image exists.
 const shotFor = (slug?: string) => { if (!slug) return undefined; const p = getProject(slug); const sh = p?.shots?.[0]; return sh ? { meta: img(sh.key, sh.themed ? 'light' : undefined), alt: sh.alt } : undefined; };
-const rows = items.map((a) => { const shot = !a.photo ? shotFor(a.project) : undefined; return { ...a, img: a.photo ? photos[`../../assets/photos/${a.photo}.jpg`]?.default : shot?.meta, imgAlt: a.photoAlt ?? shot?.alt ?? a.title, isShot: !a.photo && !!shot, href: a.project && prominent.some((p) => p.slug === a.project) ? `/work/${a.project}/` : a.project ? `/projects/?project=${a.project}` : `/activity/#${a.slug}` }; });
+const rows = items.map((a) => { const shot = !a.photo ? shotFor(a.project) : undefined; return { ...a, img: a.photo ? photos[`../../assets/photos/${a.photo}.jpg`]?.default : shot?.meta, imgAlt: a.photoAlt ?? shot?.alt ?? a.title, isShot: !a.photo && !!shot, href: L(a.project && prominent.some((p) => p.slug === a.project) ? `/work/${a.project}/` : a.project ? `/projects/?project=${a.project}` : `/activity/#${a.slug}`) }; });
 ---
-<div class="fs" data-fs data-interval={interval} aria-roledescription="carousel" aria-label="Activity and milestones">
+<div class="fs" data-fs data-interval={interval} aria-roledescription="carousel" aria-label={fl.label}>
   <ul class="strip" data-strip>
     {rows.map((a, i) => (
-      <li class="frame" data-frame aria-roledescription="slide" aria-label={`${i + 1} of ${rows.length}: ${a.title}`}>
+      <li class="frame" data-frame aria-roledescription="slide" aria-label={sl.slide(i + 1, rows.length, a.title)}>
         <a href={a.href}>
           <span class:list={['ph', !a.img && 'nophoto', a.isShot && 'shot']}>
             {a.img ? <Image src={a.img} alt={a.imgAlt} widths={[480, 800, 1200]} sizes="(max-width: 860px) 90vw, 620px" format="webp" quality={76} loading={i < 2 ? 'eager' : 'lazy'} /> : <span class="ph-text"><span>{a.kind}</span><span>{a.date}</span></span>}
           </span>
           <span class="cap">
-            <span class="date">{a.date}{a.dateNote && ' · approx.'}</span>
+            <span class="date">{a.date}{a.dateNote && ` · ${fl.approx}`}</span>
             <span class="title">{a.title}</span>
             {a.result && <span class="res">{a.result}</span>}
           </span>
@@ -33,10 +39,10 @@ const rows = items.map((a) => { const shot = !a.photo ? shotFor(a.project) : und
     ))}
   </ul>
   <div class="ctrl">
-    <button type="button" class="cb" data-prev aria-label="Previous"><Icon name="arrow" size={18} class="flip" /></button>
+    <button type="button" class="cb" data-prev aria-label={fl.prev}><Icon name="arrow" size={18} class="flip" /></button>
     <span class="prog" aria-hidden="true"><span class="pbar" data-pbar></span></span>
     <span class="count mono" data-count>1 / {rows.length}</span>
-    <button type="button" class="cb" data-next aria-label="Next"><Icon name="arrow" size={18} /></button>
+    <button type="button" class="cb" data-next aria-label={fl.next}><Icon name="arrow" size={18} /></button>
   </div>
   <p class="sr-only" aria-live="polite" data-live></p>
 </div>

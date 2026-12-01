@@ -2,34 +2,36 @@
 // Click-driven project explorer. One view at a time: a curated selection by default, then
 // categories, competitions and a searchable archive of everything. View and search live in the
 // URL (?view=science&q=rdkit) and in browser history.
-import { byRank, prominent, type Category } from '../../data/projects';
+import type { Category } from '../../data/projects';
 import Card from './Card.astro';
 import Row from './Row.astro';
 import Icon from './Icon.astro';
+import { langFromPath } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { projectsFor } from '../../i18n/content';
 
+const lang = langFromPath(Astro.url.pathname);
+const ui = t(lang), xp = ui.explorer;
+const { byRank, prominent } = projectsFor(lang);
 const SELECTED = 6;
 const selected = byRank.slice(0, SELECTED);
-const cats: { key: Category; label: string; blurb: string }[] = [
-  { key: 'ai', label: 'AI & Software', blurb: 'Applied AI systems, web applications and developer tooling.' },
-  { key: 'science', label: 'Science & Research', blurb: 'Machine learning for chemistry, neuroscience and the environment, and research reproductions.' },
-  { key: 'finance', label: 'Finance & Data', blurb: 'Pricing engines, ledgers, market intelligence and decision models.' },
-];
+const cats: { key: Category; label: string; blurb: string }[] = (['ai', 'science', 'finance'] as const).map((key) => ({ key, label: ui.category[key], blurb: xp.blurbs[key] }));
 const inCat = (c: Category) => byRank.filter((p) => p.categories.includes(c));
 const comps = byRank.filter((p) => p.competition);
 const big = (list: typeof byRank) => list.filter((p) => p.tier !== 'archive');
 const small = (list: typeof byRank) => list.filter((p) => p.tier === 'archive');
 
 const views = [
-  { key: 'selected', label: 'Selected work', n: SELECTED },
+  { key: 'selected', label: xp.selected, n: SELECTED },
   ...cats.map((c) => ({ key: c.key, label: c.label, n: inCat(c.key).length })),
-  { key: 'competitions', label: 'Competitions', n: comps.length },
-  { key: 'all', label: 'All projects', n: byRank.length },
+  { key: 'competitions', label: xp.competitions, n: comps.length },
+  { key: 'all', label: xp.all, n: byRank.length },
 ];
 ---
 <section class="xp" aria-labelledby="xp-h">
   <div class="wrap xp-grid">
-    <nav class="side" aria-label="Project views">
-      <ul class="vlist" role="tablist" aria-orientation="vertical" aria-label="Project views">
+    <nav class="side" aria-label={xp.views}>
+      <ul class="vlist" role="tablist" aria-orientation="vertical" aria-label={xp.views}>
         {views.map((v, i) => (
           <li role="presentation">
             <button type="button" role="tab" id={`vt-${v.key}`} aria-controls={`view-${v.key}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="vbtn" data-view-btn={v.key}>
@@ -40,13 +42,13 @@ const views = [
       </ul>
     </nav>
 
-    <div class="views" data-views>
+    <div class="views" data-views data-showing={xp.showing} data-matches={xp.matches(2, '{q}').replace('2', '{n}')} data-matches-one={xp.matches(1, '{q}')}>
       <p class="sr-only" aria-live="polite" data-status></p>
 
       <section class="view" id="view-selected" role="tabpanel" aria-labelledby="vt-selected" data-view="selected">
         <header class="vh">
-          <h2 id="xp-h" class="h2">Selected work</h2>
-          <p>Six projects that show the range: research, live applications and competition builds.</p>
+          <h2 id="xp-h" class="h2">{xp.selected}</h2>
+          <p>{xp.selectedText}</p>
         </header>
         <ul class="cards">
           {selected.map((p, i) => <Card project={p} size="lg" eager={i < 3} />)}
@@ -64,7 +66,7 @@ const views = [
           )}
           {small(inCat(c.key)).length > 0 && (
             <div class="more">
-              <h3 class="label">Smaller projects and coursework</h3>
+              <h3 class="label">{xp.smaller}</h3>
               <ul class="rows">{small(inCat(c.key)).map((p) => <Row project={p} />)}</ul>
             </div>
           )}
@@ -73,12 +75,12 @@ const views = [
 
       <section class="view" id="view-competitions" role="tabpanel" aria-labelledby="vt-competitions" data-view="competitions" hidden>
         <header class="vh">
-          <h2 class="h2">Competitions</h2>
-          <p>Hackathon and industry-challenge builds, with the result for each.</p>
+          <h2 class="h2">{xp.competitions}</h2>
+          <p>{xp.competitionsText}</p>
         </header>
         <ul class="cards">{big(comps).map((p) => <Card project={p} />)}</ul>
         <div class="more">
-          <h3 class="label">Earlier and smaller entries</h3>
+          <h3 class="label">{xp.earlier}</h3>
           <ul class="rows">{small(comps).map((p) => <Row project={p} />)}</ul>
         </div>
       </section>
@@ -86,17 +88,17 @@ const views = [
       <section class="view" id="view-all" role="tabpanel" aria-labelledby="vt-all" data-view="all" hidden>
         <header class="vh vh-search">
           <div>
-            <h2 class="h2">All projects</h2>
-            <p>{byRank.length} projects, {prominent.length} with a full case study.</p>
+            <h2 class="h2">{xp.all}</h2>
+            <p>{xp.allText(byRank.length, prominent.length)}</p>
           </div>
           <label class="search">
             <Icon name="search" size={16} />
-            <span class="sr-only">Search projects</span>
-            <input type="search" data-q placeholder="Search by name, stack or topic" autocomplete="off" spellcheck="false" />
+            <span class="sr-only">{xp.search}</span>
+            <input type="search" data-q placeholder={xp.placeholder} autocomplete="off" spellcheck="false" />
           </label>
         </header>
         <ul class="rows" data-all>{byRank.map((p) => <Row project={p} />)}</ul>
-        <p class="empty" data-empty hidden>No projects match. Try a shorter word.</p>
+        <p class="empty" data-empty hidden>{xp.empty}</p>
       </section>
     </div>
   </div>
@@ -112,6 +114,8 @@ const views = [
   const keys = btns.map((b) => b.dataset.viewBtn!);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let view = 'selected';
+  const viewsEl = document.querySelector<HTMLElement>('[data-views]');
+  const SHOWING = viewsEl?.dataset.showing ?? 'Showing', MATCHES = viewsEl?.dataset.matches ?? '{n} projects match “{q}”', MATCHES_ONE = viewsEl?.dataset.matchesOne ?? '1 project matches “{q}”';
 
   function show(next: string, { push = true, focus = false } = {}) {
     if (!keys.includes(next)) next = 'selected';
@@ -128,7 +132,7 @@ const views = [
       else v.hidden = true;
     });
     const label = btns.find((b) => b.dataset.viewBtn === next)?.querySelector('span')?.textContent ?? next;
-    if (status) status.textContent = `Showing ${label}`;
+    if (status) status.textContent = `${SHOWING} ${label}`;
     const url = new URL(location.href);
     url.searchParams.delete('domain'); url.searchParams.delete('competition'); url.searchParams.delete('project');
     if (next === 'selected') url.searchParams.delete('view'); else url.searchParams.set('view', next);
@@ -158,7 +162,7 @@ const views = [
     let n = 0;
     rows.forEach((r) => { const ok = !q || r.dataset.search!.includes(q); r.hidden = !ok; if (ok) n++; });
     if (empty) empty.hidden = n > 0;
-    if (status) status.textContent = q ? `${n} projects match “${q}”` : '';
+    if (status) status.textContent = q ? (n === 1 ? MATCHES_ONE : MATCHES).replace('{n}', String(n)).replace('{q}', q) : '';
     const url = new URL(location.href);
     if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
     history.replaceState({ view }, '', url.pathname + (url.search || '') + location.hash);
@@ -176,7 +180,7 @@ const views = [
   if (search?.value) filter();
   const want = q.get('project');
   if (want) {
-    const b = document.querySelector<HTMLElement>(`[data-details="${CSS.escape(want)}"]`) ?? document.querySelector<HTMLElement>(`a[href="/work/${CSS.escape(want)}/"]`);
+    const b = document.querySelector<HTMLElement>(`[data-details="${CSS.escape(want)}"]`) ?? document.querySelector<HTMLElement>(`a[href$="/work/${CSS.escape(want)}/"]`);
     if (b) setTimeout(() => { if (b.dataset.details) b.click(); else (b as HTMLAnchorElement).focus(); }, 0);
   }
   addEventListener('popstate', (e) => {

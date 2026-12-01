@@ -1,6 +1,9 @@
 ---
 // One shared details sheet. Any element with data-details="<slug>" opens it.
 // Bottom sheet on mobile, centred panel on larger screens.
+import { langFromPath } from '../i18n/config';
+import { t } from '../i18n/ui';
+const sh = t(langFromPath(Astro.url.pathname)).sheet;
 ---
 <dialog class="sheet" id="detail-sheet" aria-labelledby="sheet-title">
   <div class="sheet-inner">
@@ -15,7 +18,7 @@
       <p class="sheet-stack" data-s-stack></p>
       <div class="sheet-actions" data-s-actions></div>
     </div>
-    <button class="sheet-close" type="button" data-s-close aria-label="Close details">
+    <button class="sheet-close" type="button" data-s-close aria-label={sh.close}>
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
     </button>
   </div>
@@ -32,6 +35,7 @@
   };
   const el = document.getElementById('project-data');
   const data: P[] = el ? JSON.parse(el.textContent || '[]') : [];
+  const L: { caseStudy: string; live: string; code: string } = JSON.parse(el?.dataset.labels || '{"caseStudy":"Case study","live":"Live app ↗","code":"Code ↗"}');
   const dlg = document.getElementById('detail-sheet') as HTMLDialogElement | null;
   const q = (s: string) => dlg?.querySelector<HTMLElement>(`[data-s-${s}]`)!;
   let opener: HTMLElement | null = null;
@@ -58,9 +62,9 @@
     q('high').hidden = p.highlights.length === 0;
     q('stack').innerHTML = p.stack.map((s) => `<span class="chip">${esc(s)}</span>`).join(' ');
     q('actions').innerHTML = [
-      p.caseStudy && `<a class="btn primary" href="${p.caseStudy}">Case study <span class="arrow" aria-hidden="true">→</span></a>`,
-      p.live && `<a class="btn" href="${p.live}" rel="noopener">Live app ↗</a>`,
-      p.code && `<a class="btn" href="${p.code}" rel="noopener">Code ↗</a>`,
+      p.caseStudy && `<a class="btn primary" href="${esc(p.caseStudy)}">${esc(L.caseStudy)} <span class="arrow" aria-hidden="true">→</span></a>`,
+      p.live && `<a class="btn" href="${esc(p.live)}" rel="noopener">${esc(L.live)}</a>`,
+      p.code && `<a class="btn" href="${esc(p.code)}" rel="noopener">${esc(L.code)}</a>`,
     ].filter(Boolean).join('');
     dlg.showModal();
   }

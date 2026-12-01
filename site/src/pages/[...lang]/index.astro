@@ -1,43 +1,47 @@
 ---
 // Home: exploration A as the foundation, with B's photograph, research strip and knowledge map,
 // and C's scientific illustrations. Copy kept plain.
-import LayoutV3 from '../layouts/LayoutV3.astro';
-import Hero from '../components/v4/Hero.astro';
-import Showcase from '../components/v4/Showcase.astro';
-import Filmstrip from '../components/v4/Filmstrip.astro';
-import Now from '../components/v4/Now.astro';
-import Skeletal from '../components/v4/Skeletal.astro';
-import Toolkit from '../components/v4/Toolkit.astro';
-import chkbLight from '../assets/research/chkb-light.png';
-import chkbDark from '../assets/research/chkb-dark.png';
-import Icon from '../components/v2/Icon.astro';
-import ProjectData from '../components/ProjectData.astro';
-import DetailSheet from '../components/DetailSheet.astro';
+import LayoutV3 from '../../layouts/LayoutV3.astro';
+import Hero from '../../components/v4/Hero.astro';
+import Showcase from '../../components/v4/Showcase.astro';
+import Filmstrip from '../../components/v4/Filmstrip.astro';
+import Now from '../../components/v4/Now.astro';
+import Skeletal from '../../components/v4/Skeletal.astro';
+import Toolkit from '../../components/v4/Toolkit.astro';
+import chkbLight from '../../assets/research/chkb-light.png';
+import chkbDark from '../../assets/research/chkb-dark.png';
+import Icon from '../../components/v2/Icon.astro';
+import ProjectData from '../../components/ProjectData.astro';
+import DetailSheet from '../../components/DetailSheet.astro';
 import { Image } from 'astro:assets';
-import portrait from '../assets/photos/jack-bryce-canyon.jpg';
-import { getProject, byRank } from '../data/projects';
-import { education, profile } from '../data/profile';
-import { recent } from '../data/activity';
+import portrait from '../../assets/photos/jack-bryce-canyon.jpg';
+import { langPaths, langParam, localise } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { projectsFor, profileFor, activityFor } from '../../i18n/content';
+
+export const getStaticPaths = langPaths;
+const lang = langParam(Astro.params.lang);
+const ui = t(lang), h = ui.home;
+const { getProject, byRank } = projectsFor(lang);
+const { education, profile } = profileFor(lang);
+const recent = activityFor(lang);
+const L = (r: string) => localise(r, lang);
 
 const show = ['memory-lab', 'evident', 'repmint', 'argo', 'tierra', 'seil', 'sentinel'].map(getProject);
 // Homepage strip: entries with a photograph or a linked project screenshot; the full archive is on /activity/.
 const strip = recent.filter((a) => a.photo || (a.project && getProject(a.project)?.shots?.length)).slice(0, 12);
 const steps = [...education].reverse();
-const areas = [
-  { key: 'science', title: 'Science', text: 'Biochemistry & scientific computing' },
-  { key: 'ai', title: 'AI', text: 'Machine learning & applied AI' },
-  { key: 'finance', title: 'Finance', text: 'Financial modelling & analytics' },
-].map((a) => ({ ...a, n: byRank.filter((p) => p.categories.includes(a.key as 'ai')).length }));
+const areas = (['science', 'ai', 'finance'] as const).map((key) => ({ key, title: h.areaList[key][0], text: h.areaList[key][1] })).map((a) => ({ ...a, n: byRank.filter((p) => p.categories.includes(a.key as 'ai')).length }));
 ---
-<LayoutV3 title="Jack Sangster: science, AI and finance" description={profile.intro} path="/">
+<LayoutV3 title={h.title} description={profile.intro} lang={lang} route="/">
   <ProjectData />
   <div class="x">
     <Hero layout="split" />
 
-    <section class="section areas" aria-label="Areas">
+    <section class="section areas" aria-label={h.areas}>
       <div class="wrap">
         <ul class="agrid" data-stagger>
-          {areas.map((a) => <li><a href={`/projects/?view=${a.key}`}><span class="at">{a.title}</span><span class="ax">{a.text}</span><span class="an mono">{a.n} projects <Icon name="arrow" size={14} class="arrow" /></span></a></li>)}
+          {areas.map((a) => <li><a href={L(`/projects/?view=${a.key}`)}><span class="at">{a.title}</span><span class="ax">{a.text}</span><span class="an mono">{h.nProjects(a.n)} <Icon name="arrow" size={14} class="arrow" /></span></a></li>)}
         </ul>
       </div>
     </section>
@@ -45,7 +49,7 @@ const areas = [
     <section class="section sw" id="projects-home" aria-labelledby="sw-h">
       <div class="wrap">
         <div class="section-head">
-          <div class="row"><h2 id="sw-h" class="h-section"><span class="mask"><span>Selected work</span></span></h2><a class="tlink" href="/projects/" data-reveal>All {byRank.length} projects <Icon name="arrow" size={16} class="arrow" /></a></div>
+          <div class="row"><h2 id="sw-h" class="h-section"><span class="mask"><span>{h.selected}</span></span></h2><a class="tlink" href={L('/projects/')} data-reveal>{h.allProjects(byRank.length)} <Icon name="arrow" size={16} class="arrow" /></a></div>
         </div>
         <div data-reveal><Showcase projects={show} /></div>
       </div>
@@ -55,21 +59,21 @@ const areas = [
       <Skeletal side="right" opacity={0.13} />
       <div class="wrap abgrid">
         <div class="abcopy">
-          <h2 id="ab-h" class="h-section"><span class="mask"><span>About</span></span></h2>
-          <p class="atext" data-reveal>Biochemistry at Imperial College London, followed by a dual degree at IE University in Madrid in Management (Finance &amp; Investments) and Computer Science &amp; Business Technology. I build and evaluate machine learning systems for science, health and finance.</p>
-          <a class="tlink" href="/about/" data-reveal data-delay="1">Full background <Icon name="arrow" size={16} class="arrow" /></a>
+          <h2 id="ab-h" class="h-section"><span class="mask"><span>{h.about}</span></span></h2>
+          <p class="atext" data-reveal>{h.aboutText}</p>
+          <a class="tlink" href={L('/about/')} data-reveal data-delay="1">{h.background} <Icon name="arrow" size={16} class="arrow" /></a>
           <ol class="tl" data-stagger>
-            {steps.map((e, i) => <li><span class="tw mono">{e.when}</span><span class="td">{e.degree}</span><span class="ts">{e.faculty ?? e.school}{i === steps.length - 1 ? ' · in progress' : ''}</span></li>)}
+            {steps.map((e, i) => <li><span class="tw mono">{e.when}</span><span class="td">{e.degree}</span><span class="ts">{e.faculty ?? e.school}{i === steps.length - 1 ? ` · ${h.inProgress}` : ''}</span></li>)}
           </ol>
         </div>
-        <figure class="photo" data-reveal><Image src={portrait} alt="Jack Sangster at Bryce Canyon" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 40vw" format="webp" quality={78} loading="lazy" /></figure>
+        <figure class="photo" data-reveal><Image src={portrait} alt={h.photoAlt} widths={[480, 800]} sizes="(max-width: 860px) 100vw, 40vw" format="webp" quality={78} loading="lazy" /></figure>
       </div>
     </section>
 
     <section class="section act" id="milestones" aria-labelledby="ms-h">
       <div class="wrap">
         <div class="section-head">
-          <div class="row"><h2 id="ms-h" class="h-section"><span class="mask"><span>Recent activity</span></span></h2><a class="tlink" href="/activity/" data-reveal>Full archive <Icon name="arrow" size={16} class="arrow" /></a></div>
+          <div class="row"><h2 id="ms-h" class="h-section"><span class="mask"><span>{h.recent}</span></span></h2><a class="tlink" href={L('/activity/')} data-reveal>{h.archive} <Icon name="arrow" size={16} class="arrow" /></a></div>
         </div>
       </div>
       <div class="wrap" data-reveal><Filmstrip items={strip} /></div>
@@ -81,16 +85,16 @@ const areas = [
       <Skeletal side="left" opacity={0.09} names={['tryptophan', 'cysteine']} />
       <div class="wrap rsgrid">
         <div class="rscopy">
-          <h2 id="rs-h" class="h-section"><span class="mask"><span>Scientific research</span></span></h2>
-          <p class="rsorg mono" data-reveal>Imperial College London · final-year project</p>
-          <p class="lede" data-reveal>Functional characterisation of the human choline kinase β Q328R variant: site-directed mutagenesis, protein purification and coupled enzyme kinetics.</p>
-          <p class="atext" data-reveal data-delay="1">My current research interests include molecular structure identification, toxicity prediction and chemical language models.</p>
-          <a class="tlink" href="/research/" data-reveal data-delay="1">Research details <Icon name="arrow" size={16} class="arrow" /></a>
+          <h2 id="rs-h" class="h-section"><span class="mask"><span>{h.research}</span></span></h2>
+          <p class="rsorg mono" data-reveal>{h.researchOrg}</p>
+          <p class="lede" data-reveal>{h.researchLede}</p>
+          <p class="atext" data-reveal data-delay="1">{h.researchInterests}</p>
+          <a class="tlink" href={L('/research/')} data-reveal data-delay="1">{h.researchLink} <Icon name="arrow" size={16} class="arrow" /></a>
         </div>
         <figure class="chkb" data-reveal data-chkb tabindex="0" aria-describedby="chkb-tip">
-          <Image class="theme-light-only" src={chkbLight} alt="Cartoon of human choline kinase beta, PDB 3FEG chain A: alpha helices, beta strands and loops" widths={[520, 900]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={80} loading="lazy" />
+          <Image class="theme-light-only" src={chkbLight} alt={h.chkbAlt} widths={[520, 900]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={80} loading="lazy" />
           <Image class="theme-dark-only" src={chkbDark} alt="" widths={[520, 900]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={80} loading="lazy" />
-          <div class="tip" id="chkb-tip" role="tooltip" hidden><b>Choline kinase β</b><span>Human CHKB, PDB 3FEG, chain A, 1.96 Å crystal structure. Cartoon: helices, strands and loops, rendered with PyMOL.</span></div>
+          <div class="tip" id="chkb-tip" role="tooltip" hidden><b>{h.chkbTitle}</b><span>{h.chkbTip}</span></div>
         </figure>
       </div>
     </section>

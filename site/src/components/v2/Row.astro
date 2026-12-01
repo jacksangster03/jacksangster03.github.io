@@ -1,8 +1,9 @@
 ---
 // Compact list row for smaller projects and coursework. One action per row, same rule as Card.
 import type { Project } from '../../data/projects';
-import { CATEGORY_LABEL } from '../../data/projects';
 import Icon from './Icon.astro';
+import { langFromPath, localise } from '../../i18n/config';
+import { searchText } from '../../i18n/content';
 
 interface Props { project: Project }
 const { project: p } = Astro.props;
@@ -10,10 +11,11 @@ const caseStudy = p.tier !== 'archive';
 const Tag = caseStudy ? 'a' : 'button';
 const year = p.period.match(/20\d\d/g)?.pop() ?? '';
 const rec = p.recognition?.split(' ·')[0];
-const search = [p.title, p.oneLiner, p.stack.join(' '), p.categories.map((c) => CATEGORY_LABEL[c]).join(' '), p.recognition ?? '', p.period, p.status].join(' ').toLowerCase();
+const lang = langFromPath(Astro.url.pathname);
+const search = searchText(p, lang);
 ---
 <li class="pr" data-search={search} data-cats={p.categories.join(' ')} data-comp={p.competition ? '1' : '0'}>
-  <Tag class="pr-link" href={caseStudy ? `/work/${p.slug}/` : undefined} type={caseStudy ? undefined : 'button'} data-details={caseStudy ? undefined : p.slug}>
+  <Tag class="pr-link" href={caseStudy ? localise(`/work/${p.slug}/`, lang) : undefined} type={caseStudy ? undefined : 'button'} data-details={caseStudy ? undefined : p.slug}>
     <span class="pr-main">
       <span class="pr-title">{p.title}{rec && <span class="pr-rec">{rec}</span>}</span>
       <span class="pr-one">{p.oneLiner}</span>

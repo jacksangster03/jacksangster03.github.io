@@ -33,7 +33,7 @@ const areas = [
 const titles = { a: 'Exploration A: scientific editorial', b: 'Exploration B: living canvas', c: 'Exploration C: research notebook' };
 const fig = (n: number, text: string) => (v === 'c' ? `Fig. ${n}. ${text}` : text);
 ---
-<LayoutV3 title={`Jack Sangster. ${titles[v]}`} description={profile.intro} path={`/explore/${v}/`}>
+<LayoutV3 title={`Jack Sangster. ${titles[v]}`} description={profile.intro} path={`/explore/${v}/`} translated={false}>
   <ProjectData />
   <div class:list={['x', `x-${v}`]}>
     <Hero layout={layout} />

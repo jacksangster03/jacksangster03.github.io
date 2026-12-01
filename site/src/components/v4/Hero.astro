@@ -6,35 +6,41 @@
 //   figure (C): object framed as "Fig. 1" with a caption, type beside it, ~62vh
 import { profile } from '../../data/profile';
 import Icon from '../v2/Icon.astro';
-import { SHAPES } from '../../scripts/hero-visual';
+import { langFromPath, localise } from '../../i18n/config';
+import { t } from '../../i18n/ui';
 
 interface Props { layout?: 'split' | 'canvas' | 'figure'; kicker?: string }
-const { layout = 'split', kicker = 'Science · AI · Finance' } = Astro.props;
-const lines = ['Connecting science, computation and finance.', 'Exploring intelligence, from biology to machines.', 'Building and evaluating intelligent systems.', 'Building at the intersection of science and technology.'];
+const lang = langFromPath(Astro.url.pathname);
+const h = t(lang).hero;
+const { layout = 'split', kicker = h.kicker } = Astro.props;
+const lines = h.lines;
+const SHAPES = h.shapes;
+const objectLabel = h.object('{caption}');
+const cvTitle = lang === 'en' ? undefined : t(lang).tools.cvTitle;
 ---
 <section class:list={['hero', layout]} data-hero aria-labelledby="hero-h">
   <div class="wrap hgrid">
     <div class="hcopy">
       <p class="kicker hk mask"><span>{kicker}</span></p>
       <h1 id="hero-h" class="h-display"><span class="mask"><span>Jack</span></span><span class="mask"><span>Sangster</span></span></h1>
-      <p class="typed mask" aria-live="off"><span><span class="tline" data-typed data-lines={JSON.stringify(lines)}>{lines[0]}</span></span></p>
+      <p class="typed mask" aria-live="off"><span><span class="tline" data-typed data-lines={JSON.stringify(lines)}>{lines[0]}</span>{lines.map((l) => <span class="tghost" aria-hidden="true">{l}</span>)}</span></p>
       {layout === 'figure' && <p class="abstract mask"><span>Biochemistry at Imperial, then finance and computer science at IE. I build and evaluate machine-learning systems for science, health and finance, and write down what did not work.</span></p>}
       <div class="hacts mask"><span>
-        <a class="btn primary" href="/projects/">Explore projects <Icon name="arrow" class="arrow" /></a>
-        {profile.cv && <a class="btn" href={profile.cv} download>CV</a>}
-        <a class="btn ghost" href="#contact">Contact</a>
+        <a class="btn primary" href={localise('/projects/', lang)}>{h.explore} <Icon name="arrow" class="arrow" /></a>
+        {profile.cv && <a class="btn" href={profile.cv} download title={cvTitle}>CV</a>}
+        <a class="btn ghost" href="#contact">{h.contact}</a>
       </span></div>
     </div>
-    <figure class="hvis" data-hvis tabindex="0" role="img" aria-label={`Scientific object: ${SHAPES[0].caption}. Hover, tap or focus for details.`} aria-describedby="hero-tip">
+    <figure class="hvis" data-hvis tabindex="0" role="img" aria-label={h.object(SHAPES[0].caption)} aria-describedby="hero-tip" data-shapes={JSON.stringify(SHAPES)} data-object-label={objectLabel} data-loss-label={h.loss} data-lang={lang}>
       <div class="obj"><div class="pgl" data-protein aria-hidden="true"></div><canvas data-canvas aria-hidden="true"></canvas></div>
       <div class="tip" id="hero-tip" role="tooltip" data-tip hidden><b data-tip-title>{SHAPES[0].caption}</b><span data-tip-detail>{SHAPES[0].detail}</span><span class="loss mono" data-loss hidden></span></div>
     </figure>
   </div>
-  <a class="scroll" href="#next" aria-label="Scroll"><span class="sline"></span></a>
+  <a class="scroll" href="#next" aria-label={h.scroll}><span class="sline"></span></a>
 </section>
 
 <script>
-  import { mount, SHAPES } from '../../scripts/hero-visual';
+  import { mount, SHAPES as ENGINE } from '../../scripts/hero-visual';
   import brainLight from '../../assets/brain-light.webp?url';
   import brainDark from '../../assets/brain-dark.webp?url';
   import protLight from '../../assets/protein-light.webp?url';
@@ -46,17 +52,21 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   const isDark = () => document.documentElement.dataset.theme === 'dark';
   const imgs = { light: new Image(), dark: new Image() }; imgs.light.src = brainLight; imgs.dark.src = brainDark;
   const pimgs = { light: new Image(), dark: new Image() }; pimgs.light.src = protLight; pimgs.dark.src = protDark;
+  // captions come from the page, in its language; the engine only needs the count
+  const SHAPES: { caption: string; detail: string }[] = JSON.parse(fig?.dataset.shapes || '[]');
+  const objectLabel = fig?.dataset.objectLabel || '{caption}', lossLabel = fig?.dataset.lossLabel || 'loss';
+  const lossFmt = new Intl.NumberFormat(fig?.dataset.lang === 'es' ? 'es-ES' : 'en-GB', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
   const theme = () => ({ ...colours(), brainImage: imgs[isDark() ? 'dark' : 'light'], proteinImage: pimgs[isDark() ? 'dark' : 'light'] });
   // the first object is drawn at random on each full page load; the cycle then continues in order through all six
-  const forced = Number(new URLSearchParams(location.search).get('obj')); const start = Number.isInteger(forced) && forced >= 0 && forced < SHAPES.length && location.search.includes('obj=') ? forced : Math.floor(Math.random() * SHAPES.length);
+  const forced = Number(new URLSearchParams(location.search).get('obj')); const start = Number.isInteger(forced) && forced >= 0 && forced < ENGINE.length && location.search.includes('obj=') ? forced : Math.floor(Math.random() * ENGINE.length);
   let handle = canvas ? mount(canvas, { ...theme(), start }) : null;
   // the WebGL cartoon (NGL, split into its own chunk) loads after the page, when the browser is idle; the static PyMOL frame shows until then
   const pgl = hero?.querySelector<HTMLElement>('[data-protein]'); let layer: import('../../scripts/protein-gl').ProteinLayer | null = null;
   const loadLayer = async () => { if (!pgl || layer) return; try { const { createProteinLayer } = await import('../../scripts/protein-gl'); layer = await createProteinLayer(pgl, isDark(), colours().bg, '/structures/3feg-chainA.pdb'); if (layer) handle?.setProteinLayer(layer); } catch (e) { console.warn('protein layer unavailable', e); } };
   const idle = (fn: () => void) => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 1500));
   if (canvas) { if (document.readyState === 'complete') idle(loadLayer); else addEventListener('load', () => idle(loadLayer), { once: true }); }
-  const label = (i: number) => { if (tipT) tipT.textContent = SHAPES[i].caption; if (tipD) tipD.textContent = SHAPES[i].detail; fig?.setAttribute('aria-label', `Scientific object: ${SHAPES[i].caption}. Hover, tap or focus for details.`); if (lossEl) lossEl.hidden = i !== 5; };
-  const wire = () => { label(handle?.index() ?? 0); handle?.onChange(label); handle?.onLoss((v) => { if (lossEl && v !== null) lossEl.textContent = `loss ${v.toFixed(3)}`; }); };
+  const label = (i: number) => { if (tipT) tipT.textContent = SHAPES[i].caption; if (tipD) tipD.textContent = SHAPES[i].detail; fig?.setAttribute('aria-label', objectLabel.replace('{caption}', SHAPES[i].caption)); if (lossEl) lossEl.hidden = i !== 5; };
+  const wire = () => { label(handle?.index() ?? 0); handle?.onChange(label); handle?.onLoss((v) => { if (lossEl && v !== null) lossEl.textContent = `${lossLabel} ${lossFmt.format(v)}`; }); };
   // details on demand: hover, keyboard focus, or a tap on touch screens; Escape closes
   if (fig && tip) { const show = (on: boolean) => { tip.hidden = !on; }; let pinned = false; fig.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') e.preventDefault(); }); fig.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') show(true); }); fig.addEventListener('pointerleave', () => { if (!pinned) show(false); }); fig.addEventListener('focus', () => show(true)); fig.addEventListener('blur', () => { pinned = false; show(false); }); fig.addEventListener('click', (e) => { if ((e as PointerEvent).pointerType === 'touch' || matchMedia('(hover: none)').matches) { pinned = !pinned; show(pinned); } }); fig.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pinned = false; show(false); } }); }
   wire();
@@ -64,7 +74,7 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   addEventListener('themechange', () => { handle?.retheme(theme()); layer?.retheme(isDark(), colours().bg); });
   const el = document.querySelector<HTMLElement>('[data-typed]'); const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (el && !reduce) { const lines: string[] = JSON.parse(el.dataset.lines || '[]'); let i = 0, shown = lines[0].length, deleting = false, started = false;
-    const tick = () => { const full = lines[i]; if (!started) { started = true; setTimeout(tick, 2800); return; } if (!deleting) { shown++; el.textContent = full.slice(0, shown); if (shown >= full.length) { deleting = true; setTimeout(tick, 2600); return; } setTimeout(tick, 40 + Math.random() * 40); } else { shown--; el.textContent = full.slice(0, shown); if (shown <= 0) { deleting = false; i = (i + 1) % lines.length; setTimeout(tick, 320); return; } setTimeout(tick, 20); } };
+    const tick = () => { const full = lines[i]; if (!started) { started = true; setTimeout(tick, 2800); return; } if (!deleting) { shown++; el.textContent = full.slice(0, shown); if (shown >= full.length) { deleting = true; setTimeout(tick, 2600 + Math.max(0, full.length - 56) * 25); return; } setTimeout(tick, 40 + Math.random() * 40); } else { shown--; el.textContent = full.slice(0, shown); if (shown <= 0) { deleting = false; i = (i + 1) % lines.length; setTimeout(tick, 320); return; } setTimeout(tick, 20); } };
     setTimeout(tick, 1400); }
   requestAnimationFrame(() => hero?.querySelectorAll('.mask').forEach((m, k) => setTimeout(() => m.classList.add('in'), 120 + k * 110)));
 </script>
@@ -91,7 +101,9 @@ const lines = ['Connecting science, computation and finance.', 'Exploring intell
   .figure .h-display { font-size: clamp(40px, 5vw, 68px); }
   .h-display .mask { line-height: 1.02; padding-bottom: .2em; margin-bottom: -.2em; padding-right: .1em; }
   .typed { font-family: var(--f-display); font-weight: 500; font-size: clamp(19px, 1.9vw, 25px); letter-spacing: -.02em; color: var(--muted); line-height: 1.4; min-height: 3.05em; padding-bottom: .25em; margin-bottom: -.25em; }
-  .typed > span { display: block; }
+  .typed > span { display: grid; }
+  .typed .tline, .typed .tghost { grid-area: 1 / 1; }
+  .typed .tghost { visibility: hidden; pointer-events: none; }
   .tline::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: var(--accent); animation: blink 1s steps(2, start) infinite; }
   @keyframes blink { to { visibility: hidden; } }
   .abstract { color: var(--muted); max-width: 46ch; line-height: 1.6; }

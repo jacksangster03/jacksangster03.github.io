@@ -1,0 +1,166 @@
+---
+// Contact form in the footer. Three visible fields, sent asynchronously to Web3Forms (src/config/contact.ts).
+// Success is shown only when the provider answers { success: true }; every other outcome keeps the text and
+// offers the email address. Nothing is stored in the browser or written to the console.
+import { contactForm as cfg } from '../config/contact';
+import { profile } from '../data/profile';
+import { localise, type Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
+import Icon from './v2/Icon.astro';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = t(lang).form;
+const msg = {
+  errName: f.errName, errEmail: f.errEmail, errEmailInvalid: f.errEmailInvalid, errMessage: f.errMessage,
+  errLongName: f.errLong(cfg.limits.name), errLongEmail: f.errLong(cfg.limits.email), errLongMessage: f.errLong(cfg.limits.message),
+  errSummary: f.errSummary, errTooFast: f.errTooFast, errNetwork: f.errNetwork, errRate: f.errRate, errProvider: f.errProvider, errUnavailable: f.errUnavailable,
+  sending: f.sending, send: f.send, success: f.success,
+};
+const conf = { endpoint: cfg.endpoint, key: cfg.accessKey, subject: cfg.subject, fromName: cfg.fromName, limits: cfg.limits, minMs: cfg.minMsAfterLoad, timeoutMs: cfg.timeoutMs, language: f.language, email: profile.email };
+---
+<div class="cf">
+  <h3 class="cf-h" id="cf-h">{f.heading}</h3>
+  <form class="cf-form" data-cf novalidate aria-labelledby="cf-h" data-conf={JSON.stringify(conf)} data-msg={JSON.stringify(msg)}>
+    <div class="cf-row">
+      <div class="cf-field">
+        <label for="cf-name">{f.name}</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" maxlength={cfg.limits.name} required aria-describedby="cf-name-err" />
+        <p class="cf-err" id="cf-name-err" hidden></p>
+      </div>
+      <div class="cf-field">
+        <label for="cf-email">{f.email}</label>
+        <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength={cfg.limits.email} required aria-describedby="cf-email-err" />
+        <p class="cf-err" id="cf-email-err" hidden></p>
+      </div>
+    </div>
+    <div class="cf-field">
+      <label for="cf-message">{f.message}</label>
+      <textarea id="cf-message" name="message" rows="5" maxlength={cfg.limits.message} required aria-describedby="cf-message-err"></textarea>
+      <p class="cf-err" id="cf-message-err" hidden></p>
+    </div>
+    <div class="cf-hp" aria-hidden="true"><label>Leave this box unticked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label></div>
+    <div class="cf-foot">
+      <button class="cf-send" type="submit" data-cf-send><span class="cf-spin" aria-hidden="true"></span><span data-cf-label>{f.send}</span><Icon name="send" size={16} /></button>
+      <p class="cf-note">{f.privacyNote} <a href={localise('/privacy/', lang)}>{f.privacyLink}</a></p>
+    </div>
+    <p class="cf-status" data-cf-status role="status" aria-live="polite" tabindex="-1"></p>
+  </form>
+</div>
+
+<script>
+  type Conf = { endpoint: string; key: string; subject: string; fromName: string; limits: { name: number; email: number; message: number }; minMs: number; timeoutMs: number; language: string; email: string };
+  const loadedAt = performance.now();
+  // Control characters (except newline and tab in the message) and bidirectional overrides are removed before sending.
+  const CTRL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F‎‏‪-‮⁦-⁩]/g;
+  const cleanLine = (s: string) => s.normalize('NFC').replace(/[\r\n\t]+/g, ' ').replace(CTRL, '').replace(/\s+/g, ' ').trim();
+  const cleanText = (s: string) => s.normalize('NFC').replace(/\r\n?/g, '\n').replace(CTRL, '').replace(/[ \t]+\n/g, '\n').trim();
+  const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/;
+
+  document.querySelectorAll<HTMLFormElement>('[data-cf]').forEach((form) => {
+    const conf: Conf = JSON.parse(form.dataset.conf || '{}');
+    const msg: Record<string, string> = JSON.parse(form.dataset.msg || '{}');
+    const fields = { name: form.elements.namedItem('name') as HTMLInputElement, email: form.elements.namedItem('email') as HTMLInputElement, message: form.elements.namedItem('message') as HTMLTextAreaElement };
+    const hp = form.elements.namedItem('botcheck') as HTMLInputElement;
+    const btn = form.querySelector<HTMLButtonElement>('[data-cf-send]')!, label = form.querySelector<HTMLElement>('[data-cf-label]')!, status = form.querySelector<HTMLElement>('[data-cf-status]')!;
+    let busy = false;
+
+    const setError = (k: keyof typeof fields, text: string) => {
+      const el = fields[k], err = document.getElementById(`cf-${k}-err`)!;
+      el.setAttribute('aria-invalid', text ? 'true' : 'false'); err.textContent = text; err.hidden = !text;
+      el.closest('.cf-field')?.classList.toggle('invalid', !!text);
+    };
+    const say = (kind: '' | 'ok' | 'err' | 'busy', text = '', withEmail = false) => {
+      status.className = `cf-status ${kind}`; status.textContent = text;
+      if (withEmail) { status.append(' '); const a = document.createElement('a'); a.href = `mailto:${conf.email}`; a.textContent = conf.email; status.append(a, '.'); }
+    };
+    const validate = () => {
+      const v = { name: cleanLine(fields.name.value), email: fields.email.value.trim(), message: cleanText(fields.message.value) };
+      const e: Partial<Record<keyof typeof fields, string>> = {};
+      if (!v.name) e.name = msg.errName; else if (v.name.length > conf.limits.name) e.name = msg.errLongName;
+      if (!v.email) e.email = msg.errEmail; else if (v.email.length > conf.limits.email) e.email = msg.errLongEmail; else if (!EMAIL.test(v.email) || /\.\.|^\.|\.@/.test(v.email)) e.email = msg.errEmailInvalid;
+      if (!v.message) e.message = msg.errMessage; else if (v.message.length > conf.limits.message) e.message = msg.errLongMessage;
+      (Object.keys(fields) as (keyof typeof fields)[]).forEach((k) => setError(k, e[k] ?? ''));
+      return { v, e };
+    };
+    // once a field has been flagged, re-check it as the visitor types; a fresh edit clears an old outcome message
+    (Object.keys(fields) as (keyof typeof fields)[]).forEach((k) => fields[k].addEventListener('input', () => {
+      if (fields[k].getAttribute('aria-invalid') === 'true') { const { e } = validate(); (Object.keys(fields) as (keyof typeof fields)[]).forEach((j) => { if (j !== k && fields[j].getAttribute('aria-invalid') !== 'true') setError(j, ''); }); setError(k, e[k] ?? ''); }
+      if (status.classList.contains('ok') || status.classList.contains('err')) say('');
+    }));
+    const setBusy = (on: boolean) => { busy = on; btn.disabled = on; btn.setAttribute('aria-busy', String(on)); form.classList.toggle('busy', on); label.textContent = on ? msg.sending : msg.send; };
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (busy) return;
+      const { v, e } = validate();
+      const bad = (Object.keys(fields) as (keyof typeof fields)[]).filter((k) => e[k]);
+      if (bad.length) { say('err', msg.errSummary); fields[bad[0]].focus(); return; }
+      if (performance.now() - loadedAt < conf.minMs) { say('err', msg.errTooFast); return; }
+      if (!conf.key) { say('err', msg.errUnavailable, true); return; }
+      setBusy(true); say('busy', msg.sending);
+      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), conf.timeoutMs);
+      const payload: Record<string, string | boolean> = {
+        access_key: conf.key, subject: conf.subject, from_name: conf.fromName,
+        name: v.name, email: v.email, replyto: v.email, message: v.message,
+        language: conf.language, page: location.origin + location.pathname,
+      };
+      if (hp.checked) payload.botcheck = true; // Web3Forms' documented honeypot field; a person never sees or ticks it
+      try {
+        const res = await fetch(conf.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
+        let json: { success?: unknown } | null = null;
+        try { json = await res.json(); } catch { json = null; }
+        if (res.ok && json && json.success === true) { form.reset(); (Object.keys(fields) as (keyof typeof fields)[]).forEach((k) => setError(k, '')); say('ok', msg.success); }
+        else if (res.status === 429) say('err', msg.errRate, true);
+        else say('err', msg.errProvider, true);
+      } catch {
+        say('err', msg.errNetwork, true);
+      } finally {
+        clearTimeout(timer); setBusy(false);
+        // disabling the button while sending drops keyboard focus; put it back so keyboard users keep their place
+        if (document.activeElement === document.body || document.activeElement === null) btn.focus({ preventScroll: true });
+      }
+    });
+  });
+</script>
+
+<style>
+  .cf { display: grid; gap: var(--s4); align-content: start; --cf-field: color-mix(in srgb, var(--mint) 8%, var(--forest)); --cf-line: rgb(255 255 255 / .14); --cf-label: #c3d6cb; --cf-err: #f3b4a2; }
+  .cf-h { font-family: var(--f-display); font-size: 19px; font-weight: 700; letter-spacing: -.015em; color: #fff; }
+  .cf-form { display: grid; gap: var(--s4); }
+  .cf-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--s4); }
+  .cf-field { display: grid; gap: 6px; min-width: 0; }
+  .cf-field label { font-size: 13.5px; font-weight: 500; color: var(--cf-label); }
+  .cf-field input, .cf-field textarea { width: 100%; min-width: 0; font: inherit; font-size: 16px; line-height: 1.5; color: #fff; background: var(--cf-field); border: 1px solid var(--cf-line); border-radius: var(--radius); padding: 10px 12px; transition: border-color var(--dur-small), box-shadow var(--dur-small), background-color var(--dur-small); }
+  .cf-field input { height: 46px; }
+  .cf-field textarea { min-height: 132px; resize: vertical; }
+  .cf-field input:hover, .cf-field textarea:hover { border-color: rgb(255 255 255 / .26); }
+  .cf-field input:focus, .cf-field textarea:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mint) 24%, transparent); }
+  .cf-field.invalid input, .cf-field.invalid textarea { border-color: var(--cf-err); }
+  .cf-field.invalid input:focus, .cf-field.invalid textarea:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--cf-err) 24%, transparent); }
+  .cf-err { font-size: 13px; color: var(--cf-err); }
+  .cf-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .cf-foot { display: flex; align-items: center; gap: var(--s4) var(--s5); flex-wrap: wrap; }
+  .cf-send { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 20px; border: 1px solid #d6e5dc; border-radius: 999px; background: #d6e5dc; color: #0e2a22; font-family: var(--f-display); font-weight: 700; font-size: 15px; cursor: pointer; white-space: nowrap; transition: background-color var(--dur-small), border-color var(--dur-small), transform var(--dur-micro) var(--ease-out); }
+  .cf-send:hover { background: #fff; border-color: #fff; }
+  .cf-send:active { transform: translateY(1px); }
+  .cf-send:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+  .cf-send:disabled { cursor: progress; opacity: .85; }
+  .cf-send :global(svg) { width: 16px; height: 16px; }
+  .cf-spin { display: none; width: 14px; height: 14px; border: 2px solid rgb(14 42 34 / .25); border-top-color: #0e2a22; border-radius: 50%; animation: cf-spin .8s linear infinite; }
+  .busy .cf-spin { display: inline-block; }
+  .busy .cf-send :global(svg) { display: none; }
+  @keyframes cf-spin { to { transform: rotate(360deg); } }
+  .cf-note { flex: 1 1 220px; font-size: 12.5px; line-height: 1.5; color: #8fa89c; }
+  .cf-note a { color: var(--cf-label); text-underline-offset: 3px; }
+  .cf-note a:hover { color: #fff; }
+  .cf-status { font-size: 14.5px; line-height: 1.5; color: var(--cf-label); }
+  .cf-status:empty { display: none; }
+  .cf-status:focus { outline: none; }
+  /* the button already says "Sending..."; the status line repeats it for screen readers only */
+  .cf-status.busy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cf-status.ok { color: var(--mint); font-weight: 500; }
+  .cf-status.err { color: var(--cf-err); }
+  .cf-status a { color: #fff; text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { .cf-spin { animation-duration: 1.6s !important; animation-iteration-count: infinite !important; } }
+</style>

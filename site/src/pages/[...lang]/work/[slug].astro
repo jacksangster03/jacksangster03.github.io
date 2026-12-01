@@ -1,13 +1,20 @@
 ---
-import LayoutV3 from '../../layouts/LayoutV3.astro';
-import Media from '../../components/Media.astro';
-import ProjectData from '../../components/ProjectData.astro';
-import DetailSheet from '../../components/DetailSheet.astro';
-import { prominent, getProject, CATEGORY_LABEL, type Project } from '../../data/projects';
+import LayoutV3 from '../../../layouts/LayoutV3.astro';
+import Media from '../../../components/Media.astro';
+import ProjectData from '../../../components/ProjectData.astro';
+import DetailSheet from '../../../components/DetailSheet.astro';
+import type { Project } from '../../../data/projects';
+import { LANGS, langParam, localise } from '../../../i18n/config';
+import { t } from '../../../i18n/ui';
+import { projectsFor } from '../../../i18n/content';
 
 export function getStaticPaths() {
-  return prominent.map((p) => ({ params: { slug: p.slug } }));
+  return LANGS.flatMap((l) => projectsFor(l).prominent.map((p) => ({ params: { lang: l === 'en' ? undefined : l, slug: p.slug } })));
 }
+const lang = langParam(Astro.params.lang);
+const ui = t(lang), w = ui.work, CATEGORY_LABEL = ui.category;
+const { prominent, getProject } = projectsFor(lang);
+const L = (r: string) => localise(r, lang);
 const p: Project = getProject(Astro.params.slug!);
 const i = prominent.findIndex((x) => x.slug === p.slug);
 const prev = prominent[(i - 1 + prominent.length) % prominent.length];
@@ -15,34 +22,34 @@ const next = prominent[(i + 1) % prominent.length];
 const related = (p.related ?? []).map(getProject).filter(Boolean);
 const shots = p.shots ?? [];
 ---
-<LayoutV3 title={`${p.title}: ${p.oneLiner}`} description={p.summary || p.oneLiner} path={`/work/${p.slug}/`}>
+<LayoutV3 title={`${p.title}: ${p.oneLiner}`} description={p.summary || p.oneLiner} lang={lang} route={`/work/${p.slug}/`}>
   <ProjectData />
   <article class="case">
     <header class="wrap ch">
-      <nav class="crumbs mono" aria-label="Breadcrumb">
-        <a href="/projects/">Projects</a><span aria-hidden="true">/</span>
-        <a href={`/projects/?view=${p.categories[0]}`}>{CATEGORY_LABEL[p.categories[0]]}</a><span aria-hidden="true">/</span>
+      <nav class="crumbs mono" aria-label={w.crumbs}>
+        <a href={L('/projects/')}>{w.projects}</a><span aria-hidden="true">/</span>
+        <a href={L(`/projects/?view=${p.categories[0]}`)}>{CATEGORY_LABEL[p.categories[0]]}</a><span aria-hidden="true">/</span>
         <span aria-current="page">{p.title}</span>
       </nav>
       <h1>{p.title}</h1>
       <p class="lede">{p.oneLiner}</p>
       <dl class="glance">
-        <div><dt>Team</dt><dd>{p.team}</dd></div>
-        <div><dt>When</dt><dd>{p.period}</dd></div>
-        <div><dt>Status</dt><dd>{p.status}</dd></div>
-        <div><dt>{p.recognition ? 'Recognition' : 'Domain'}</dt><dd>{p.recognition ?? p.categories.map((c) => CATEGORY_LABEL[c]).join(' · ')}</dd></div>
+        <div><dt>{w.team}</dt><dd>{p.team}</dd></div>
+        <div><dt>{w.when}</dt><dd>{p.period}</dd></div>
+        <div><dt>{w.status}</dt><dd>{ui.status[p.status]}</dd></div>
+        <div><dt>{p.recognition ? w.recognition : w.domain}</dt><dd>{p.recognition ?? p.categories.map((c) => CATEGORY_LABEL[c]).join(' · ')}</dd></div>
       </dl>
       <p class="links">
-        {p.links.live && <a class="btn primary" href={p.links.live} rel="noopener">Open live app ↗</a>}
-        {p.links.code && <a class="btn" href={p.links.code} rel="noopener">Code ↗</a>}
-        {!p.links.live && !p.links.code && <span class="mono nolink">{p.evidence === 'Local build' ? 'No public deployment; screenshots are from a local build.' : 'No public repository.'}</span>}
+        {p.links.live && <a class="btn primary" href={p.links.live} rel="noopener">{w.openLive}</a>}
+        {p.links.code && <a class="btn" href={p.links.code} rel="noopener">{w.code}</a>}
+        {!p.links.live && !p.links.code && <span class="mono nolink">{p.evidence === 'Local build' ? w.noDeploy : w.noRepo}</span>}
       </p>
     </header>
 
     <div class="wrap hero-media">
       {shots.length > 1 ? (
         <div class="gallery" data-gallery>
-          <div class="g-tabs" role="tablist" aria-label="Screens">
+          <div class="g-tabs" role="tablist" aria-label={w.screens}>
             {shots.map((s, k) => (
               <button type="button" role="tab" id={`g-${k}`} aria-controls={`gp-${k}`} aria-selected={k === 0 ? 'true' : 'false'} tabindex={k === 0 ? 0 : -1}>{s.caption}</button>
             ))}
@@ -62,7 +69,7 @@ const shots = p.shots ?? [];
 
     <div class="wrap body">
       <section class="overview">
-        <h2 class="kicker">Overview</h2>
+        <h2 class="kicker">{w.overview}</h2>
         <p class="sum">{p.summary}</p>
         <dl class="metrics">
           {p.metrics.map((m) => <div><dd>{m.value}</dd><dt>{m.label}</dt></div>)}
@@ -71,16 +78,16 @@ const shots = p.shots ?? [];
 
       {p.highlights && (
         <section>
-          <h2 class="kicker">Highlights</h2>
+          <h2 class="kicker">{w.highlights}</h2>
           <ul class="hl">{p.highlights.map((h) => <li>{h}</li>)}</ul>
         </section>
       )}
 
       {p.steps && (
         <section aria-labelledby="how">
-          <h2 class="kicker" id="how">How it works</h2>
+          <h2 class="kicker" id="how">{w.how}</h2>
           <div class="steps" data-steps>
-            <ol class="s-list" role="tablist" aria-orientation="vertical" aria-label="Steps">
+            <ol class="s-list" role="tablist" aria-orientation="vertical" aria-label={w.steps}>
               {p.steps.map((s, k) => (
                 <li role="presentation"><button type="button" role="tab" id={`s-${k}`} aria-controls="s-panel" aria-selected={k === 0 ? 'true' : 'false'} tabindex={k === 0 ? 0 : -1}><span class="mono">{String(k + 1).padStart(2, '0')}</span> {s.title}</button></li>
               ))}
@@ -95,7 +102,7 @@ const shots = p.shots ?? [];
 
       {p.decisions && (
         <section>
-          <h2 class="kicker">Decisions</h2>
+          <h2 class="kicker">{w.decisions}</h2>
           <div class="dec">
             {p.decisions.map((d) => (
               <details><summary>{d.q}</summary><p>{d.a}</p></details>
@@ -105,25 +112,25 @@ const shots = p.shots ?? [];
       )}
 
       <section>
-        <h2 class="kicker">Stack</h2>
+        <h2 class="kicker">{w.stack}</h2>
         <p class="stack">{p.stack.map((s) => <span class="chip">{s}</span>)}</p>
       </section>
 
       {related.length > 0 && (
         <section>
-          <h2 class="kicker">Related</h2>
+          <h2 class="kicker">{w.related}</h2>
           <ul class="rel">
             {related.map((r) => (
-              <li>{r.tier !== 'archive' ? <a href={`/work/${r.slug}/`}><strong>{r.title}</strong><span>{r.oneLiner}</span></a> : <button type="button" data-details={r.slug}><strong>{r.title}</strong><span>{r.oneLiner}</span></button>}</li>
+              <li>{r.tier !== 'archive' ? <a href={L(`/work/${r.slug}/`)}><strong>{r.title}</strong><span>{r.oneLiner}</span></a> : <button type="button" data-details={r.slug}><strong>{r.title}</strong><span>{r.oneLiner}</span></button>}</li>
             ))}
           </ul>
         </section>
       )}
     </div>
 
-    <nav class="wrap pn" aria-label="More projects">
-      <a href={`/work/${prev.slug}/`} class="pn-a"><span class="mono">← Previous</span><strong>{prev.title}</strong></a>
-      <a href={`/work/${next.slug}/`} class="pn-a next"><span class="mono">Next →</span><strong>{next.title}</strong></a>
+    <nav class="wrap pn" aria-label={w.more}>
+      <a href={L(`/work/${prev.slug}/`)} class="pn-a"><span class="mono">{w.prev}</span><strong>{prev.title}</strong></a>
+      <a href={L(`/work/${next.slug}/`)} class="pn-a next"><span class="mono">{w.next}</span><strong>{next.title}</strong></a>
     </nav>
   </article>
   <DetailSheet />

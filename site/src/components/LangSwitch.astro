@@ -1,0 +1,29 @@
+---
+// EN / ES switch. Plain links to the equivalent page, so it works without JavaScript; the layout script adds the
+// current query string and section on click and remembers the choice. Pages without a translation link to the
+// other language's home page.
+import { LANGS, LOCALE, localise, type Lang } from '../i18n/config';
+import { t } from '../i18n/ui';
+interface Props { lang: Lang; route: string; translated?: boolean }
+const { lang, route, translated = true } = Astro.props;
+---
+<div class="lsw" role="group" aria-label={t(lang).lang.group}>
+  {LANGS.map((l, i) => (
+    <>
+      {i > 0 && <span class="lsep" aria-hidden="true">/</span>}
+      <a class="lopt" href={localise(translated ? route : '/', l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined} title={l === lang ? undefined : t(l).lang.switchTo} data-lang-switch={l} data-translated={translated ? '1' : '0'}>{LOCALE[l].short}<span class="sr-only"> ({LOCALE[l].name})</span></a>
+    </>
+  ))}
+</div>
+
+<style>
+  .lsw { display: inline-flex; align-items: center; height: 36px; margin-left: 2px; font-family: var(--f-display); font-size: 12.5px; letter-spacing: .04em; }
+  .lopt { position: relative; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 36px; padding: 0 3px; color: var(--muted); font-weight: 600; text-decoration: none; border-radius: 6px; transition: color var(--dur-small); }
+  /* larger hit area than the visible text */
+  .lopt::before { content: ''; position: absolute; inset: 2px -3px; }
+  .lopt:hover { color: var(--ink); }
+  .lopt[aria-current='true'] { color: var(--accent-ink); font-weight: 800; }
+  .lopt:focus-visible { outline-offset: 1px; }
+  .lsep { color: var(--rule-strong); padding: 0 1px; user-select: none; }
+  @media (max-width: 480px) { .lsw { margin-left: 0; } .lopt { min-width: 20px; padding: 0 2px; } .lsep { padding: 0; } }
+</style>

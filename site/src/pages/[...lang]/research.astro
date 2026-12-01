@@ -1,0 +1,73 @@
+---
+// Research: the scientific side of the portfolio, framed without duplicating the case studies.
+import LayoutV3 from '../../layouts/LayoutV3.astro';
+import Card from '../../components/v2/Card.astro';
+import Row from '../../components/v2/Row.astro';
+import ProjectData from '../../components/ProjectData.astro';
+import DetailSheet from '../../components/DetailSheet.astro';
+import Icon from '../../components/v2/Icon.astro';
+import { langPaths, langParam, localise } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { projectsFor } from '../../i18n/content';
+
+export const getStaticPaths = langPaths;
+const lang = langParam(Astro.params.lang);
+const r = t(lang).research;
+const { getProject } = projectsFor(lang);
+
+const lead = getProject('memory-lab');
+const active = ['casmi', 'atmospheric'].map(getProject);
+const earlier = ['eeg', 'tox21', 'smiles-iupac', 'rag-agent'].map(getProject);
+---
+<LayoutV3 title={r.title} description={r.description} lang={lang} route="/research/">
+  <ProjectData />
+  <header class="wrap ph">
+    <h1 class="h-section"><span class="mask"><span>{r.heading}</span></span></h1>
+    <p class="lede" data-reveal>{r.lede}</p>
+  </header>
+
+  <section class="wrap sec" aria-labelledby="r-lead">
+    <h2 id="r-lead" class="kicker" data-reveal>{r.current}</h2>
+    <ul class="lead" data-stagger>
+      <Card project={lead} size="lg" eager sizes="(max-width: 860px) 100vw, 720px" widths={[720, 1080, 1440]} />
+      <li class="aside">
+        <h3>{r.asideTitle}</h3>
+        <p>{r.asideText}</p>
+        <a class="tlink" href={localise('/work/memory-lab/', lang)}>{r.caseStudy} <Icon name="arrow" size={15} class="arrow" /></a>
+      </li>
+    </ul>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="r-active">
+    <h2 id="r-active" class="kicker" data-reveal>{r.inProgress}</h2>
+    <ul class="rows" data-stagger>{active.map((p) => <Row project={p} />)}</ul>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="r-earlier">
+    <h2 id="r-earlier" class="kicker" data-reveal>{r.earlier}</h2>
+    <ul class="rows" data-stagger>{earlier.map((p) => <Row project={p} />)}</ul>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="r-lab">
+    <h2 id="r-lab" class="kicker" data-reveal>{r.lab}</h2>
+    <div class="lab" data-reveal>
+      <h3>{r.labTitle}</h3>
+      <p>{r.labText}</p>
+      <a class="tlink" href={localise('/about/', lang)}>{r.background} <Icon name="arrow" size={15} class="arrow" /></a>
+    </div>
+  </section>
+  <DetailSheet />
+</LayoutV3>
+
+<style>
+  .ph { padding-top: clamp(32px, 5vw, 64px); display: grid; gap: var(--s3); }
+  .sec { padding-top: clamp(40px, 6vw, 72px); display: grid; gap: var(--s4); }
+  .sec > .kicker { padding-bottom: var(--s3); border-bottom: 1px solid var(--rule); }
+  .lead { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s6); align-items: center; }
+  .aside { display: grid; gap: var(--s3); }
+  .aside h3, .lab h3 { font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -.025em; }
+  .aside p, .lab p { color: var(--muted); max-width: 48ch; }
+  .rows { display: block; }
+  .lab { display: grid; gap: var(--s3); max-width: 64ch; }
+  @media (max-width: 860px) { .lead { grid-template-columns: 1fr; } }
+</style>

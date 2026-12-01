@@ -2,24 +2,30 @@
 // Current work: in-progress projects from the catalogue plus recent public GitHub activity on repositories
 // that belong to a catalogued project (data/github-events.json, refreshed by the workflow). Repositories
 // outside the catalogue never appear, so a refresh cannot add unrelated badges.
-import { byRank, projects } from '../../data/projects';
 import events from '../../data/github-events.json';
 import Icon from '../v2/Icon.astro';
+import { langFromPath, localise, fmtDay } from '../../i18n/config';
+import { t } from '../../i18n/ui';
+import { projectsFor } from '../../i18n/content';
+
+const lang = langFromPath(Astro.url.pathname);
+const nw = t(lang).now;
+const { byRank, projects } = projectsFor(lang);
 
 const inProgress = byRank.filter((p) => p.status === 'In progress');
 const known = new Map(projects.filter((p) => p.links.code?.includes('github.com/')).map((p) => [p.links.code!.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '').toLowerCase(), p]));
 const own = (events as { repo: string; last: string }[]).filter((e) => known.has(e.repo.toLowerCase())).slice(0, 4).map((e) => ({ ...e, project: known.get(e.repo.toLowerCase())! }));
-const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+const fmt = (iso: string) => fmtDay(iso, lang);
 ---
 <section class="section now" id="now" aria-labelledby="now-h">
   <div class="wrap ngrid">
     <div class="ncopy">
-      <h2 id="now-h" class="h-section"><span class="mask"><span>Current work</span></span></h2>
+      <h2 id="now-h" class="h-section"><span class="mask"><span>{nw.title}</span></span></h2>
     </div>
     <ol class="entries" data-stagger>
       {inProgress.map((p) => (
         <li>
-          <a href={p.tier !== 'archive' ? `/work/${p.slug}/` : `/projects/?project=${p.slug}`}>
+          <a href={localise(p.tier !== 'archive' ? `/work/${p.slug}/` : `/projects/?project=${p.slug}`, lang)}>
             <span class="when mono">{p.period}</span>
             <span class="what"><b>{p.title}</b><span class="desc">{p.oneLiner}</span></span>
             {p.metrics[0] && <span class="num"><b>{p.metrics[0].value}</b> {p.metrics[0].label}</span>}
@@ -28,7 +34,7 @@ const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'n
         </li>
       ))}
       {own.length > 0 && <li class="gh">
-        <span class="when mono">GitHub</span>
+        <span class="when mono">{nw.github}</span>
         <span class="repos">{own.map((e) => <a class="repo" href={`https://github.com/${e.repo}`} rel="noopener" title={e.project.title}><span class="rn">{e.repo.split('/')[1]}</span><span class="d">{fmt(e.last)}</span></a>)}</span>
       </li>}
     </ol>
@@ -52,5 +58,5 @@ const fmt = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'n
   .d { font-family: var(--f-mono); font-size: 11px; color: var(--faint); flex: none; }
   .num { font-size: 13px; color: var(--muted); white-space: nowrap; } .num b { font-family: var(--f-display); font-weight: 700; color: var(--ink); }
   .arrow { color: var(--muted); transition: transform var(--dur-small) var(--ease-out), color var(--dur-small); }
-  @media (max-width: 860px) { .ngrid { grid-template-columns: 1fr; gap: var(--s4); } .entries a { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px var(--s3); } .when, .what, .num { grid-column: 1; } .num { white-space: normal; } .arrow { grid-column: 2; grid-row: 1; } .entries .gh { grid-template-columns: 1fr; gap: 6px; } }
+  @media (max-width: 860px) { .what b { white-space: normal; } .ngrid { grid-template-columns: 1fr; gap: var(--s4); } .entries a { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px var(--s3); } .when, .what, .num { grid-column: 1; } .num { white-space: normal; } .arrow { grid-column: 2; grid-row: 1; } .entries .gh { grid-template-columns: 1fr; gap: 6px; } }
 </style>
