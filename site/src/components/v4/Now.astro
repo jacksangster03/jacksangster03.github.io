@@ -16,6 +16,8 @@ const inProgress = byRank.filter((p) => p.status === 'In progress');
 const known = new Map(projects.filter((p) => p.links.code?.includes('github.com/')).map((p) => [p.links.code!.replace(/^https:\/\/github\.com\//, '').replace(/\/$/, '').toLowerCase(), p]));
 const own = (events as { repo: string; last: string }[]).filter((e) => known.has(e.repo.toLowerCase())).slice(0, 4).map((e) => ({ ...e, project: known.get(e.repo.toLowerCase())! }));
 const fmt = (iso: string) => fmtDay(iso, lang);
+/** Year ranges such as 2026–2035 stay on one line when a metric label wraps. */
+const rangeParts = (s: string) => s.split(/(\d{4}–\d{4})/);
 ---
 <section class="section now" id="now" aria-labelledby="now-h">
   <div class="wrap ngrid">
@@ -27,8 +29,8 @@ const fmt = (iso: string) => fmtDay(iso, lang);
         <li>
           <a href={localise(p.tier !== 'archive' ? `/work/${p.slug}/` : `/projects/?project=${p.slug}`, lang)}>
             <span class="when mono">{p.period}</span>
-            <span class="what"><b>{p.title}</b><span class="desc">{p.oneLiner}</span></span>
-            {p.metrics[0] && <span class="num"><b>{p.metrics[0].value}</b> {p.metrics[0].label}</span>}
+            <span class="head"><b class="title">{p.title}</b>{p.metrics[0] && <span class="num"><b>{p.metrics[0].value}</b> {rangeParts(p.metrics[0].label).map((part, i) => (i % 2 ? <span class="nw">{part}</span> : part))}</span>}</span>
+            <span class="desc">{p.oneLiner}</span>
             <Icon name="arrow" size={15} class="arrow" />
           </a>
         </li>
@@ -45,18 +47,29 @@ const fmt = (iso: string) => fmtDay(iso, lang);
   .ngrid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
   .ncopy { display: grid; gap: var(--s3); }
   .entries { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-  .entries li { border-bottom: 1px solid var(--rule); }
-  .entries a, .entries .gh { display: grid; grid-template-columns: 9ch minmax(0, 1fr) auto 16px; gap: var(--s4); align-items: baseline; padding: 11px 0; text-decoration: none; }
-  .entries .gh { grid-template-columns: 9ch minmax(0, 1fr); align-items: center; }
-  .entries a:hover .arrow { transform: translateX(4px); color: var(--accent-ink); }
-  .when { font-size: 12px; color: var(--muted); }
-  .what { font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; } .what b { color: var(--ink); font-weight: 600; white-space: nowrap; } .desc { font-size: 14px; }
-  .repos { display: flex; flex-wrap: wrap; gap: 8px; }
-  .repo { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-ink); text-decoration: none; font-weight: 500; font-size: 13.5px; line-height: 1; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); max-width: 100%; }
+  .entries > li { border-bottom: 1px solid var(--rule); }
+  /* Row: date | title and metric, description underneath | arrow. Grid areas keep every row aligned whether or not
+     a project has a metric; the head wraps, so a long metric drops under the title instead of overlapping it. */
+  .entries > li > a { display: grid; grid-template-columns: 9ch minmax(0, 1fr) 16px; grid-template-areas: 'when head arrow' '. desc arrow'; column-gap: var(--s4); row-gap: 4px; align-items: baseline; padding: 11px 0; text-decoration: none; }
+  .entries > li > a:hover .arrow { transform: translateX(4px); color: var(--accent-ink); }
+  .when { grid-area: when; font-size: 12px; color: var(--muted); }
+  .head { grid-area: head; min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px var(--s4); }
+  .title { flex: 0 1 auto; min-width: 0; font-size: 15px; color: var(--ink); font-weight: 600; overflow-wrap: anywhere; }
+  .num { flex: 0 1 auto; min-width: 0; font-size: 13px; color: var(--muted); } .num b { font-family: var(--f-display); font-weight: 700; color: var(--ink); }
+  .nw { white-space: nowrap; }
+  .desc { grid-area: desc; min-width: 0; font-size: 14px; color: var(--muted); }
+  .arrow { grid-area: arrow; align-self: center; justify-self: end; color: var(--muted); transition: transform var(--dur-small) var(--ease-out), color var(--dur-small); }
+  .entries > .gh { display: grid; grid-template-columns: 9ch minmax(0, 1fr) 16px; column-gap: var(--s4); align-items: center; padding: 11px 0; }
+  .entries > .gh .when { grid-area: auto; }
+  .repos { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .repo { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-ink); text-decoration: none; font-weight: 500; font-size: 13.5px; line-height: 1; padding: 7px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--bg); max-width: 100%; min-width: 0; }
   .repo:hover { border-color: var(--accent); }
-  .rn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .d { font-family: var(--f-mono); font-size: 11px; color: var(--faint); flex: none; }
-  .num { font-size: 13px; color: var(--muted); white-space: nowrap; } .num b { font-family: var(--f-display); font-weight: 700; color: var(--ink); }
-  .arrow { color: var(--muted); transition: transform var(--dur-small) var(--ease-out), color var(--dur-small); }
-  @media (max-width: 860px) { .what b { white-space: normal; } .ngrid { grid-template-columns: 1fr; gap: var(--s4); } .entries a { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px var(--s3); } .when, .what, .num { grid-column: 1; } .num { white-space: normal; } .arrow { grid-column: 2; grid-row: 1; } .entries .gh { grid-template-columns: 1fr; gap: 6px; } }
+  .rn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .d { font-family: var(--f-mono); font-size: 11px; color: var(--faint); flex: none; white-space: nowrap; }
+  @media (max-width: 860px) {
+    .ngrid { grid-template-columns: 1fr; gap: var(--s4); }
+    .entries > li > a { grid-template-columns: minmax(0, 1fr) 16px; grid-template-areas: 'when arrow' 'head arrow' 'desc arrow'; column-gap: var(--s3); }
+    .entries > .gh { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+    .repos { grid-column: 1; }
+  }
 </style>

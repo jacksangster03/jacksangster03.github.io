@@ -46,6 +46,7 @@ export const profileEs: ProfileText = {
 export const abbrEs: Record<string, string> = {
   DCF: 'Descuento de flujos de caja',
   MILP: 'Programación lineal entera mixta',
+  RAG: 'Generación aumentada por recuperación',
 };
 
 export const activityEs: Record<string, ActivityText> = {
