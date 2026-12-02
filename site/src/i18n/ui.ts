@@ -169,6 +169,7 @@ const en = {
     summary: 'Project summary →',
     approx: 'approx.',
   },
+  feature: { label: 'Featured in Humans of IE', publisher: 'IE Business School' },
   privacy: {
     title: 'Privacy notice',
     description: 'How messages sent through the contact form on this website are handled.',
@@ -343,6 +344,7 @@ const es: Dict = {
     summary: 'Resumen del proyecto →',
     approx: 'aprox.',
   },
+  feature: { label: 'Mi historia en Humans of IE', publisher: 'IE Business School' },
   privacy: {
     title: 'Aviso de privacidad',
     description: 'Cómo se tratan los mensajes enviados a través del formulario de contacto de esta web.',

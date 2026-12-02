@@ -1,0 +1,24 @@
+---
+// Discreet editorial link to the Humans of IE profile published by IE Business School (profile.humansOfIE).
+// Used in the homepage About section and on the About page; hidden when the URL is empty.
+import Icon from './v2/Icon.astro';
+import { profile } from '../data/profile';
+import { langFromPath } from '../i18n/config';
+import { t } from '../i18n/ui';
+const f = t(langFromPath(Astro.url.pathname)).feature;
+const { class: cls, ...rest } = Astro.props;
+---
+{profile.humansOfIE && (
+  <p class:list={['hoie', cls]} {...rest}>
+    <a href={profile.humansOfIE} rel="noopener">{f.label}<Icon name="external" size={13} class="ext" /></a>
+    <span class="pub">{f.publisher}</span>
+  </p>
+)}
+
+<style>
+  .hoie { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; font-size: 14px; line-height: 1.5; }
+  .hoie a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; transition: text-decoration-color var(--dur-small); }
+  .hoie a:hover { text-decoration-color: currentColor; }
+  .hoie :global(.ext) { flex: none; opacity: 0.8; }
+  .pub { color: var(--muted); font-size: 12.5px; }
+</style>

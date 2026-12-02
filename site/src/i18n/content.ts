@@ -33,7 +33,7 @@ export interface ProfileText {
   skills: { name: string; items: string[]; evidence: string }[];
   languages: string[];
   competitions: { result: string; detail: string; team?: string }[];
-  toolkit: { groups: string[]; labels: Record<string, string> };
+  toolkit: { groups: string[]; labels: Record<string, string>; expand: Record<string, string> };
 }
 
 export interface ActivityText { title: string; result?: string; dateNote?: string; text: string; photoAlt?: string }
@@ -111,7 +111,7 @@ export const abbrFor = (lang: Lang): Record<string, string> => (lang === 'es' ? 
 export function toolkitFor(lang: Lang) {
   if (lang === 'en') return baseToolkit;
   const x = profileEs.toolkit;
-  return baseToolkit.map((g, i) => ({ group: x.groups[i], items: g.items.map((it) => ({ ...it, label: x.labels[it.label] ?? it.label })) }));
+  return baseToolkit.map((g, i) => ({ group: x.groups[i], items: g.items.map((it) => ({ ...it, label: x.labels[it.id] ?? it.label, expand: it.expand ? x.expand[it.id] : undefined })) }));
 }
 
 // ── Activity ───────────────────────────────────────────────────────────

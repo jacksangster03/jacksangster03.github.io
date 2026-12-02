@@ -8,6 +8,7 @@ import Filmstrip from '../../components/v4/Filmstrip.astro';
 import Now from '../../components/v4/Now.astro';
 import Skeletal from '../../components/v4/Skeletal.astro';
 import Toolkit from '../../components/v4/Toolkit.astro';
+import HumansOfIE from '../../components/HumansOfIE.astro';
 import chkbLight from '../../assets/research/chkb-light.png';
 import chkbDark from '../../assets/research/chkb-dark.png';
 import Icon from '../../components/v2/Icon.astro';
@@ -61,6 +62,7 @@ const areas = (['science', 'ai', 'finance'] as const).map((key) => ({ key, title
         <div class="abcopy">
           <h2 id="ab-h" class="h-section"><span class="mask"><span>{h.about}</span></span></h2>
           <p class="atext" data-reveal>{h.aboutText}</p>
+          <HumansOfIE data-reveal />
           <a class="tlink" href={L('/about/')} data-reveal data-delay="1">{h.background} <Icon name="arrow" size={16} class="arrow" /></a>
           <ol class="tl" data-stagger>
             {steps.map((e, i) => <li><span class="tw mono">{e.when}</span><span class="td">{e.degree}</span><span class="ts">{e.faculty ?? e.school}{i === steps.length - 1 ? ` · ${h.inProgress}` : ''}</span></li>)}

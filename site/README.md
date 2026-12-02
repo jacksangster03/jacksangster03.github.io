@@ -89,6 +89,23 @@ The footer form (`src/components/ContactForm.astro`) posts to [Web3Forms](https:
 - **Type checking:** `npm run check` (`astro check`, dev dependencies `@astrojs/check` and `typescript`).
 - **Privacy:** messages are never stored in the browser or logged to the console. Review `src/i18n/privacy.ts` if the provider, the retention setting or the site's third-party requests change.
 
+## Technical toolkit
+
+`src/data/toolkit.ts` is the single source for the homepage toolkit (both languages) and the GitHub profile
+README (67 skills, 9 groups). Each tool has a stable `id`, an optional simple-icons logo, an optional project that
+already documents it, and an optional expansion for abbreviations (tooltip, screen-reader text and the visible key
+under the toolkit). Spanish group names, labels and expansions are in `src/i18n/es/profile.ts`; the build fails if
+one is missing or refers to an unknown tool or project.
+
+The build publishes the toolkit at `/toolkit.json`. After changing it, deploy, then in the profile repository run
+`node scripts/toolkit.mjs sync` and commit; its daily workflow runs `node scripts/toolkit.mjs check` and fails if
+the two lists differ (see `docs/TOOLKIT.md` there). `node scripts/export-toolkit.mjs <file>` writes the same JSON
+locally for syncing before a deploy.
+
+Excel, Power BI, Tableau, Oracle Database and MySQL are text only, because their owners' terms require a licence,
+or an unmodified logo linked to the vendor, for this use. Matplotlib's icon is the file shipped in the matplotlib
+package (`public/logos/`, with its licence).
+
 ## Fonts
 
 Manrope and DM Sans are self-hosted from `public/fonts/` (variable WOFF2 files, latin and latin-ext subsets, SIL Open Font License; licences alongside). `src/styles/fonts.css` declares them and the layout preloads the two latin files. No page contacts Google Fonts.

@@ -76,6 +76,12 @@ export function runChecks() {
   len('languages', languages, P.languages);
   len('competitions', competitions, P.competitions); competitions.forEach((c, i) => { same(`competitions[${i}].result`, c.result, P.competitions[i]?.result); same(`competitions[${i}].detail`, c.detail, P.competitions[i]?.detail); same(`competitions[${i}].team`, c.team, P.competitions[i]?.team); });
   len('toolkit groups', toolkit, P.toolkit.groups);
+  { // toolkit: unique ids, Spanish keys refer to real tools, every English expansion has a Spanish one
+    const ids = toolkit.flatMap((g) => g.items.map((x) => x.id)); const idSet = new Set(ids);
+    if (idSet.size !== ids.length) errs.push('toolkit: duplicate tool id');
+    for (const k of [...Object.keys(P.toolkit.labels), ...Object.keys(P.toolkit.expand)]) if (!idSet.has(k)) errs.push(`toolkit: Spanish entry for unknown tool "${k}"`);
+    toolkit.forEach((g) => g.items.forEach((x) => { if (x.expand && !P.toolkit.expand[x.id]?.trim()) errs.push(`toolkit: missing Spanish expansion for "${x.id}"`); if (!x.expand && P.toolkit.expand[x.id]) errs.push(`toolkit: Spanish expansion without English for "${x.id}"`); if (x.project && !projects.some((p) => p.slug === x.project)) errs.push(`toolkit: unknown project "${x.project}" for "${x.id}"`); }));
+  }
   same('profile.intro', baseIntro, P.intro);
 
   if (errs.length) throw new Error(`Translation check failed (${errs.length}):\n  ${errs.join('\n  ')}`);

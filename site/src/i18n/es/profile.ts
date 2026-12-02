@@ -37,12 +37,24 @@ export const profileEs: ProfileText = {
     { result: 'Finalista', detail: 'MatchKey', team: 'Equipo' },
   ],
   toolkit: {
-    groups: ['Aprendizaje automático e IA', 'Programación y datos', 'Ingeniería del software', 'Computación científica', 'Finanzas y métodos cuantitativos'],
-    labels: { 'enzyme kinetics': 'cinética enzimática', 'structural biology': 'biología estructural', comparables: 'valoración por comparables', 'financial modelling': 'modelización financiera', 'portfolio optimisation': 'optimización de carteras' },
+    groups: ['Aprendizaje automático e IA', 'Estadística y evaluación de modelos', 'Programación y análisis de datos', 'Inteligencia de negocio y visualización de datos', 'Bases de datos e ingeniería de datos', 'Ingeniería del software', 'Sistemas y computación en la nube', 'Computación científica y bioinformática', 'Finanzas y métodos cuantitativos'],
+    // Keyed by tool id (src/data/toolkit.ts); tools not listed keep their English name (products, libraries, languages).
+    labels: {
+      nlp: 'PLN (NLP)', 'llm-evaluation': 'Evaluación de LLM', 'deep-learning': 'Aprendizaje profundo',
+      'statistical-modelling': 'Modelización estadística', 'cross-validation': 'Validación cruzada', 'hypothesis-testing': 'Contraste de hipótesis', 'model-evaluation': 'Evaluación de modelos', 'experimental-design': 'Diseño experimental', regression: 'Regresión',
+      'data-modelling': 'Modelado de datos', 'rest-apis': 'API REST', concurrency: 'Concurrencia', 'socket-programming': 'Programación con sockets',
+      'enzyme-kinetics': 'Cinética enzimática', 'structural-biology': 'Biología estructural', 'molecular-modelling': 'Modelización molecular', bioinformatics: 'Bioinformática',
+      comparables: 'Valoración por comparables', 'financial-modelling': 'Modelización financiera', 'portfolio-optimisation': 'Optimización de carteras', 'financial-statement-analysis': 'Análisis de estados financieros',
+    },
+    // Spanish expansions for every tool that has one in English.
+    expand: {
+      rag: 'Generación aumentada por recuperación', nlp: 'Procesamiento del lenguaje natural', etl: 'Extracción, transformación y carga', olap: 'Procesamiento analítico en línea',
+      'ci-cd': 'Integración y entrega continuas', dcf: 'Descuento de flujos de caja', milp: 'Programación lineal entera mixta',
+    },
   },
 };
 
-/** Expansions shown as tooltips (<abbr title>) on short technology labels and metric values; badges keep the short form. */
+/** Expansions shown as tooltips (<abbr title>) on abbreviated case-study metric values. Toolkit expansions live in toolkit.expand. */
 export const abbrEs: Record<string, string> = {
   DCF: 'Descuento de flujos de caja',
   MILP: 'Programación lineal entera mixta',

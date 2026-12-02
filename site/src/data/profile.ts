@@ -12,6 +12,8 @@ export const profile = {
   email: 'jacksangster.033@gmail.com',
   github: 'https://github.com/jacksangster03',
   linkedin: 'https://www.linkedin.com/in/jacksangster/',
+  // Profile published by IE Business School in its Humans of IE series. Empty string hides the link.
+  humansOfIE: 'https://www.ie.edu/business-school/life-at-ie-business-school/humans-of-ie/jack-sangster/',
   // Served from public/cv/. Empty string hides every CV link.
   cv: '/cv/Jack_Sangster_CV.pdf',
   availability: 'Open to applied AI, machine learning, scientific computing and software roles.',
