@@ -2,7 +2,7 @@
 // See site/README.md, "Contact form", for setup and testing.
 //
 // accessKey is the PUBLIC Web3Forms form access key, read at build time from PUBLIC_WEB3FORMS_ACCESS_KEY:
-// locally from site/.env.local (ignored by Git), in GitHub Actions from the repository variable of the same name.
+// locally from site/.env.local (ignored by Git), in GitHub Actions from the repository secret of the same name (masked in the run logs).
 // Web3Forms designs the key for frontend code, so the built page contains it; it can only submit to the form
 // owner's inbox and holds no account credentials. Without it the form stays visible but tells visitors to email
 // instead; it never reports a false success. Set enabled to false to remove the form from the footer.

@@ -20,8 +20,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      # Public Web3Forms form key for the contact form (repository variable, not a secret: it ships in the page).
-      PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ vars.PUBLIC_WEB3FORMS_ACCESS_KEY }}
+      # Web3Forms form key for the contact form. It ships in the page by design, but it is stored as an Actions
+      # secret so the run logs show *** instead of the value.
+      PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: withastro/action@v3
