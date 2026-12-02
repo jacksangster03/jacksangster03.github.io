@@ -4,6 +4,7 @@
 // marks switch to the text colour in dark mode.
 import icons from '../../data/simple-icons.json';
 import glyphs from '../../data/glyphs.json';
+import { tones } from '../../data/toolkit';
 import Icon from '../v2/Icon.astro';
 import { langFromPath, localise } from '../../i18n/config';
 import { t } from '../../i18n/ui';
@@ -28,7 +29,7 @@ const dark = (hex: string) => { const r = parseInt(hex.slice(0, 2), 16), g = par
           <h3 class="gh">{g.group}</h3>
           <ul class="trow">
             {g.items.map((t) => { const ic = t.icon ? I[t.icon] : null; const h = href(t.project); const title = t.project && P.get(t.project) ? tk.usedIn(P.get(t.project)!.title) : undefined;
-              const inner = <>{ic && <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={ic.path} fill={`#${ic.hex}`} class:list={[{ inv: dark(ic.hex) }]} /></svg></span>}{t.logo && <span class="ico" aria-hidden="true"><img src={t.logo} alt="" width="15" height="15" loading="lazy" decoding="async" /></span>}{t.glyph && <span class="ico glyph" data-tone={t.tone} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={(glyphs.icons as Record<string, string>)[t.glyph]} /></span>}<span>{t.expand ? <><abbr title={t.expand}>{t.label}</abbr><span class="sr-only">, {t.expand}</span></> : t.label}</span></>;
+              const inner = <>{ic && <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={ic.path} fill={`#${ic.hex}`} class:list={[{ inv: dark(ic.hex) }]} /></svg></span>}{t.logo && <span class="ico" aria-hidden="true"><img src={t.logo} alt="" width="15" height="15" loading="lazy" decoding="async" /></span>}{t.glyph && <span class="ico glyph" style={t.tone ? `--gl:${tones[t.tone][0]};--gd:${tones[t.tone][1]}` : undefined} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={(glyphs.icons as Record<string, string>)[t.glyph]} /></span>}<span>{t.expand ? <><abbr title={t.expand}>{t.label}</abbr><span class="sr-only">, {t.expand}</span></> : t.label}</span></>;
               return <li>{h ? <a class="pill" href={h} title={title}>{inner}</a> : <span class="pill">{inner}</span>}</li>; })}
           </ul>
         </div>
@@ -49,10 +50,9 @@ const dark = (hex: string) => { const r = parseInt(hex.slice(0, 2), 16), g = par
   abbr[title] { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; }
   .key { margin: var(--s3) 0 0; font-size: 12.5px; line-height: 1.7; color: var(--muted); max-width: 110ch; } .key b { font-weight: 600; color: var(--ink); }
   .ico img { width: 15px; height: 15px; display: block; }
-  /* Lucide line icons: 14px so their open strokes balance the filled 15px brand logos; muted unless toned. */
-  .glyph { color: var(--muted); } .glyph svg { width: 14px; height: 14px; }
-  .glyph[data-tone='green'] { color: #3f7d55; } .glyph[data-tone='gold'] { color: #94742a; } .glyph[data-tone='blue'] { color: #4a6c96; } .glyph[data-tone='red'] { color: #a3574e; }
-  :global(:root[data-theme='dark']) .glyph[data-tone='green'] { color: #86c29c; } :global(:root[data-theme='dark']) .glyph[data-tone='gold'] { color: #d6b66a; } :global(:root[data-theme='dark']) .glyph[data-tone='blue'] { color: #93b4dc; } :global(:root[data-theme='dark']) .glyph[data-tone='red'] { color: #dc9a92; }
+  /* Lucide line icons: 14px so their open strokes balance the filled 15px brand logos; colour from tones in data/toolkit.ts. */
+  .glyph { color: var(--gl, var(--muted)); } .glyph svg { width: 14px; height: 14px; }
+  :global(:root[data-theme='dark']) .glyph { color: var(--gd, var(--muted)); }
   .ico { display: inline-flex; width: 15px; height: 15px; flex: none; } .ico svg { width: 15px; height: 15px; }
   :global(:root[data-theme='dark']) .inv { fill: #e8f1ec; }
   @media (max-width: 860px) { .g { grid-template-columns: 1fr; gap: 8px; } .gh { padding-top: 0; } }

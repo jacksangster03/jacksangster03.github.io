@@ -8,7 +8,7 @@ import { projects } from '../data/projects';
 import { activity } from '../data/activity';
 import { education, experience, languages, competitions, profile } from '../data/profile';
 const baseIntro = profile.intro;
-import { toolkit } from '../data/toolkit';
+import { toolkit, tones } from '../data/toolkit';
 import glyphs from '../data/glyphs.json';
 import { ui } from './ui';
 import { projectsEs } from './es/projects';
@@ -82,7 +82,8 @@ export function runChecks() {
     for (const k of [...Object.keys(P.toolkit.labels), ...Object.keys(P.toolkit.expand)]) if (!idSet.has(k)) errs.push(`toolkit: Spanish entry for unknown tool "${k}"`);
     toolkit.forEach((g) => g.items.forEach((x) => { if (x.expand && !P.toolkit.expand[x.id]?.trim()) errs.push(`toolkit: missing Spanish expansion for "${x.id}"`); if (!x.expand && P.toolkit.expand[x.id]) errs.push(`toolkit: Spanish expansion without English for "${x.id}"`); if (x.project && !projects.some((p) => p.slug === x.project)) errs.push(`toolkit: unknown project "${x.project}" for "${x.id}"`);
       const marks = [x.icon, x.logo, x.glyph].filter(Boolean).length; if (marks !== 1) errs.push(`toolkit: "${x.id}" needs exactly one icon, logo or glyph (has ${marks})`);
-      if (x.glyph && !(glyphs.icons as Record<string, string>)[x.glyph]) errs.push(`toolkit: glyph "${x.glyph}" missing from glyphs.json (run scripts/build-glyphs.mjs)`); }));
+      if (x.glyph && !(glyphs.icons as Record<string, string>)[x.glyph]) errs.push(`toolkit: glyph "${x.glyph}" missing from glyphs.json (run scripts/build-glyphs.mjs)`);
+      if (x.glyph && !(x.tone && x.tone in tones)) errs.push(`toolkit: glyph for "${x.id}" needs a colour from tones in data/toolkit.ts`); }));
   }
   same('profile.intro', baseIntro, P.intro);
 
