@@ -23,7 +23,7 @@ const kind = (p: Project) => kindOf(p, lang);
           <span class="media"><Media project={p} sizes="(max-width: 860px) 100vw, 860px" widths={[720, 1080, 1440]} eager={i === 0} label={false} /></span>
           <span class="copy">
             <span class="meta"><span class="num">{String(i + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span><span class="kind">{kind(p)}</span></span>
-            <span class="title">{p.title} <Icon name="arrow" size={20} class="arrow" /></span>
+            <span class="title">{p.title}</span>
             <span class="one">{p.oneLiner}</span>
             <span class="facts">{p.recognition && <span class="rec">{p.recognition.split(' (')[0]}</span>}{p.metrics.slice(0, 2).map((m) => <span class="met"><b>{m.value}</b> {m.label}</span>)}</span>
             <span class="stack">{p.stack.slice(0, 4).join(' · ')}</span>
@@ -91,7 +91,7 @@ const kind = (p: Project) => kindOf(p, lang);
   .meta { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); }
   .num { font-family: var(--f-mono); color: var(--accent-ink); }
   .title { display: inline-flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 800; font-size: clamp(26px, 3vw, 40px); letter-spacing: -.03em; line-height: 1.05; }
-  .title .arrow { color: var(--accent); transition: transform var(--dur-medium) var(--ease-expo); } .card:hover .title .arrow { transform: translate(6px, -2px); }
+  .title { transition: color var(--dur-small); } .card:hover .title, .card:focus-visible .title { color: var(--accent-ink); }
   .one { font-size: clamp(15px, 1.3vw, 18px); color: var(--muted); max-width: 40ch; line-height: 1.5; }
   .facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 4px; font-size: 13.5px; color: var(--muted); }
   .rec { font-weight: 600; color: var(--accent-ink); }

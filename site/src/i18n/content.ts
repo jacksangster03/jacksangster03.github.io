@@ -2,7 +2,7 @@
 // dates, links, ranks and results; this module overlays the translated words for a language.
 // Logic keys (status, evidence, category, tier) stay in English and are labelled through the UI dictionary.
 import { projects as baseProjects, type Project } from '../data/projects';
-import { profile as baseProfile, education as baseEducation, experience as baseExperience, skills as baseSkills, languages as baseLanguages, competitions as baseCompetitions } from '../data/profile';
+import { profile as baseProfile, education as baseEducation, experience as baseExperience, languages as baseLanguages, competitions as baseCompetitions } from '../data/profile';
 import { activity as baseActivity, type Activity } from '../data/activity';
 import { toolkit as baseToolkit } from '../data/toolkit';
 import { type Lang, fmtPeriod, fmtValue } from './config';
@@ -30,7 +30,6 @@ export interface ProfileText {
   intro: string;
   education: { degree?: string; note: string; where: string }[];
   experience: { role: string; where: string; points: string[] }[];
-  skills: { name: string; items: string[]; evidence: string }[];
   languages: string[];
   competitions: { result: string; detail: string; team?: string }[];
   toolkit: { groups: string[]; labels: Record<string, string>; expand: Record<string, string> };
@@ -93,13 +92,12 @@ export function searchText(p: Project, lang: Lang) {
 
 export function profileFor(lang: Lang) {
   const ui = t(lang);
-  if (lang === 'en') return { profile: { ...baseProfile, availability: ui.footer.availability, based: ui.footer.based }, education: baseEducation, experience: baseExperience, skills: baseSkills, languages: baseLanguages, competitions: baseCompetitions };
+  if (lang === 'en') return { profile: { ...baseProfile, availability: ui.footer.availability, based: ui.footer.based }, education: baseEducation, experience: baseExperience, languages: baseLanguages, competitions: baseCompetitions };
   const x = profileEs;
   return {
     profile: { ...baseProfile, intro: x.intro, availability: ui.footer.availability, based: ui.footer.based },
     education: baseEducation.map((e, i) => ({ ...e, degree: x.education[i].degree ?? e.degree, note: x.education[i].note, where: x.education[i].where })),
     experience: baseExperience.map((e, i) => ({ ...e, when: fmtPeriod(e.when, lang), role: x.experience[i].role, where: x.experience[i].where, points: x.experience[i].points })),
-    skills: baseSkills.map((s, i) => ({ ...x.skills[i] })),
     languages: x.languages,
     competitions: baseCompetitions.map((c, i) => ({ ...c, result: x.competitions[i].result, detail: x.competitions[i].detail, team: c.team ? x.competitions[i].team : undefined })),
   };

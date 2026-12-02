@@ -23,12 +23,12 @@ const earlier = ['eeg', 'tox21', 'smiles-iupac', 'rag-agent'].map(getProject);
   <ProjectData />
   <header class="wrap ph">
     <h1 class="h-section"><span class="mask"><span>{r.heading}</span></span></h1>
-    <p class="lede" data-reveal>{r.lede}</p>
+    <p class="lede">{r.lede}</p>
   </header>
 
   <section class="wrap sec" aria-labelledby="r-lead">
     <h2 id="r-lead" class="kicker" data-reveal>{r.current}</h2>
-    <ul class="lead" data-stagger>
+    <ul class="lead">
       <Card project={lead} size="lg" eager sizes="(max-width: 860px) 100vw, 720px" widths={[720, 1080, 1440]} />
       <li class="aside">
         <h3>{r.asideTitle}</h3>
@@ -40,17 +40,17 @@ const earlier = ['eeg', 'tox21', 'smiles-iupac', 'rag-agent'].map(getProject);
 
   <section class="wrap sec" aria-labelledby="r-active">
     <h2 id="r-active" class="kicker" data-reveal>{r.inProgress}</h2>
-    <ul class="rows" data-stagger>{active.map((p) => <Row project={p} />)}</ul>
+    <ul class="rows">{active.map((p) => <Row project={p} />)}</ul>
   </section>
 
   <section class="wrap sec" aria-labelledby="r-earlier">
     <h2 id="r-earlier" class="kicker" data-reveal>{r.earlier}</h2>
-    <ul class="rows" data-stagger>{earlier.map((p) => <Row project={p} />)}</ul>
+    <ul class="rows">{earlier.map((p) => <Row project={p} />)}</ul>
   </section>
 
   <section class="wrap sec" aria-labelledby="r-lab">
     <h2 id="r-lab" class="kicker" data-reveal>{r.lab}</h2>
-    <div class="lab" data-reveal>
+    <div class="lab">
       <h3>{r.labTitle}</h3>
       <p>{r.labText}</p>
       <a class="tlink" href={localise('/about/', lang)}>{r.background} <Icon name="arrow" size={15} class="arrow" /></a>

@@ -1,7 +1,9 @@
 ---
-// Discreet editorial link to the Humans of IE profile published by IE Business School (profile.humansOfIE).
-// Used in the homepage About section and on the About page; hidden when the URL is empty.
+// Editorial link to the Humans of IE profile published by IE Business School (profile.humansOfIE): one clickable
+// block with a small publication icon, the feature title, the publisher and an external-link mark. Used in the
+// homepage About section and on the About page; hidden when the URL is empty.
 import Icon from './v2/Icon.astro';
+import glyphs from '../data/glyphs.json';
 import { profile } from '../data/profile';
 import { langFromPath } from '../i18n/config';
 import { t } from '../i18n/ui';
@@ -10,15 +12,24 @@ const { class: cls, ...rest } = Astro.props;
 ---
 {profile.humansOfIE && (
   <p class:list={['hoie', cls]} {...rest}>
-    <a href={profile.humansOfIE} rel="noopener">{f.label}<Icon name="external" size={13} class="ext" /></a>
-    <span class="pub">{f.publisher}</span>
+    <a href={profile.humansOfIE} rel="noopener">
+      <span class="np" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={glyphs.icons.newspaper} /></span>
+      <span class="txt">
+        <span class="ttl">{f.label}<Icon name="external" size={12} class="ext" /><span class="sr-only"> ({f.newTab})</span></span>
+        <span class="pub">{`${f.by} ${f.publisher}`}</span>
+      </span>
+    </a>
   </p>
 )}
 
 <style>
-  .hoie { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 0; font-size: 14px; line-height: 1.5; }
-  .hoie a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; transition: text-decoration-color var(--dur-small); }
-  .hoie a:hover { text-decoration-color: currentColor; }
-  .hoie :global(.ext) { flex: none; opacity: 0.8; }
-  .pub { color: var(--muted); font-size: 12.5px; }
+  .hoie { margin: 0; }
+  .hoie a { display: inline-grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: start; padding: 4px 0; color: inherit; text-decoration: none; }
+  .np { display: inline-flex; width: 18px; height: 18px; margin-top: 2px; color: var(--accent-ink); }
+  .np svg { width: 18px; height: 18px; }
+  .txt { display: grid; gap: 1px; min-width: 0; }
+  .ttl { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 14.5px; font-weight: 600; line-height: 1.4; color: var(--accent-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 4px; transition: text-decoration-color var(--dur-small); }
+  .hoie a:hover .ttl, .hoie a:focus-visible .ttl { text-decoration-color: currentColor; }
+  .ttl :global(.ext) { flex: none; opacity: 0.75; }
+  .pub { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 </style>

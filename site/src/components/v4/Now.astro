@@ -24,7 +24,7 @@ const rangeParts = (s: string) => s.split(/(\d{4}–\d{4})/);
     <div class="ncopy">
       <h2 id="now-h" class="h-section"><span class="mask"><span>{nw.title}</span></span></h2>
     </div>
-    <ol class="entries" data-stagger>
+    <ol class="entries">
       {inProgress.map((p) => (
         <li>
           <a href={localise(p.tier !== 'archive' ? `/work/${p.slug}/` : `/projects/?project=${p.slug}`, lang)}>

@@ -6,9 +6,10 @@
 //  - a Spanish metric overrides a numeric value (only word values such as "Prototype implemented;" may be translated).
 import { projects } from '../data/projects';
 import { activity } from '../data/activity';
-import { education, experience, skills, languages, competitions, profile } from '../data/profile';
+import { education, experience, languages, competitions, profile } from '../data/profile';
 const baseIntro = profile.intro;
 import { toolkit } from '../data/toolkit';
+import glyphs from '../data/glyphs.json';
 import { ui } from './ui';
 import { projectsEs } from './es/projects';
 import { profileEs, activityEs } from './es/profile';
@@ -72,7 +73,6 @@ export function runChecks() {
   const P = profileEs;
   len('education', education, P.education); education.forEach((e, i) => { same(`education[${i}].note`, e.note, P.education[i]?.note); if (P.education[i]?.degree) same(`education[${i}].degree`, e.degree, P.education[i].degree); });
   len('experience', experience, P.experience); experience.forEach((e, i) => { same(`experience[${i}].role`, e.role, P.experience[i]?.role); len(`experience[${i}].points`, e.points, P.experience[i]?.points); e.points.forEach((pt, j) => same(`experience[${i}].points[${j}]`, pt, P.experience[i]?.points[j])); });
-  len('skills', skills, P.skills); skills.forEach((s, i) => { same(`skills[${i}].name`, s.name, P.skills[i]?.name); len(`skills[${i}].items`, s.items, P.skills[i]?.items); same(`skills[${i}].evidence`, s.evidence, P.skills[i]?.evidence); });
   len('languages', languages, P.languages);
   len('competitions', competitions, P.competitions); competitions.forEach((c, i) => { same(`competitions[${i}].result`, c.result, P.competitions[i]?.result); same(`competitions[${i}].detail`, c.detail, P.competitions[i]?.detail); same(`competitions[${i}].team`, c.team, P.competitions[i]?.team); });
   len('toolkit groups', toolkit, P.toolkit.groups);
@@ -80,7 +80,9 @@ export function runChecks() {
     const ids = toolkit.flatMap((g) => g.items.map((x) => x.id)); const idSet = new Set(ids);
     if (idSet.size !== ids.length) errs.push('toolkit: duplicate tool id');
     for (const k of [...Object.keys(P.toolkit.labels), ...Object.keys(P.toolkit.expand)]) if (!idSet.has(k)) errs.push(`toolkit: Spanish entry for unknown tool "${k}"`);
-    toolkit.forEach((g) => g.items.forEach((x) => { if (x.expand && !P.toolkit.expand[x.id]?.trim()) errs.push(`toolkit: missing Spanish expansion for "${x.id}"`); if (!x.expand && P.toolkit.expand[x.id]) errs.push(`toolkit: Spanish expansion without English for "${x.id}"`); if (x.project && !projects.some((p) => p.slug === x.project)) errs.push(`toolkit: unknown project "${x.project}" for "${x.id}"`); }));
+    toolkit.forEach((g) => g.items.forEach((x) => { if (x.expand && !P.toolkit.expand[x.id]?.trim()) errs.push(`toolkit: missing Spanish expansion for "${x.id}"`); if (!x.expand && P.toolkit.expand[x.id]) errs.push(`toolkit: Spanish expansion without English for "${x.id}"`); if (x.project && !projects.some((p) => p.slug === x.project)) errs.push(`toolkit: unknown project "${x.project}" for "${x.id}"`);
+      const marks = [x.icon, x.logo, x.glyph].filter(Boolean).length; if (marks !== 1) errs.push(`toolkit: "${x.id}" needs exactly one icon, logo or glyph (has ${marks})`);
+      if (x.glyph && !(glyphs.icons as Record<string, string>)[x.glyph]) errs.push(`toolkit: glyph "${x.glyph}" missing from glyphs.json (run scripts/build-glyphs.mjs)`); }));
   }
   same('profile.intro', baseIntro, P.intro);
 

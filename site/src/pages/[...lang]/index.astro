@@ -41,8 +41,8 @@ const areas = (['science', 'ai', 'finance'] as const).map((key) => ({ key, title
 
     <section class="section areas" aria-label={h.areas}>
       <div class="wrap">
-        <ul class="agrid" data-stagger>
-          {areas.map((a) => <li><a href={L(`/projects/?view=${a.key}`)}><span class="at">{a.title}</span><span class="ax">{a.text}</span><span class="an mono">{h.nProjects(a.n)} <Icon name="arrow" size={14} class="arrow" /></span></a></li>)}
+        <ul class="agrid">
+          {areas.map((a) => <li><a href={L(`/projects/?view=${a.key}`)}><span class="at">{a.title}</span><span class="ax">{a.text}</span><span class="an mono">{h.nProjects(a.n)}</span></a></li>)}
         </ul>
       </div>
     </section>
@@ -50,9 +50,9 @@ const areas = (['science', 'ai', 'finance'] as const).map((key) => ({ key, title
     <section class="section sw" id="projects-home" aria-labelledby="sw-h">
       <div class="wrap">
         <div class="section-head">
-          <div class="row"><h2 id="sw-h" class="h-section"><span class="mask"><span>{h.selected}</span></span></h2><a class="tlink" href={L('/projects/')} data-reveal>{h.allProjects(byRank.length)} <Icon name="arrow" size={16} class="arrow" /></a></div>
+          <div class="row"><h2 id="sw-h" class="h-section"><span class="mask"><span>{h.selected}</span></span></h2><a class="tlink" href={L('/projects/')}>{h.allProjects(byRank.length)} <Icon name="arrow" size={16} class="arrow" /></a></div>
         </div>
-        <div data-reveal><Showcase projects={show} /></div>
+        <div><Showcase projects={show} /></div>
       </div>
     </section>
 
@@ -61,10 +61,10 @@ const areas = (['science', 'ai', 'finance'] as const).map((key) => ({ key, title
       <div class="wrap abgrid">
         <div class="abcopy">
           <h2 id="ab-h" class="h-section"><span class="mask"><span>{h.about}</span></span></h2>
-          <p class="atext" data-reveal>{h.aboutText}</p>
-          <HumansOfIE data-reveal />
-          <a class="tlink" href={L('/about/')} data-reveal data-delay="1">{h.background} <Icon name="arrow" size={16} class="arrow" /></a>
-          <ol class="tl" data-stagger>
+          <p class="atext">{h.aboutText}</p>
+          <HumansOfIE />
+          <a class="tlink" href={L('/about/')}>{h.background} <Icon name="arrow" size={16} class="arrow" /></a>
+          <ol class="tl">
             {steps.map((e, i) => <li><span class="tw mono">{e.when}</span><span class="td">{e.degree}</span><span class="ts">{e.faculty ?? e.school}{i === steps.length - 1 ? ` · ${h.inProgress}` : ''}</span></li>)}
           </ol>
         </div>
@@ -75,10 +75,10 @@ const areas = (['science', 'ai', 'finance'] as const).map((key) => ({ key, title
     <section class="section act" id="milestones" aria-labelledby="ms-h">
       <div class="wrap">
         <div class="section-head">
-          <div class="row"><h2 id="ms-h" class="h-section"><span class="mask"><span>{h.recent}</span></span></h2><a class="tlink" href={L('/activity/')} data-reveal>{h.archive} <Icon name="arrow" size={16} class="arrow" /></a></div>
+          <div class="row"><h2 id="ms-h" class="h-section"><span class="mask"><span>{h.recent}</span></span></h2><a class="tlink" href={L('/activity/')}>{h.archive} <Icon name="arrow" size={16} class="arrow" /></a></div>
         </div>
       </div>
-      <div class="wrap" data-reveal><Filmstrip items={strip} /></div>
+      <div class="wrap"><Filmstrip items={strip} /></div>
     </section>
 
     <Now />
@@ -88,10 +88,10 @@ const areas = (['science', 'ai', 'finance'] as const).map((key) => ({ key, title
       <div class="wrap rsgrid">
         <div class="rscopy">
           <h2 id="rs-h" class="h-section"><span class="mask"><span>{h.research}</span></span></h2>
-          <p class="rsorg mono" data-reveal>{h.researchOrg}</p>
-          <p class="lede" data-reveal>{h.researchLede}</p>
-          <p class="atext" data-reveal data-delay="1">{h.researchInterests}</p>
-          <a class="tlink" href={L('/research/')} data-reveal data-delay="1">{h.researchLink} <Icon name="arrow" size={16} class="arrow" /></a>
+          <p class="rsorg mono">{h.researchOrg}</p>
+          <p class="lede">{h.researchLede}</p>
+          <p class="atext">{h.researchInterests}</p>
+          <a class="tlink" href={L('/research/')}>{h.researchLink} <Icon name="arrow" size={16} class="arrow" /></a>
         </div>
         <figure class="chkb" data-reveal data-chkb tabindex="0" aria-describedby="chkb-tip">
           <Image class="theme-light-only" src={chkbLight} alt={h.chkbAlt} widths={[520, 900]} sizes="(max-width: 860px) 100vw, 44vw" format="webp" quality={80} loading="lazy" />
@@ -117,6 +117,8 @@ const areas = (['science', 'ai', 'finance'] as const).map((key) => ({ key, title
   .x .agrid li + li { border-left: 1px solid var(--rule); }
   .x .agrid a { display: grid; gap: 4px; padding: var(--s4) var(--s4); text-decoration: none; transition: background-color var(--dur-small); }
   .x .agrid a:hover { background: var(--surface); }
+  .x .at { transition: color var(--dur-small); }
+  .x .agrid a:hover .at, .x .agrid a:focus-visible .at { color: var(--accent-ink); }
   .x .at { font-family: var(--f-display); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
   .x .ax { color: var(--muted); font-size: 14px; }
   .x .an { font-size: 12px; color: var(--accent-ink); display: inline-flex; gap: 6px; align-items: center; margin-top: 2px; }

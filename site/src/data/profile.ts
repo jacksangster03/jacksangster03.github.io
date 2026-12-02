@@ -1,4 +1,4 @@
-// Profile, education, experience and skills. One place to edit.
+// Profile, education and experience. One place to edit. Technical skills live in data/toolkit.ts.
 // Links that are not yet available are left empty and hidden by the templates.
 
 export const profile = {
@@ -123,21 +123,6 @@ export const experience: Experience[] = [
       'Fundraised €18,000; hatchling numbers rose by more than 50% the following year.',
     ],
   },
-];
-
-export interface SkillGroup {
-  name: string;
-  items: string[];
-  evidence: string; // project slugs or short note, shown as "used in"
-}
-
-export const skills: SkillGroup[] = [
-  { name: 'Machine learning', items: ['PyTorch', 'scikit-learn', 'DeepChem'], evidence: 'AI Memory Lab, Argo, Tox21, SMILES ↔ IUPAC, EEG decoding' },
-  { name: 'Programming', items: ['Python', 'TypeScript', 'SQL', 'R', 'Swift'], evidence: 'Most projects; R from Imperial coursework' },
-  { name: 'Scientific computing', items: ['RDKit', 'MNE', 'NumPy / pandas', 'PyMOL, cryo-EM and NMR tools'], evidence: 'EEG decoding, CASMI, SMILES ↔ IUPAC, Imperial final-year project' },
-  { name: 'Software engineering', items: ['Next.js / React', 'FastAPI', 'Supabase / Postgres', 'DuckDB', 'Docker', 'pytest'], evidence: 'RepMint, Argo, Signal, Today, AgentPay' },
-  { name: 'AI engineering', items: ['RAG and retrieval', 'LLM routing and guardrails', 'MediaPipe pose', 'Local inference (Ollama)'], evidence: 'SEIL, Argo, RepMint, INSULAR' },
-  { name: 'Finance', items: ['DCF / DDM', 'Comparable analysis', 'Portfolio optimisation', 'Monte Carlo'], evidence: "Queen's Tower, Stockhub, Briefly, FIFA model" },
 ];
 
 export const languages = ['English (native)', 'Spanish (native)', 'German (intermediate)', 'Russian (basic)', 'French (basic)'];

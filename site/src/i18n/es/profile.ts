@@ -1,4 +1,4 @@
-// Spanish text for the profile, education, experience, skills, languages, competitions, toolkit and activity.
+// Spanish text for the profile, education, experience, languages, competitions, toolkit and activity.
 // Arrays follow the English order in src/data/ one to one; numbers, dates and links stay in src/data/.
 import type { ProfileText, ActivityText } from '../content';
 
@@ -15,14 +15,6 @@ export const profileEs: ProfileText = {
     { role: 'Asociado de proyecto de consultoría', where: 'Londres', points: ['Estudio de mercado de un probador virtual con IA: efecto en las devoluciones por talla y en la huella de carbono.', 'Modelo de negocio, estrategia de marketing, análisis de competidores y contacto con inversores.'] },
     { role: 'Analista de inversiones en prácticas', where: 'Londres', points: ['Análisis por descuento de flujos de caja (DCF) y por compañías comparables de Shopify y Citigroup.', 'Informes de análisis bursátil publicados en la plataforma para inversores de Stockhub.'] },
     { role: 'Voluntario de conservación de tortugas marinas', where: 'Kyparissia, Grecia', points: ['Protegimos 6.000 nidos a lo largo de 12 km de costa y recopilamos datos de anidación.', 'Recaudé 18.000 €; el número de crías aumentó más de un 50 % al año siguiente.'] },
-  ],
-  skills: [
-    { name: 'Aprendizaje automático', items: ['PyTorch', 'scikit-learn', 'DeepChem'], evidence: 'AI Memory Lab, Argo, Tox21, SMILES ↔ IUPAC, decodificación de EEG' },
-    { name: 'Programación', items: ['Python', 'TypeScript', 'SQL', 'R', 'Swift'], evidence: 'La mayoría de los proyectos; R, de las asignaturas del Imperial' },
-    { name: 'Computación científica', items: ['RDKit', 'MNE', 'NumPy / pandas', 'PyMOL y herramientas de crio-ME y RMN'], evidence: 'Decodificación de EEG, CASMI, SMILES ↔ IUPAC, proyecto de fin de grado en el Imperial' },
-    { name: 'Ingeniería del software', items: ['Next.js / React', 'FastAPI', 'Supabase / Postgres', 'DuckDB', 'Docker', 'pytest'], evidence: 'RepMint, Argo, Signal, Today, AgentPay' },
-    { name: 'Ingeniería de IA', items: ['RAG y recuperación de información', 'Enrutamiento y salvaguardas de LLM', 'Estimación de pose con MediaPipe', 'Inferencia local (Ollama)'], evidence: 'SEIL, Argo, RepMint, INSULAR' },
-    { name: 'Finanzas', items: ['DCF / DDM', 'Análisis de comparables', 'Optimización de carteras', 'Monte Carlo'], evidence: "Queen's Tower, Stockhub, Briefly, modelo FIFA" },
   ],
   languages: ['Inglés (nativo)', 'Español (nativo)', 'Alemán (intermedio)', 'Ruso (básico)', 'Francés (básico)'],
   competitions: [
@@ -42,7 +34,8 @@ export const profileEs: ProfileText = {
     labels: {
       nlp: 'PLN (NLP)', 'llm-evaluation': 'Evaluación de LLM', 'deep-learning': 'Aprendizaje profundo',
       'statistical-modelling': 'Modelización estadística', 'cross-validation': 'Validación cruzada', 'hypothesis-testing': 'Contraste de hipótesis', 'model-evaluation': 'Evaluación de modelos', 'experimental-design': 'Diseño experimental', regression: 'Regresión',
-      'data-modelling': 'Modelado de datos', 'rest-apis': 'API REST', concurrency: 'Concurrencia', 'socket-programming': 'Programación con sockets',
+      'data-modelling': 'Modelado de datos', 'relational-databases': 'Bases de datos relacionales', 'database-normalisation': 'Normalización de bases de datos',
+      'entity-relationship-diagrams': 'Diagramas entidad-relación', 'dimensional-modelling': 'Modelado dimensional', 'window-functions': 'Funciones de ventana', 'database-triggers': 'Disparadores (triggers)', 'rest-apis': 'API REST', concurrency: 'Concurrencia', 'socket-programming': 'Programación con sockets',
       'enzyme-kinetics': 'Cinética enzimática', 'structural-biology': 'Biología estructural', 'molecular-modelling': 'Modelización molecular', bioinformatics: 'Bioinformática',
       comparables: 'Valoración por comparables', 'financial-modelling': 'Modelización financiera', 'portfolio-optimisation': 'Optimización de carteras', 'financial-statement-analysis': 'Análisis de estados financieros',
     },

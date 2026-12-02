@@ -2,15 +2,18 @@
 import { Image } from 'astro:assets';
 import LayoutV3 from '../../layouts/LayoutV3.astro';
 import HumansOfIE from '../../components/HumansOfIE.astro';
+import Icon from '../../components/v2/Icon.astro';
 import portrait from '../../assets/photos/jack-bryce-canyon.jpg';
 import { langPaths, langParam, localise } from '../../i18n/config';
 import { t } from '../../i18n/ui';
-import { profileFor } from '../../i18n/content';
+import { profileFor, toolkitFor } from '../../i18n/content';
 
 export const getStaticPaths = langPaths;
 const lang = langParam(Astro.params.lang);
 const a = t(lang).about;
-const { profile, education, experience, skills, languages, competitions } = profileFor(lang);
+const { profile, education, experience, languages, competitions } = profileFor(lang);
+const toolkit = toolkitFor(lang); // the homepage toolkit is the single source; this is a short overview of it
+const total = toolkit.reduce((n, g) => n + g.items.length, 0);
 const kinds: Record<string, string> = a.kinds;
 ---
 <LayoutV3 title={a.title} description={a.description} lang={lang} route="/about/">
@@ -72,14 +75,11 @@ const kinds: Record<string, string> = a.kinds;
 
   <section class="wrap sec" aria-labelledby="sk-h">
     <h2 id="sk-h" class="kicker">{a.skills}</h2>
-        <dl class="skills">
-      {skills.map((g) => (
+    <dl class="skills">
+      {toolkit.map((g) => (
         <div>
-          <dt>{g.name}</dt>
-          <dd>
-            <p class="chips">{g.items.map((i) => <span class="chip">{i}</span>)}</p>
-            <p class="used mono">{a.usedIn} {g.evidence}</p>
-          </dd>
+          <dt>{g.group} <span class="n mono">{g.items.length}</span></dt>
+          <dd><p class="eg">{g.items.slice(0, 4).map((x, i) => <>{i > 0 && ' · '}{x.expand ? <><abbr title={x.expand}>{x.label}</abbr><span class="sr-only">, {x.expand}</span></> : x.label}</>)}{g.items.length > 4 && <> <span class="nw">{a.more(g.items.length - 4)}</span></>}</p></dd>
         </div>
       ))}
       <div>
@@ -87,6 +87,7 @@ const kinds: Record<string, string> = a.kinds;
         <dd><p class="chips">{languages.map((l) => <span class="chip">{l}</span>)}</p></dd>
       </div>
     </dl>
+    <p><a class="tlink" href={`${localise('/', lang)}#toolkit`}>{a.toolkitLink(total)} <Icon name="arrow" size={16} class="arrow" /></a></p>
   </section>
 
   <section class="wrap sec cv" aria-labelledby="cv-h">
@@ -141,7 +142,11 @@ const kinds: Record<string, string> = a.kinds;
   .skills dt { font-weight: 500; }
   .skills dd { margin: 0; display: grid; gap: 6px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .used { font-size: 11px; color: var(--muted); }
+  .skills .n { font-size: 11px; color: var(--muted); margin-left: 6px; }
+  .eg { color: var(--muted); font-size: 14.5px; line-height: 1.55; }
+  .eg abbr { text-decoration: none; }
+  .eg .nw { white-space: nowrap; }
+  .skills > div { align-content: start; }
 
   .cv-row { display: flex; align-items: center; gap: var(--s4); flex-wrap: wrap; }
   .cv-note { font-size: 12px; color: var(--muted); }

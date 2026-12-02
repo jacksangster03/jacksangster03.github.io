@@ -56,7 +56,7 @@ export const projects: Project[] = [
     title: 'RepMint',
     oneLiner: 'AI camera coach that counts reps and scores form, entirely in the browser.',
     summary:
-      'RepMint turns a phone or laptop camera into a training coach. Pose estimation runs on the device, a rep-counting state machine tracks range of motion and tempo, and an AI plan generator builds programmes around the user’s goals. After Demo Day I extended it into a Telegram coach.',
+      'RepMint turns a phone or laptop camera into a training coach. Pose estimation runs on the device and a rep-counting state machine tracks range of motion and tempo. An AI plan generator builds programmes around the user’s goals. After Demo Day I extended it into a Telegram coach.',
     tier: 'showcase', rank: 2, categories: ['ai', 'science'], competition: true,
     team: 'Team build, extended solo',
     recognition: '1st place · IE AI Module Demo Day (240+ students)',
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     title: 'AgentPay',
     oneLiner: 'Authorisation layer that lets AI agents propose payments but never execute them.',
     summary:
-      'An untrusted agent can only propose a payment. A deterministic policy engine returns ALLOW, ESCALATE or REJECT, approvals are bound to the exact proposal, and every step lands in a hash-chained audit log that exposes tampering. FinCore, a companion project, is the double-entry ledger underneath.',
+      'An untrusted agent can only propose a payment. A deterministic policy engine returns ALLOW, ESCALATE or REJECT. Approvals are bound to the exact proposal and every step lands in a hash-chained audit log that exposes tampering. FinCore, a companion project, is the double-entry ledger underneath.',
     tier: 'range', rank: 10, categories: ['finance', 'ai'],
     team: 'Solo',
     period: 'Oct 2026', status: 'Built',
@@ -338,7 +338,7 @@ export const projects: Project[] = [
     title: 'Tierra Atlas',
     oneLiner: 'Zero-emission fleet planning for Madrid’s EMT bus network.',
     summary:
-      'Built with Team Tierra for the Kearney × IE Sustainability Datathon. A cohort fleet model plans the transition year by year, a capacitated MILP assigns lines to depots, and the Atlas maps depots, routes and power needs.',
+      'Built with Team Tierra for the Kearney × IE Sustainability Datathon. A cohort fleet model plans the transition year by year and a capacitated MILP assigns lines to depots. The Atlas maps depots, routes and power needs.',
     tier: 'featured', rank: 6, categories: ['science', 'finance'], competition: true,
     team: 'Team',
     recognition: 'Kearney × IE Sustainability Datathon',
@@ -408,7 +408,7 @@ export const projects: Project[] = [
     title: 'Evident',
     oneLiner: 'Growth-signal classification for a B2B sales pipeline, evaluated under a frozen protocol on real commercial data.',
     summary:
-      'Evident sells software to dental laboratories. Its prospecting pipeline uses an AI research agent that writes a free-text list of “growth signals” and an A/B/C grade for every lab, and nobody checks that list. We built and evaluated a local language-model pipeline, plus rules, TF-IDF and sentence-embedding baselines, that reads each statement and decides whether it describes a genuine growth event, what kind, and how recent. Confidential data never left the laptop. We then tested whether better classification would have improved outreach order against real MQL and SQL outcomes. It would not have, and the write-up says so.',
+      'Evident sells software to dental laboratories. Its prospecting pipeline uses an AI research agent that writes a free-text list of “growth signals” and an A/B/C grade for every lab, and nobody checks that list. We built and evaluated a local language-model pipeline, plus rules, TF-IDF and sentence-embedding baselines, that reads each statement and decides whether it describes a genuine growth event, what kind and how recent. Confidential data never left the laptop. We then tested whether better classification would have improved outreach order against real MQL and SQL outcomes. It would not have, and the write-up says so.',
     tier: 'featured', rank: 4, categories: ['ai', 'finance'],
     team: 'Team; pipeline and evaluation code mine',
     period: 'Nov 2026', status: 'Built',
@@ -420,13 +420,13 @@ export const projects: Project[] = [
     ],
     highlights: [
       'Frozen evaluation protocol: a 43-statement dev set chooses prompts, regularisation and routing thresholds, then one scoring pass on 340 held-out statements.',
-      'Four model families compared: keyword rules (F1 0.80), TF-IDF + logistic regression, MPNet embeddings + logistic regression, and a local Qwen LLM with schema-validated JSON and verbatim evidence quotes (F1 0.90).',
+      'Four model families compared: keyword rules (F1 0.80), TF-IDF + logistic regression, MPNet embeddings + logistic regression and a local Qwen LLM with schema-validated JSON and verbatim evidence quotes (F1 0.90).',
       'Data audit found 17% of A/B/C grades disagreed with the documented fit rule; a controlled re-grade from the recorded evidence obeyed it 100% of the time.',
       'Commercial test against real MQL and SQL outcomes showed no outreach gain, so the recommendation was a verification tool, not lead re-prioritisation.',
       'Paired lab-cluster bootstrap, McNemar and Holm correction over twelve pre-specified comparisons; one earlier claim withdrawn after audit.',
     ],
     steps: [
-      { title: 'Audit', text: 'Validate the export: 1,450 labs, 2,722 statements, 254 placeholders, and the grade-rule deviations.' },
+      { title: 'Audit', text: 'Validate the export: 1,450 labs, 2,722 statements, 254 placeholders and the grade-rule deviations.' },
       { title: 'Annotate', text: 'One annotator labels 383 statements against a written guide; the labels are audited and versioned.' },
       { title: 'Freeze', text: 'Prompts, hyperparameters and thresholds are chosen on the 43-statement dev set and written to a frozen config.' },
       { title: 'Score once', text: 'Every model is scored once on the 340 held-out statements; cross-fitted rows are labelled as not held-out.' },
